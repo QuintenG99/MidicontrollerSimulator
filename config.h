@@ -15,20 +15,25 @@ private:
     uint8_t maxCapacity = 0;        // Maximale capaciteit voor dit elementtype.
 
 public:
-    // Initialiseert de configuratie met een specifiek elementtype.
-    Config(ElementType type);
 
-    // Stelt de configuratie in op basis van geselecteerde objectnummers.
-    void setObjectNumbers(const std::vector<uint8_t>& objectNumbers, const IDManager& idManager);
+    //ID OPVRAGEN EN BINNEKRIJGEN
+        // Initialiseert de configuratie met een specifiek elementtype.
+        Config(ElementType type);
 
-    // Geeft de maximale capaciteit van deze configuratie terug.
-    uint8_t getMaxCapacity() const;
+        // Stelt de configuratie in op basis van geselecteerde objectnummers.
+        void setObjectNumbers(const std::vector<uint8_t>& objectNumbers, const IDManager& idManager);
 
-    // Voegt een object-ID toe aan de configuratie.
-    bool setObjectID(uint8_t objectNumber, const IDManager& idManager);
+        // Geeft de maximale capaciteit van deze configuratie terug.
+        uint8_t getMaxCapacity() const;
 
-    // Geeft de volledige lijst met ID's terug.
-    const std::vector<uint16_t>& getIDs() const;
+        // Voegt een object-ID toe aan de configuratie.
+        bool setObjectID(uint8_t objectNumber, const IDManager& idManager);
+
+        // Geeft de volledige lijst met ID's terug.
+        const std::vector<uint16_t>& getIDs() const;
+    //
+
+
 };
 
 #endif // CONFIG_H
