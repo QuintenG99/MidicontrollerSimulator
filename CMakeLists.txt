@@ -18,6 +18,9 @@ qt_add_executable(MidicontrollerSimulator
     elementtype.h
     config.h config.cpp
     objectconfig.h
+    color.h
+    buttonfunction.h
+    buttonmode.h
 
 )
 

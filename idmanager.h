@@ -28,6 +28,12 @@ public:
 
     //Generates a unique ID for an element/
     uint16_t getID(ElementType type, uint8_t objectNumber) const;
+
+    // Geeft de LED-ring terug die aan een encoder gekoppeld is.
+    uint8_t getLedringForEncoder(uint8_t encoderNumber) const;
+
+    // Geeft de encoder terug die aan een button gekoppeld is.
+    uint8_t getEncoderForButton(uint8_t buttonNumber) const;
 };
 
 #endif
