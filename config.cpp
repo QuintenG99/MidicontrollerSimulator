@@ -1,3 +1,15 @@
+// TO DO SPLITSING CONFIG HET IS TE DRUK GEWORDEN
+
+/*
+| Klasse | Verantwoordelijkheid |
+|---|---|
+| `Config` | Algemene configuratie coördineren |
+| `MidiConfig` | MIDI Notes, kanalen en CC-instellingen |
+| `BankConfig` | Banken en actieve encoders beheren |
+| `ButtonConfig` | Buttonfuncties, modi en doelinstellingen beheren |
+| `IDManager` | ID's genereren en hardwarekoppelingen beheren |
+*/
+
 #include "config.h"
 
 // Initialiseert de configuratie.
