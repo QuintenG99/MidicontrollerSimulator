@@ -17,6 +17,7 @@ qt_add_executable(MidicontrollerSimulator
     idmanager.h idmanager.cpp
     elementtype.h
     config.h config.cpp
+    objectconfig.h
 
 )
 

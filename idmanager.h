@@ -12,7 +12,7 @@ private:
     static constexpr uint8_t MAX_LEDRINGS  = 8;
     static constexpr uint8_t MAX_BANKS     = 8;
     static constexpr uint8_t MAX_ENCODERS  = 64;
-    static constexpr uint8_t MAX_BUTTONS   = 17;
+    static constexpr uint8_t MAX_BUTTONS   = 73;
 
     //als er een invalid ID is wordt category + 1111111 meegegeven aan de klass
     static constexpr uint8_t INVALID_OBJECT_ID = 127;
