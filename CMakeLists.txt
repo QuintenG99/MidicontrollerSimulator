@@ -11,6 +11,13 @@ qt_add_executable(MidicontrollerSimulator
     mainwindow.cpp
     mainwindow.h
     mainwindow.ui
+
+
+
+    idmanager.h idmanager.cpp
+    elementtype.h
+    config.h config.cpp
+
 )
 
 qt_add_translations(
