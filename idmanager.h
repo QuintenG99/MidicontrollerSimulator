@@ -17,8 +17,6 @@ private:
     //als er een invalid ID is wordt category + 1111111 meegegeven aan de klass
     static constexpr uint8_t INVALID_OBJECT_ID = 127;
 
-    // Fixed hardware mapping
-    uint16_t encoderLedRingMap[8];
 
 public:
     IDManager();

@@ -24,10 +24,14 @@ uint8_t IDManager::getMaxCapacity(ElementType type) const
     return 0;
 }
 
-uint16_t IDManager::getID(ElementType type, uint8_t objectNumber) const
+    uint16_t IDManager::getID(ElementType type, uint8_t objectNumber) const
 {
-    if (objectNumber == 0 || objectNumber >= INVALID_OBJECT_ID ||
-        objectNumber > getMaxCapacity(type))
+    uint8_t capacity = getMaxCapacity(type);
+
+    if (capacity == 0 ||
+        objectNumber == 0 ||
+        objectNumber > capacity ||
+        objectNumber >= INVALID_OBJECT_ID)
     {
         return (static_cast<uint16_t>(type) << 7) | INVALID_OBJECT_ID;
     }
@@ -56,3 +60,5 @@ uint8_t IDManager::getEncoderForButton(uint8_t buttonNumber) const
     // Buttons 1 tot 64 zijn rechtstreeks gekoppeld aan encoders 1 tot 64.
     return buttonNumber;
 }
+
+IDManager::IDManager() = default;
