@@ -21,3 +21,12 @@ int main(int argc, char *argv[])
     w.show();
     return QApplication::exec();
 }
+
+/*
+
+A. Kritieke technische problemen
+#	Bestand / klasse	Probleem	Gevolg
+1	IDManager	De constructor IDManager() is gedeclareerd, maar ontbreekt in de getoonde .cpp.	Linkerfout zodra je een IDManager instantieert.
+2	IDManager	encoderLedRingMap[8] wordt nergens geïnitialiseerd of gebruikt.	De array bevat onbepaalde waarden en heeft momenteel geen functie.
+3	ObjectConfig / Config	ObjectConfig importeert "color.h", terwijl Config.h "Color.h" importeert.	Kan compilatiefouten geven op hoofdlettergevoelige bestandssystemen.
+4	Config / ObjectConfig	std::optional wordt gebruikt.	Je project moet minstens C++17 gebruiken.*/

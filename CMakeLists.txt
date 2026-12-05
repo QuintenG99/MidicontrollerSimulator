@@ -25,6 +25,9 @@ qt_add_executable(MidicontrollerSimulator
     color.h
     buttonfunction.h
     buttonmode.h
+    bankwidget.h bankwidget.cpp bankwidget.ui
+    encoderwidget.h encoderwidget.cpp encoderwidget.ui
+    buttonwidget.h buttonwidget.cpp buttonwidget.ui
 
 
 

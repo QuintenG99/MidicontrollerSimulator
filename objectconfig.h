@@ -26,7 +26,6 @@ struct ObjectConfig
     std::optional<uint8_t> targetEncoder = std::nullopt;
     std::optional<uint8_t> targetBank = std::nullopt;
 
-      std::optional<Color> color = std::nullopt;
 };
 
 #endif // OBJECTCONFIG_H

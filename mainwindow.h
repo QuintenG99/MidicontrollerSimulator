@@ -9,15 +9,30 @@ class MainWindow;
 }
 QT_END_NAMESPACE
 
+class QTabWidget;
+class BankWidget;
+class ButtonWidget;
+
 class MainWindow : public QMainWindow
 {
     Q_OBJECT
 
 public:
     explicit MainWindow(QWidget *parent = nullptr);
-    ~MainWindow() override;
+    ~MainWindow();
 
 private:
     Ui::MainWindow *ui;
+
+    QTabWidget *encoderBankTabs = nullptr;
+
+    ButtonWidget *buttonWidget = nullptr;
+
+    void setupBankEncoders(
+        BankWidget *bank,
+        QTabWidget *encoderTabs,
+        int bankNumber
+        );
 };
+
 #endif // MAINWINDOW_H

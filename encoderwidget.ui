@@ -1,0 +1,324 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>EncoderWidget</class>
+ <widget class="QWidget" name="EncoderWidget">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>400</width>
+    <height>650</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Encoder Configuration</string>
+  </property>
+
+  <layout class="QVBoxLayout" name="mainLayout">
+
+   <!-- ENCODER NAME -->
+   <item>
+    <widget class="QLabel" name="labelEncoderName">
+     <property name="text">
+      <string>Encoder Name</string>
+     </property>
+    </widget>
+   </item>
+
+   <item>
+    <widget class="QLineEdit" name="lineEditEncoderName">
+     <property name="placeholderText">
+      <string>Enter encoder name...</string>
+     </property>
+    </widget>
+   </item>
+
+   <!-- ENCODER MIDI CONFIGURATION -->
+   <item>
+    <widget class="QLabel" name="labelMidiConfiguration">
+     <property name="text">
+      <string>MIDI Configuration</string>
+     </property>
+    </widget>
+   </item>
+
+   <item>
+    <layout class="QFormLayout" name="midiLayout">
+
+     <!-- MIDI CHANNEL -->
+     <item row="0" column="0">
+      <widget class="QLabel" name="labelMidiChannel">
+       <property name="text">
+        <string>MIDI Channel</string>
+       </property>
+      </widget>
+     </item>
+
+     <item row="0" column="1">
+      <widget class="QSpinBox" name="spinMidiChannel">
+       <property name="minimum">
+        <number>1</number>
+       </property>
+       <property name="maximum">
+        <number>16</number>
+       </property>
+       <property name="value">
+        <number>1</number>
+       </property>
+      </widget>
+     </item>
+
+     <!-- MIDI NOTE -->
+     <item row="1" column="0">
+      <widget class="QLabel" name="labelMidiNote">
+       <property name="text">
+        <string>MIDI Note Number</string>
+       </property>
+      </widget>
+     </item>
+
+     <item row="1" column="1">
+      <widget class="QSpinBox" name="spinMidiNote">
+       <property name="minimum">
+        <number>0</number>
+       </property>
+       <property name="maximum">
+        <number>127</number>
+       </property>
+       <property name="value">
+        <number>60</number>
+       </property>
+      </widget>
+     </item>
+
+     <!-- CC MINIMUM -->
+     <item row="2" column="0">
+      <widget class="QLabel" name="labelMinimum">
+       <property name="text">
+        <string>CC Minimum</string>
+       </property>
+      </widget>
+     </item>
+
+     <item row="2" column="1">
+      <widget class="QSpinBox" name="spinMinimum">
+       <property name="minimum">
+        <number>0</number>
+       </property>
+       <property name="maximum">
+        <number>127</number>
+       </property>
+       <property name="value">
+        <number>0</number>
+       </property>
+      </widget>
+     </item>
+
+     <!-- CC MAXIMUM -->
+     <item row="3" column="0">
+      <widget class="QLabel" name="labelMaximum">
+       <property name="text">
+        <string>CC Maximum</string>
+       </property>
+      </widget>
+     </item>
+
+     <item row="3" column="1">
+      <widget class="QSpinBox" name="spinMaximum">
+       <property name="minimum">
+        <number>0</number>
+       </property>
+       <property name="maximum">
+        <number>127</number>
+       </property>
+       <property name="value">
+        <number>127</number>
+       </property>
+      </widget>
+     </item>
+
+    </layout>
+   </item>
+
+   <!-- ENCODER BUTTON CONFIGURATION -->
+   <item>
+    <widget class="QLabel" name="labelButtonConfiguration">
+     <property name="text">
+      <string>Encoder Button Configuration</string>
+     </property>
+    </widget>
+   </item>
+
+   <item>
+    <layout class="QFormLayout" name="buttonLayout">
+
+     <!-- BUTTON NAME -->
+     <item row="0" column="0">
+      <widget class="QLabel" name="labelButtonName">
+       <property name="text">
+        <string>Button Name</string>
+       </property>
+      </widget>
+     </item>
+
+     <item row="0" column="1">
+      <widget class="QLineEdit" name="lineEditButtonName">
+       <property name="placeholderText">
+        <string>Enter button name...</string>
+       </property>
+      </widget>
+     </item>
+
+     <!-- BUTTON MIDI NOTE -->
+     <item row="1" column="0">
+      <widget class="QLabel" name="labelButtonMidiNote">
+       <property name="text">
+        <string>MIDI Note Number</string>
+       </property>
+      </widget>
+     </item>
+
+     <item row="1" column="1">
+      <widget class="QSpinBox" name="spinButtonMidiNote">
+       <property name="minimum">
+        <number>0</number>
+       </property>
+       <property name="maximum">
+        <number>127</number>
+       </property>
+       <property name="value">
+        <number>60</number>
+       </property>
+      </widget>
+     </item>
+
+     <!-- BUTTON FUNCTION -->
+     <item row="2" column="0">
+      <widget class="QLabel" name="labelButtonFunction">
+       <property name="text">
+        <string>Function</string>
+       </property>
+      </widget>
+     </item>
+
+     <item row="2" column="1">
+      <widget class="QComboBox" name="comboButtonFunction">
+       <item>
+        <property name="text">
+         <string>Encoder Reset</string>
+        </property>
+       </item>
+       <item>
+        <property name="text">
+         <string>MIDI Button</string>
+        </property>
+       </item>
+      </widget>
+     </item>
+
+     <!-- BUTTON MODE -->
+     <item row="3" column="0">
+      <widget class="QLabel" name="labelButtonMode">
+       <property name="text">
+        <string>Mode</string>
+       </property>
+      </widget>
+     </item>
+
+     <item row="3" column="1">
+      <widget class="QComboBox" name="comboButtonMode">
+       <item>
+        <property name="text">
+         <string>Momentary</string>
+        </property>
+       </item>
+       <item>
+        <property name="text">
+         <string>On/Off</string>
+        </property>
+       </item>
+      </widget>
+     </item>
+
+    </layout>
+   </item>
+
+   <!-- LED COLOR CONFIGURATION -->
+   <item>
+    <widget class="QLabel" name="labelLedColor">
+     <property name="text">
+      <string>LED Ring Color</string>
+     </property>
+    </widget>
+   </item>
+
+   <item>
+    <widget class="QCheckBox" name="checkLedColor">
+     <property name="text">
+      <string>Enable Individual LED Color</string>
+     </property>
+    </widget>
+   </item>
+
+   <item>
+    <layout class="QHBoxLayout" name="colorLayout">
+
+     <item>
+      <widget class="QPushButton" name="buttonChooseColor">
+       <property name="enabled">
+        <bool>false</bool>
+       </property>
+       <property name="text">
+        <string>Choose Color...</string>
+       </property>
+      </widget>
+     </item>
+
+     <item>
+      <widget class="QLabel" name="colorPreview">
+       <property name="minimumSize">
+        <size>
+         <width>50</width>
+         <height>25</height>
+        </size>
+       </property>
+       <property name="maximumSize">
+        <size>
+         <width>50</width>
+         <height>25</height>
+        </size>
+       </property>
+       <property name="frameShape">
+        <enum>QFrame::Shape::Box</enum>
+       </property>
+       <property name="text">
+        <string/>
+       </property>
+       <property name="styleSheet">
+        <string>background-color: lightgray;</string>
+       </property>
+      </widget>
+     </item>
+
+    </layout>
+   </item>
+
+   <item>
+    <spacer name="verticalSpacer">
+     <property name="orientation">
+      <enum>Qt::Orientation::Vertical</enum>
+     </property>
+     <property name="sizeHint" stdset="0">
+      <size>
+       <width>20</width>
+       <height>40</height>
+      </size>
+     </property>
+    </spacer>
+   </item>
+
+  </layout>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

@@ -1,0 +1,217 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>BankWidget</class>
+ <widget class="QWidget" name="BankWidget">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>400</width>
+    <height>350</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Bank Configuration</string>
+  </property>
+
+  <layout class="QVBoxLayout" name="mainLayout">
+
+   <!-- BANK NAME -->
+   <item>
+    <widget class="QLabel" name="labelBankName">
+     <property name="text">
+      <string>Bank Name</string>
+     </property>
+    </widget>
+   </item>
+
+   <item>
+    <widget class="QLineEdit" name="lineEditBankName">
+     <property name="placeholderText">
+      <string>Enter bank name...</string>
+     </property>
+    </widget>
+   </item>
+
+   <!-- ENCODER CONFIGURATION -->
+   <item>
+    <widget class="QLabel" name="labelActiveEncoders">
+     <property name="text">
+      <string>Active Encoders</string>
+     </property>
+    </widget>
+   </item>
+
+   <item>
+    <layout class="QGridLayout" name="encoderLayout">
+
+     <item row="0" column="0">
+      <widget class="QCheckBox" name="checkEncoder1">
+       <property name="text">
+        <string>Encoder 1</string>
+       </property>
+       <property name="checked">
+        <bool>true</bool>
+       </property>
+      </widget>
+     </item>
+
+     <item row="0" column="1">
+      <widget class="QCheckBox" name="checkEncoder2">
+       <property name="text">
+        <string>Encoder 2</string>
+       </property>
+       <property name="checked">
+        <bool>true</bool>
+       </property>
+      </widget>
+     </item>
+
+     <item row="1" column="0">
+      <widget class="QCheckBox" name="checkEncoder3">
+       <property name="text">
+        <string>Encoder 3</string>
+       </property>
+       <property name="checked">
+        <bool>true</bool>
+       </property>
+      </widget>
+     </item>
+
+     <item row="1" column="1">
+      <widget class="QCheckBox" name="checkEncoder4">
+       <property name="text">
+        <string>Encoder 4</string>
+       </property>
+       <property name="checked">
+        <bool>true</bool>
+       </property>
+      </widget>
+     </item>
+
+     <item row="2" column="0">
+      <widget class="QCheckBox" name="checkEncoder5">
+       <property name="text">
+        <string>Encoder 5</string>
+       </property>
+       <property name="checked">
+        <bool>true</bool>
+       </property>
+      </widget>
+     </item>
+
+     <item row="2" column="1">
+      <widget class="QCheckBox" name="checkEncoder6">
+       <property name="text">
+        <string>Encoder 6</string>
+       </property>
+       <property name="checked">
+        <bool>true</bool>
+       </property>
+      </widget>
+     </item>
+
+     <item row="3" column="0">
+      <widget class="QCheckBox" name="checkEncoder7">
+       <property name="text">
+        <string>Encoder 7</string>
+       </property>
+       <property name="checked">
+        <bool>true</bool>
+       </property>
+      </widget>
+     </item>
+
+     <item row="3" column="1">
+      <widget class="QCheckBox" name="checkEncoder8">
+       <property name="text">
+        <string>Encoder 8</string>
+       </property>
+       <property name="checked">
+        <bool>true</bool>
+       </property>
+      </widget>
+     </item>
+
+    </layout>
+   </item>
+
+   <!-- LED COLOR CONFIGURATION -->
+   <item>
+    <widget class="QLabel" name="labelLedColor">
+     <property name="text">
+      <string>LED Color</string>
+     </property>
+    </widget>
+   </item>
+
+   <item>
+    <widget class="QCheckBox" name="checkLedColor">
+     <property name="text">
+      <string>Enable LED Color</string>
+     </property>
+    </widget>
+   </item>
+
+   <item>
+    <layout class="QHBoxLayout" name="colorLayout">
+
+     <item>
+      <widget class="QPushButton" name="buttonChooseColor">
+       <property name="enabled">
+        <bool>false</bool>
+       </property>
+       <property name="text">
+        <string>Choose Color...</string>
+       </property>
+      </widget>
+     </item>
+
+     <item>
+      <widget class="QLabel" name="colorPreview">
+       <property name="minimumSize">
+        <size>
+         <width>50</width>
+         <height>25</height>
+        </size>
+       </property>
+       <property name="maximumSize">
+        <size>
+         <width>50</width>
+         <height>25</height>
+        </size>
+       </property>
+       <property name="frameShape">
+        <enum>QFrame::Box</enum>
+       </property>
+       <property name="text">
+        <string/>
+       </property>
+       <property name="styleSheet">
+        <string>background-color: lightgray;</string>
+       </property>
+      </widget>
+     </item>
+
+    </layout>
+   </item>
+
+   <item>
+    <spacer name="verticalSpacer">
+     <property name="orientation">
+      <enum>Qt::Vertical</enum>
+     </property>
+     <property name="sizeHint" stdset="0">
+      <size>
+       <width>20</width>
+       <height>40</height>
+      </size>
+     </property>
+    </spacer>
+   </item>
+
+  </layout>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

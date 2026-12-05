@@ -1,0 +1,891 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>ButtonWidget</class>
+ <widget class="QWidget" name="ButtonWidget">
+  <property name="windowTitle">
+   <string>Button Configuration</string>
+  </property>
+
+  <layout class="QVBoxLayout" name="mainLayout">
+
+   <!-- BUTTON SELECTION -->
+
+   <item>
+    <widget class="QGroupBox" name="groupButtonSelection">
+     <property name="title">
+      <string>Active Buttons</string>
+     </property>
+
+     <layout class="QGridLayout" name="gridButtonSelection">
+
+      <item row="0" column="0">
+       <widget class="QCheckBox" name="checkButton1">
+        <property name="text">
+         <string>Button 1</string>
+        </property>
+       </widget>
+      </item>
+
+      <item row="0" column="1">
+       <widget class="QCheckBox" name="checkButton2">
+        <property name="text">
+         <string>Button 2</string>
+        </property>
+       </widget>
+      </item>
+
+      <item row="0" column="2">
+       <widget class="QCheckBox" name="checkButton3">
+        <property name="text">
+         <string>Button 3</string>
+        </property>
+       </widget>
+      </item>
+
+      <item row="0" column="3">
+       <widget class="QCheckBox" name="checkButton4">
+        <property name="text">
+         <string>Button 4</string>
+        </property>
+       </widget>
+      </item>
+
+      <item row="1" column="0">
+       <widget class="QCheckBox" name="checkButton5">
+        <property name="text">
+         <string>Button 5</string>
+        </property>
+       </widget>
+      </item>
+
+      <item row="1" column="1">
+       <widget class="QCheckBox" name="checkButton6">
+        <property name="text">
+         <string>Button 6</string>
+        </property>
+       </widget>
+      </item>
+
+      <item row="1" column="2">
+       <widget class="QCheckBox" name="checkButton7">
+        <property name="text">
+         <string>Button 7</string>
+        </property>
+       </widget>
+      </item>
+
+      <item row="1" column="3">
+       <widget class="QCheckBox" name="checkButton8">
+        <property name="text">
+         <string>Button 8</string>
+        </property>
+       </widget>
+      </item>
+
+      <item row="2" column="0" colspan="4">
+       <widget class="QCheckBox" name="checkMultifunctional">
+        <property name="text">
+         <string>Multifunctional Button</string>
+        </property>
+       </widget>
+      </item>
+
+     </layout>
+    </widget>
+   </item>
+
+
+   <!-- BUTTON CONFIGURATION TABS -->
+
+   <item>
+    <widget class="QTabWidget" name="tabWidgetButtons">
+
+     <!-- BUTTON 1 -->
+
+     <widget class="QWidget" name="pageButton1">
+      <attribute name="title">
+       <string>Button 1</string>
+      </attribute>
+
+      <layout class="QVBoxLayout" name="layoutButton1">
+
+       <item>
+        <layout class="QFormLayout" name="formButton1">
+
+         <item row="0" column="0">
+          <widget class="QLabel" name="labelButtonName1">
+           <property name="text">
+            <string>Button Name</string>
+           </property>
+          </widget>
+         </item>
+
+         <item row="0" column="1">
+          <widget class="QLineEdit" name="lineEditButtonName1">
+           <property name="placeholderText">
+            <string>Enter button name...</string>
+           </property>
+          </widget>
+         </item>
+
+         <item row="1" column="0">
+          <widget class="QLabel" name="labelMidiNote1">
+           <property name="text">
+            <string>MIDI Note Number</string>
+           </property>
+          </widget>
+         </item>
+
+         <item row="1" column="1">
+          <widget class="QSpinBox" name="spinMidiNote1">
+           <property name="maximum">
+            <number>127</number>
+           </property>
+           <property name="value">
+            <number>60</number>
+           </property>
+          </widget>
+         </item>
+
+         <item row="2" column="0">
+          <widget class="QLabel" name="labelFunction1">
+           <property name="text">
+            <string>Function</string>
+           </property>
+          </widget>
+         </item>
+
+         <item row="2" column="1">
+          <widget class="QComboBox" name="comboFunction1">
+           <item>
+            <property name="text">
+             <string>MIDI Button</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>Bank Change</string>
+            </property>
+           </item>
+          </widget>
+         </item>
+
+         <item row="3" column="0">
+          <widget class="QLabel" name="labelTargetBank1">
+           <property name="text">
+            <string>Target Bank</string>
+           </property>
+          </widget>
+         </item>
+
+         <item row="3" column="1">
+          <widget class="QComboBox" name="comboTargetBank1">
+           <item><property name="text"><string>Bank 1</string></property></item>
+           <item><property name="text"><string>Bank 2</string></property></item>
+           <item><property name="text"><string>Bank 3</string></property></item>
+           <item><property name="text"><string>Bank 4</string></property></item>
+           <item><property name="text"><string>Bank 5</string></property></item>
+           <item><property name="text"><string>Bank 6</string></property></item>
+           <item><property name="text"><string>Bank 7</string></property></item>
+           <item><property name="text"><string>Bank 8</string></property></item>
+          </widget>
+         </item>
+
+         <item row="4" column="0">
+          <widget class="QLabel" name="labelMode1">
+           <property name="text">
+            <string>Button Mode</string>
+           </property>
+          </widget>
+         </item>
+
+         <item row="4" column="1">
+          <widget class="QComboBox" name="comboMode1">
+           <item><property name="text"><string>Momentary</string></property></item>
+           <item><property name="text"><string>On/Off</string></property></item>
+          </widget>
+         </item>
+
+        </layout>
+       </item>
+
+       <item>
+        <spacer name="spacerButton1">
+         <property name="orientation">
+          <enum>Qt::Orientation::Vertical</enum>
+         </property>
+         <property name="sizeHint" stdset="0">
+          <size><width>20</width><height>40</height></size>
+         </property>
+        </spacer>
+       </item>
+
+      </layout>
+     </widget>
+
+
+     <!-- BUTTON 2 -->
+
+     <widget class="QWidget" name="pageButton2">
+      <attribute name="title"><string>Button 2</string></attribute>
+      <layout class="QVBoxLayout" name="layoutButton2">
+       <item>
+        <layout class="QFormLayout" name="formButton2">
+         <item row="0" column="0">
+          <widget class="QLabel" name="labelButtonName2">
+           <property name="text"><string>Button Name</string></property>
+          </widget>
+         </item>
+         <item row="0" column="1">
+          <widget class="QLineEdit" name="lineEditButtonName2">
+           <property name="placeholderText"><string>Enter button name...</string></property>
+          </widget>
+         </item>
+         <item row="1" column="0">
+          <widget class="QLabel" name="labelMidiNote2">
+           <property name="text"><string>MIDI Note Number</string></property>
+          </widget>
+         </item>
+         <item row="1" column="1">
+          <widget class="QSpinBox" name="spinMidiNote2">
+           <property name="maximum"><number>127</number></property>
+           <property name="value"><number>60</number></property>
+          </widget>
+         </item>
+         <item row="2" column="0">
+          <widget class="QLabel" name="labelFunction2">
+           <property name="text"><string>Function</string></property>
+          </widget>
+         </item>
+         <item row="2" column="1">
+          <widget class="QComboBox" name="comboFunction2">
+           <item><property name="text"><string>MIDI Button</string></property></item>
+           <item><property name="text"><string>Bank Change</string></property></item>
+          </widget>
+         </item>
+         <item row="3" column="0">
+          <widget class="QLabel" name="labelTargetBank2">
+           <property name="text"><string>Target Bank</string></property>
+          </widget>
+         </item>
+         <item row="3" column="1">
+          <widget class="QComboBox" name="comboTargetBank2">
+           <item><property name="text"><string>Bank 1</string></property></item>
+           <item><property name="text"><string>Bank 2</string></property></item>
+           <item><property name="text"><string>Bank 3</string></property></item>
+           <item><property name="text"><string>Bank 4</string></property></item>
+           <item><property name="text"><string>Bank 5</string></property></item>
+           <item><property name="text"><string>Bank 6</string></property></item>
+           <item><property name="text"><string>Bank 7</string></property></item>
+           <item><property name="text"><string>Bank 8</string></property></item>
+          </widget>
+         </item>
+         <item row="4" column="0">
+          <widget class="QLabel" name="labelMode2">
+           <property name="text"><string>Button Mode</string></property>
+          </widget>
+         </item>
+         <item row="4" column="1">
+          <widget class="QComboBox" name="comboMode2">
+           <item><property name="text"><string>Momentary</string></property></item>
+           <item><property name="text"><string>On/Off</string></property></item>
+          </widget>
+         </item>
+        </layout>
+       </item>
+       <item>
+        <spacer name="spacerButton2">
+         <property name="orientation"><enum>Qt::Orientation::Vertical</enum></property>
+         <property name="sizeHint" stdset="0"><size><width>20</width><height>40</height></size></property>
+        </spacer>
+       </item>
+      </layout>
+     </widget>
+
+
+     <!-- BUTTON 3 -->
+
+     <widget class="QWidget" name="pageButton3">
+      <attribute name="title"><string>Button 3</string></attribute>
+      <layout class="QVBoxLayout" name="layoutButton3">
+       <item>
+        <layout class="QFormLayout" name="formButton3">
+         <item row="0" column="0">
+          <widget class="QLabel" name="labelButtonName3">
+           <property name="text"><string>Button Name</string></property>
+          </widget>
+         </item>
+         <item row="0" column="1">
+          <widget class="QLineEdit" name="lineEditButtonName3">
+           <property name="placeholderText"><string>Enter button name...</string></property>
+          </widget>
+         </item>
+         <item row="1" column="0">
+          <widget class="QLabel" name="labelMidiNote3">
+           <property name="text"><string>MIDI Note Number</string></property>
+          </widget>
+         </item>
+         <item row="1" column="1">
+          <widget class="QSpinBox" name="spinMidiNote3">
+           <property name="maximum"><number>127</number></property>
+           <property name="value"><number>60</number></property>
+          </widget>
+         </item>
+         <item row="2" column="0">
+          <widget class="QLabel" name="labelFunction3">
+           <property name="text"><string>Function</string></property>
+          </widget>
+         </item>
+         <item row="2" column="1">
+          <widget class="QComboBox" name="comboFunction3">
+           <item><property name="text"><string>MIDI Button</string></property></item>
+           <item><property name="text"><string>Bank Change</string></property></item>
+          </widget>
+         </item>
+         <item row="3" column="0">
+          <widget class="QLabel" name="labelTargetBank3">
+           <property name="text"><string>Target Bank</string></property>
+          </widget>
+         </item>
+         <item row="3" column="1">
+          <widget class="QComboBox" name="comboTargetBank3">
+           <item><property name="text"><string>Bank 1</string></property></item>
+           <item><property name="text"><string>Bank 2</string></property></item>
+           <item><property name="text"><string>Bank 3</string></property></item>
+           <item><property name="text"><string>Bank 4</string></property></item>
+           <item><property name="text"><string>Bank 5</string></property></item>
+           <item><property name="text"><string>Bank 6</string></property></item>
+           <item><property name="text"><string>Bank 7</string></property></item>
+           <item><property name="text"><string>Bank 8</string></property></item>
+          </widget>
+         </item>
+         <item row="4" column="0">
+          <widget class="QLabel" name="labelMode3">
+           <property name="text"><string>Button Mode</string></property>
+          </widget>
+         </item>
+         <item row="4" column="1">
+          <widget class="QComboBox" name="comboMode3">
+           <item><property name="text"><string>Momentary</string></property></item>
+           <item><property name="text"><string>On/Off</string></property></item>
+          </widget>
+         </item>
+        </layout>
+       </item>
+       <item>
+        <spacer name="spacerButton3">
+         <property name="orientation"><enum>Qt::Orientation::Vertical</enum></property>
+         <property name="sizeHint" stdset="0"><size><width>20</width><height>40</height></size></property>
+        </spacer>
+       </item>
+      </layout>
+     </widget>
+
+
+     <!-- BUTTON 4 -->
+
+     <widget class="QWidget" name="pageButton4">
+      <attribute name="title"><string>Button 4</string></attribute>
+      <layout class="QVBoxLayout" name="layoutButton4">
+       <item>
+        <layout class="QFormLayout" name="formButton4">
+         <item row="0" column="0">
+          <widget class="QLabel" name="labelButtonName4">
+           <property name="text"><string>Button Name</string></property>
+          </widget>
+         </item>
+         <item row="0" column="1">
+          <widget class="QLineEdit" name="lineEditButtonName4">
+           <property name="placeholderText"><string>Enter button name...</string></property>
+          </widget>
+         </item>
+         <item row="1" column="0">
+          <widget class="QLabel" name="labelMidiNote4">
+           <property name="text"><string>MIDI Note Number</string></property>
+          </widget>
+         </item>
+         <item row="1" column="1">
+          <widget class="QSpinBox" name="spinMidiNote4">
+           <property name="maximum"><number>127</number></property>
+           <property name="value"><number>60</number></property>
+          </widget>
+         </item>
+         <item row="2" column="0">
+          <widget class="QLabel" name="labelFunction4">
+           <property name="text"><string>Function</string></property>
+          </widget>
+         </item>
+         <item row="2" column="1">
+          <widget class="QComboBox" name="comboFunction4">
+           <item><property name="text"><string>MIDI Button</string></property></item>
+           <item><property name="text"><string>Bank Change</string></property></item>
+          </widget>
+         </item>
+         <item row="3" column="0">
+          <widget class="QLabel" name="labelTargetBank4">
+           <property name="text"><string>Target Bank</string></property>
+          </widget>
+         </item>
+         <item row="3" column="1">
+          <widget class="QComboBox" name="comboTargetBank4">
+           <item><property name="text"><string>Bank 1</string></property></item>
+           <item><property name="text"><string>Bank 2</string></property></item>
+           <item><property name="text"><string>Bank 3</string></property></item>
+           <item><property name="text"><string>Bank 4</string></property></item>
+           <item><property name="text"><string>Bank 5</string></property></item>
+           <item><property name="text"><string>Bank 6</string></property></item>
+           <item><property name="text"><string>Bank 7</string></property></item>
+           <item><property name="text"><string>Bank 8</string></property></item>
+          </widget>
+         </item>
+         <item row="4" column="0">
+          <widget class="QLabel" name="labelMode4">
+           <property name="text"><string>Button Mode</string></property>
+          </widget>
+         </item>
+         <item row="4" column="1">
+          <widget class="QComboBox" name="comboMode4">
+           <item><property name="text"><string>Momentary</string></property></item>
+           <item><property name="text"><string>On/Off</string></property></item>
+          </widget>
+         </item>
+        </layout>
+       </item>
+       <item>
+        <spacer name="spacerButton4">
+         <property name="orientation"><enum>Qt::Orientation::Vertical</enum></property>
+         <property name="sizeHint" stdset="0"><size><width>20</width><height>40</height></size></property>
+        </spacer>
+       </item>
+      </layout>
+     </widget>
+
+
+     <!-- BUTTON 5 -->
+
+     <widget class="QWidget" name="pageButton5">
+      <attribute name="title"><string>Button 5</string></attribute>
+      <layout class="QVBoxLayout" name="layoutButton5">
+       <item>
+        <layout class="QFormLayout" name="formButton5">
+         <item row="0" column="0">
+          <widget class="QLabel" name="labelButtonName5">
+           <property name="text"><string>Button Name</string></property>
+          </widget>
+         </item>
+         <item row="0" column="1">
+          <widget class="QLineEdit" name="lineEditButtonName5">
+           <property name="placeholderText"><string>Enter button name...</string></property>
+          </widget>
+         </item>
+         <item row="1" column="0">
+          <widget class="QLabel" name="labelMidiNote5">
+           <property name="text"><string>MIDI Note Number</string></property>
+          </widget>
+         </item>
+         <item row="1" column="1">
+          <widget class="QSpinBox" name="spinMidiNote5">
+           <property name="maximum"><number>127</number></property>
+           <property name="value"><number>60</number></property>
+          </widget>
+         </item>
+         <item row="2" column="0">
+          <widget class="QLabel" name="labelFunction5">
+           <property name="text"><string>Function</string></property>
+          </widget>
+         </item>
+         <item row="2" column="1">
+          <widget class="QComboBox" name="comboFunction5">
+           <item><property name="text"><string>MIDI Button</string></property></item>
+           <item><property name="text"><string>Bank Change</string></property></item>
+          </widget>
+         </item>
+         <item row="3" column="0">
+          <widget class="QLabel" name="labelTargetBank5">
+           <property name="text"><string>Target Bank</string></property>
+          </widget>
+         </item>
+         <item row="3" column="1">
+          <widget class="QComboBox" name="comboTargetBank5">
+           <item><property name="text"><string>Bank 1</string></property></item>
+           <item><property name="text"><string>Bank 2</string></property></item>
+           <item><property name="text"><string>Bank 3</string></property></item>
+           <item><property name="text"><string>Bank 4</string></property></item>
+           <item><property name="text"><string>Bank 5</string></property></item>
+           <item><property name="text"><string>Bank 6</string></property></item>
+           <item><property name="text"><string>Bank 7</string></property></item>
+           <item><property name="text"><string>Bank 8</string></property></item>
+          </widget>
+         </item>
+         <item row="4" column="0">
+          <widget class="QLabel" name="labelMode5">
+           <property name="text"><string>Button Mode</string></property>
+          </widget>
+         </item>
+         <item row="4" column="1">
+          <widget class="QComboBox" name="comboMode5">
+           <item><property name="text"><string>Momentary</string></property></item>
+           <item><property name="text"><string>On/Off</string></property></item>
+          </widget>
+         </item>
+        </layout>
+       </item>
+       <item>
+        <spacer name="spacerButton5">
+         <property name="orientation"><enum>Qt::Orientation::Vertical</enum></property>
+         <property name="sizeHint" stdset="0"><size><width>20</width><height>40</height></size></property>
+        </spacer>
+       </item>
+      </layout>
+     </widget>
+
+
+     <!-- BUTTON 6 -->
+
+     <widget class="QWidget" name="pageButton6">
+      <attribute name="title"><string>Button 6</string></attribute>
+      <layout class="QVBoxLayout" name="layoutButton6">
+       <item>
+        <layout class="QFormLayout" name="formButton6">
+         <item row="0" column="0">
+          <widget class="QLabel" name="labelButtonName6">
+           <property name="text"><string>Button Name</string></property>
+          </widget>
+         </item>
+         <item row="0" column="1">
+          <widget class="QLineEdit" name="lineEditButtonName6">
+           <property name="placeholderText"><string>Enter button name...</string></property>
+          </widget>
+         </item>
+         <item row="1" column="0">
+          <widget class="QLabel" name="labelMidiNote6">
+           <property name="text"><string>MIDI Note Number</string></property>
+          </widget>
+         </item>
+         <item row="1" column="1">
+          <widget class="QSpinBox" name="spinMidiNote6">
+           <property name="maximum"><number>127</number></property>
+           <property name="value"><number>60</number></property>
+          </widget>
+         </item>
+         <item row="2" column="0">
+          <widget class="QLabel" name="labelFunction6">
+           <property name="text"><string>Function</string></property>
+          </widget>
+         </item>
+         <item row="2" column="1">
+          <widget class="QComboBox" name="comboFunction6">
+           <item><property name="text"><string>MIDI Button</string></property></item>
+           <item><property name="text"><string>Bank Change</string></property></item>
+          </widget>
+         </item>
+         <item row="3" column="0">
+          <widget class="QLabel" name="labelTargetBank6">
+           <property name="text"><string>Target Bank</string></property>
+          </widget>
+         </item>
+         <item row="3" column="1">
+          <widget class="QComboBox" name="comboTargetBank6">
+           <item><property name="text"><string>Bank 1</string></property></item>
+           <item><property name="text"><string>Bank 2</string></property></item>
+           <item><property name="text"><string>Bank 3</string></property></item>
+           <item><property name="text"><string>Bank 4</string></property></item>
+           <item><property name="text"><string>Bank 5</string></property></item>
+           <item><property name="text"><string>Bank 6</string></property></item>
+           <item><property name="text"><string>Bank 7</string></property></item>
+           <item><property name="text"><string>Bank 8</string></property></item>
+          </widget>
+         </item>
+         <item row="4" column="0">
+          <widget class="QLabel" name="labelMode6">
+           <property name="text"><string>Button Mode</string></property>
+          </widget>
+         </item>
+         <item row="4" column="1">
+          <widget class="QComboBox" name="comboMode6">
+           <item><property name="text"><string>Momentary</string></property></item>
+           <item><property name="text"><string>On/Off</string></property></item>
+          </widget>
+         </item>
+        </layout>
+       </item>
+       <item>
+        <spacer name="spacerButton6">
+         <property name="orientation"><enum>Qt::Orientation::Vertical</enum></property>
+         <property name="sizeHint" stdset="0"><size><width>20</width><height>40</height></size></property>
+        </spacer>
+       </item>
+      </layout>
+     </widget>
+
+
+     <!-- BUTTON 7 -->
+
+     <widget class="QWidget" name="pageButton7">
+      <attribute name="title"><string>Button 7</string></attribute>
+      <layout class="QVBoxLayout" name="layoutButton7">
+       <item>
+        <layout class="QFormLayout" name="formButton7">
+         <item row="0" column="0">
+          <widget class="QLabel" name="labelButtonName7">
+           <property name="text"><string>Button Name</string></property>
+          </widget>
+         </item>
+         <item row="0" column="1">
+          <widget class="QLineEdit" name="lineEditButtonName7">
+           <property name="placeholderText"><string>Enter button name...</string></property>
+          </widget>
+         </item>
+         <item row="1" column="0">
+          <widget class="QLabel" name="labelMidiNote7">
+           <property name="text"><string>MIDI Note Number</string></property>
+          </widget>
+         </item>
+         <item row="1" column="1">
+          <widget class="QSpinBox" name="spinMidiNote7">
+           <property name="maximum"><number>127</number></property>
+           <property name="value"><number>60</number></property>
+          </widget>
+         </item>
+         <item row="2" column="0">
+          <widget class="QLabel" name="labelFunction7">
+           <property name="text"><string>Function</string></property>
+          </widget>
+         </item>
+         <item row="2" column="1">
+          <widget class="QComboBox" name="comboFunction7">
+           <item><property name="text"><string>MIDI Button</string></property></item>
+           <item><property name="text"><string>Bank Change</string></property></item>
+          </widget>
+         </item>
+         <item row="3" column="0">
+          <widget class="QLabel" name="labelTargetBank7">
+           <property name="text"><string>Target Bank</string></property>
+          </widget>
+         </item>
+         <item row="3" column="1">
+          <widget class="QComboBox" name="comboTargetBank7">
+           <item><property name="text"><string>Bank 1</string></property></item>
+           <item><property name="text"><string>Bank 2</string></property></item>
+           <item><property name="text"><string>Bank 3</string></property></item>
+           <item><property name="text"><string>Bank 4</string></property></item>
+           <item><property name="text"><string>Bank 5</string></property></item>
+           <item><property name="text"><string>Bank 6</string></property></item>
+           <item><property name="text"><string>Bank 7</string></property></item>
+           <item><property name="text"><string>Bank 8</string></property></item>
+          </widget>
+         </item>
+         <item row="4" column="0">
+          <widget class="QLabel" name="labelMode7">
+           <property name="text"><string>Button Mode</string></property>
+          </widget>
+         </item>
+         <item row="4" column="1">
+          <widget class="QComboBox" name="comboMode7">
+           <item><property name="text"><string>Momentary</string></property></item>
+           <item><property name="text"><string>On/Off</string></property></item>
+          </widget>
+         </item>
+        </layout>
+       </item>
+       <item>
+        <spacer name="spacerButton7">
+         <property name="orientation"><enum>Qt::Orientation::Vertical</enum></property>
+         <property name="sizeHint" stdset="0"><size><width>20</width><height>40</height></size></property>
+        </spacer>
+       </item>
+      </layout>
+     </widget>
+
+
+     <!-- BUTTON 8 -->
+
+     <widget class="QWidget" name="pageButton8">
+      <attribute name="title"><string>Button 8</string></attribute>
+      <layout class="QVBoxLayout" name="layoutButton8">
+       <item>
+        <layout class="QFormLayout" name="formButton8">
+         <item row="0" column="0">
+          <widget class="QLabel" name="labelButtonName8">
+           <property name="text"><string>Button Name</string></property>
+          </widget>
+         </item>
+         <item row="0" column="1">
+          <widget class="QLineEdit" name="lineEditButtonName8">
+           <property name="placeholderText"><string>Enter button name...</string></property>
+          </widget>
+         </item>
+         <item row="1" column="0">
+          <widget class="QLabel" name="labelMidiNote8">
+           <property name="text"><string>MIDI Note Number</string></property>
+          </widget>
+         </item>
+         <item row="1" column="1">
+          <widget class="QSpinBox" name="spinMidiNote8">
+           <property name="maximum"><number>127</number></property>
+           <property name="value"><number>60</number></property>
+          </widget>
+         </item>
+         <item row="2" column="0">
+          <widget class="QLabel" name="labelFunction8">
+           <property name="text"><string>Function</string></property>
+          </widget>
+         </item>
+         <item row="2" column="1">
+          <widget class="QComboBox" name="comboFunction8">
+           <item><property name="text"><string>MIDI Button</string></property></item>
+           <item><property name="text"><string>Bank Change</string></property></item>
+          </widget>
+         </item>
+         <item row="3" column="0">
+          <widget class="QLabel" name="labelTargetBank8">
+           <property name="text"><string>Target Bank</string></property>
+          </widget>
+         </item>
+         <item row="3" column="1">
+          <widget class="QComboBox" name="comboTargetBank8">
+           <item><property name="text"><string>Bank 1</string></property></item>
+           <item><property name="text"><string>Bank 2</string></property></item>
+           <item><property name="text"><string>Bank 3</string></property></item>
+           <item><property name="text"><string>Bank 4</string></property></item>
+           <item><property name="text"><string>Bank 5</string></property></item>
+           <item><property name="text"><string>Bank 6</string></property></item>
+           <item><property name="text"><string>Bank 7</string></property></item>
+           <item><property name="text"><string>Bank 8</string></property></item>
+          </widget>
+         </item>
+         <item row="4" column="0">
+          <widget class="QLabel" name="labelMode8">
+           <property name="text"><string>Button Mode</string></property>
+          </widget>
+         </item>
+         <item row="4" column="1">
+          <widget class="QComboBox" name="comboMode8">
+           <item><property name="text"><string>Momentary</string></property></item>
+           <item><property name="text"><string>On/Off</string></property></item>
+          </widget>
+         </item>
+        </layout>
+       </item>
+       <item>
+        <spacer name="spacerButton8">
+         <property name="orientation"><enum>Qt::Orientation::Vertical</enum></property>
+         <property name="sizeHint" stdset="0"><size><width>20</width><height>40</height></size></property>
+        </spacer>
+       </item>
+      </layout>
+     </widget>
+
+
+     <!-- MULTIFUNCTIONAL BUTTON -->
+
+     <widget class="QWidget" name="pageMultifunctional">
+      <attribute name="title">
+       <string>Multifunctional</string>
+      </attribute>
+
+      <layout class="QVBoxLayout" name="layoutMultifunctional">
+
+       <item>
+        <layout class="QFormLayout" name="formMultifunctional">
+
+         <item row="0" column="0">
+          <widget class="QLabel" name="labelButtonNameMulti">
+           <property name="text">
+            <string>Button Name</string>
+           </property>
+          </widget>
+         </item>
+
+         <item row="0" column="1">
+          <widget class="QLineEdit" name="lineEditButtonNameMulti">
+           <property name="placeholderText">
+            <string>Enter button name...</string>
+           </property>
+          </widget>
+         </item>
+
+         <item row="1" column="0">
+          <widget class="QLabel" name="labelMidiNoteMulti">
+           <property name="text">
+            <string>MIDI Note Number</string>
+           </property>
+          </widget>
+         </item>
+
+         <item row="1" column="1">
+          <widget class="QSpinBox" name="spinMidiNoteMulti">
+           <property name="maximum">
+            <number>127</number>
+           </property>
+           <property name="value">
+            <number>60</number>
+           </property>
+          </widget>
+         </item>
+
+         <item row="2" column="0">
+          <widget class="QLabel" name="labelFunctionMulti">
+           <property name="text">
+            <string>Function</string>
+           </property>
+          </widget>
+         </item>
+
+         <item row="2" column="1">
+          <widget class="QComboBox" name="comboFunctionMulti">
+           <item>
+            <property name="text">
+             <string>MIDI Button</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>Bank Reset</string>
+            </property>
+           </item>
+          </widget>
+         </item>
+
+         <item row="3" column="0">
+          <widget class="QLabel" name="labelModeMulti">
+           <property name="text">
+            <string>Button Mode</string>
+           </property>
+          </widget>
+         </item>
+
+         <item row="3" column="1">
+          <widget class="QComboBox" name="comboModeMulti">
+           <item><property name="text"><string>Momentary</string></property></item>
+           <item><property name="text"><string>On/Off</string></property></item>
+          </widget>
+         </item>
+
+        </layout>
+       </item>
+
+       <item>
+        <spacer name="spacerMultifunctional">
+         <property name="orientation">
+          <enum>Qt::Orientation::Vertical</enum>
+         </property>
+         <property name="sizeHint" stdset="0">
+          <size><width>20</width><height>40</height></size>
+         </property>
+        </spacer>
+       </item>
+
+      </layout>
+     </widget>
+
+    </widget>
+   </item>
+
+  </layout>
+ </widget>
+
+ <resources/>
+ <connections/>
+
+</ui>
