@@ -2,18 +2,30 @@
 
 #include <QPainter>
 #include <QColor>
+#include <QPen>
+#include <QBrush>
 #include <QPaintEvent>
 
 // Constructor
 Sim_ButtonWidget::Sim_ButtonWidget(
     Sim_Button& button,
-    QWidget* parent
+    QWidget* parent,
+    VisualStyle style
     )
     : QWidget(parent),
-    button(button)
+    button(button),
+    visualStyle(style)
 {
-    setMinimumSize(60, 60);
-    setMaximumSize(120, 120);
+    if (visualStyle == VisualStyle::Multifunction)
+    {
+        setMinimumSize(75, 75);
+        setMaximumSize(90, 90);
+    }
+    else
+    {
+        setMinimumSize(55, 55);
+        setMaximumSize(75, 75);
+    }
 
     setSizePolicy(
         QSizePolicy::Preferred,
@@ -24,7 +36,7 @@ Sim_ButtonWidget::Sim_ButtonWidget(
     setFocusPolicy(Qt::StrongFocus);
 }
 
-// Getters
+// Getter
 uint16_t Sim_ButtonWidget::getID() const
 {
     return button.getID();
@@ -90,25 +102,87 @@ void Sim_ButtonWidget::paintEvent(QPaintEvent* event)
 
     painter.setRenderHint(QPainter::Antialiasing);
 
-    QRectF buttonRect = rect().adjusted(5, 5, -5, -5);
+    QRectF buttonRect = rect().adjusted(
+        7, 7, -7, -7
+        );
 
     QColor buttonColor;
+    QColor borderColor;
+    qreal borderWidth = 2;
 
-    if (button.isPressed())
+    switch (visualStyle)
     {
-        buttonColor = QColor(80, 180, 100);
+    case VisualStyle::Multifunction:
+
+        buttonColor = button.isPressed()
+                          ? QColor(150, 25, 25)
+                          : QColor(195, 35, 35);
+
+        borderColor = QColor(80, 15, 15);
+
+        break;
+
+    case VisualStyle::Metallic:
+
+        buttonColor = button.isPressed()
+                          ? QColor(115, 115, 115)
+                          : QColor(190, 190, 190);
+
+        borderColor = QColor(65, 65, 65);
+
+        break;
+
+    case VisualStyle::Standard:
+
+    default:
+
+        buttonColor = button.isPressed()
+                          ? QColor(80, 180, 100)
+                          : QColor(65, 65, 65);
+
+        borderColor = QColor(30, 30, 30);
+
+        break;
     }
-    else
-    {
-        buttonColor = QColor(65, 65, 65);
-    }
+
+    painter.setPen(
+        QPen(borderColor, borderWidth)
+        );
 
     painter.setBrush(buttonColor);
-    painter.setPen(QPen(QColor(30, 30, 30), 2));
 
-    painter.drawRoundedRect(
-        buttonRect,
-        8,
-        8
-        );
+    // All buttons are circular
+    painter.drawEllipse(buttonRect);
+
+    // Metallic highlight
+    if (visualStyle == VisualStyle::Metallic)
+    {
+        QRectF highlight = buttonRect.adjusted(
+            7, 7, -7, -7
+            );
+
+        painter.setPen(Qt::NoPen);
+
+        painter.setBrush(
+            QColor(255, 255, 255, 45)
+            );
+
+        painter.drawEllipse(highlight);
+    }
+
+    // Multifunction button highlight
+    if (visualStyle == VisualStyle::Multifunction)
+    {
+        QRectF highlight = buttonRect.adjusted(
+            12, 12, -12, -12
+            );
+
+        painter.setPen(Qt::NoPen);
+
+        painter.setBrush(
+            QColor(255, 255, 255, 20)
+            );
+
+        painter.drawEllipse(highlight);
+    }
 }

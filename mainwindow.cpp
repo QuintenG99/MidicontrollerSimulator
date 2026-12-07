@@ -4,6 +4,7 @@
 #include "configurationeditor.h"
 #include "debugconfigurationviewer.h"
 #include "presetmanagerwidget.h"
+#include "sim_controllerwidget.h"
 
 #include "savepresetcommand.h"
 
@@ -12,6 +13,7 @@
 #include <QInputDialog>
 #include <QMessageBox>
 #include <QFileInfo>
+#include <QLineEdit>
 
 
 // ============================================================
@@ -73,6 +75,22 @@ MainWindow::MainWindow(QWidget *parent)
 
 
     // ========================================================
+    // DIGITAL CLONE GUI
+    // ========================================================
+
+    simControllerWidget = new Sim_ControllerWidget(
+        idManager,
+        ui->frameSimulation
+        );
+
+    // Add simulator below the Hardware Simulation label.
+
+    ui->simulationLayout->addWidget(
+        simControllerWidget
+        );
+
+
+    // ========================================================
     // CONFIGURATION EDITOR
     // ========================================================
 
@@ -97,7 +115,9 @@ MainWindow::MainWindow(QWidget *parent)
         ui->midimonitor
         );
 
-    ui->midiMonitorLayout->addWidget(debugConfigurationViewer);
+    ui->midiMonitorLayout->addWidget(
+        debugConfigurationViewer
+        );
 
 
     // ========================================================
@@ -135,7 +155,9 @@ MainWindow::MainWindow(QWidget *parent)
         ui->presetwindow
         );
 
-    ui->presetLayout->addWidget(presetManagerWidget);
+    ui->presetLayout->addWidget(
+        presetManagerWidget
+        );
 
 
     // ========================================================
@@ -176,6 +198,7 @@ MainWindow::MainWindow(QWidget *parent)
     ui->configLayout->addWidget(savePresetButton);
 
     // Keep the configuration toolbox expandable.
+
     ui->configLayout->setStretch(1, 1);
 
     connect(

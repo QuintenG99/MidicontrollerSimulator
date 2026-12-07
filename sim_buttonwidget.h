@@ -12,32 +12,39 @@ class Sim_ButtonWidget : public QWidget
     Q_OBJECT
 
 public:
-    // Constructor
+
+    enum class VisualStyle
+    {
+        Standard,
+        Multifunction,
+        Metallic
+    };
+
     explicit Sim_ButtonWidget(
         Sim_Button& button,
-        QWidget* parent = nullptr
+        QWidget* parent = nullptr,
+        VisualStyle style = VisualStyle::Standard
         );
 
-    // Getters
     uint16_t getID() const;
 
 protected:
-    // Mouse interaction
+
     void mousePressEvent(QMouseEvent* event) override;
     void mouseReleaseEvent(QMouseEvent* event) override;
-
-    // Visual representation
     void paintEvent(QPaintEvent* event) override;
 
 signals:
-    // Button interaction notification
+
     void buttonStateChanged(
         uint16_t id,
         Sim_ButtonState state
         );
 
 private:
+
     Sim_Button& button;
+    VisualStyle visualStyle;
 };
 
 #endif // SIM_BUTTONWIDGET_H

@@ -1,21 +1,93 @@
 #include "sim_bankwidget.h"
 
 #include <QGridLayout>
+#include <QWidget>
+#include <QSizePolicy>
+
+#include "sim_ledring.h"
+
+namespace
+{
+class Sim_EncoderUnitWidget : public QWidget
+{
+public:
+
+    Sim_EncoderUnitWidget(
+        Sim_Encoder& encoder,
+        uint16_t ledRingID,
+        uint8_t ledRingNumber,
+        Sim_LedManager* ledManager,
+        Sim_EncoderWidget*& encoderWidget,
+        Sim_Ledring*& ledRingWidget,
+        QWidget* parent = nullptr
+        )
+        : QWidget(parent)
+    {
+        setMinimumSize(125, 125);
+        setMaximumSize(170, 170);
+
+        auto* layout = new QGridLayout(this);
+
+        layout->setContentsMargins(0, 0, 0, 0);
+
+        // LED ring
+        ledRingWidget = new Sim_Ledring(
+            ledRingID,
+            ledManager,
+            this
+            );
+
+        ledRingWidget->setMinimumSize(125, 125);
+        ledRingWidget->setMaximumSize(160, 160);
+
+        // Encoder
+        encoderWidget = new Sim_EncoderWidget(
+            encoder,
+            this
+            );
+
+        encoderWidget->setMinimumSize(100, 100);
+        encoderWidget->setMaximumSize(140, 140);
+
+        encoderWidget->setAttribute(
+            Qt::WA_TranslucentBackground
+            );
+
+        encoderWidget->setAutoFillBackground(false);
+
+        // Overlay both widgets
+        layout->addWidget(
+            ledRingWidget,
+            0,
+            0,
+            Qt::AlignCenter
+            );
+
+        layout->addWidget(
+            encoderWidget,
+            0,
+            0,
+            Qt::AlignCenter
+            );
+    }
+};
+}
 
 // Constructor
 Sim_BankWidget::Sim_BankWidget(
     Sim_Bank& bank,
+    const IDManager& idManager,
     QWidget* parent
     )
     : QWidget(parent),
-    bank(bank)
+    bank(bank),
+    idManager(idManager)
 {
-    QGridLayout* layout = new QGridLayout(this);
+    auto* layout = new QGridLayout(this);
 
-    layout->setSpacing(15);
-    layout->setContentsMargins(10, 10, 10, 10);
+    layout->setSpacing(8);
+    layout->setContentsMargins(5, 5, 5, 5);
 
-    // Create active encoder widgets
     for (uint8_t position = 0; position < encoderWidgets.size(); ++position)
     {
         Sim_Encoder* encoder = bank.getEncoder(position);
@@ -25,33 +97,45 @@ Sim_BankWidget::Sim_BankWidget(
             continue;
         }
 
-        // Create encoder widget
-        Sim_EncoderWidget* encoderWidget =
-            new Sim_EncoderWidget(*encoder, this);
+        // Create LED manager
+        ledManagers[position] =
+            std::make_unique<Sim_LedManager>(
+                position + 1
+                );
 
-        encoderWidgets[position] = encoderWidget;
+        // Create encoder and LED ring assembly
+        auto* encoderUnit = new Sim_EncoderUnitWidget(
+            *encoder,
+            idManager.getID(
+                ElementType::LEDRING,
+                position + 1
+                ),
+            position + 1,
+            ledManagers[position].get(),
+            encoderWidgets[position],
+            ledRingWidgets[position],
+            this
+            );
 
-        // Connect encoder rotation signal
+        // Forward encoder rotation
         connect(
-            encoderWidget,
+            encoderWidgets[position],
             &Sim_EncoderWidget::encoderRotated,
             this,
             &Sim_BankWidget::encoderRotated
             );
 
-        // Add widget to 2x4 grid
+        // 2 × 4 grid
         int row = position / 4;
         int column = position % 4;
 
         layout->addWidget(
-            encoderWidget,
+            encoderUnit,
             row,
             column,
             Qt::AlignCenter
             );
     }
-
-    setLayout(layout);
 }
 
 // Getters
@@ -65,7 +149,9 @@ uint8_t Sim_BankWidget::getBankNumber() const
     return bank.getBankNumber();
 }
 
-Sim_EncoderWidget* Sim_BankWidget::getEncoderWidget(uint8_t position)
+Sim_EncoderWidget* Sim_BankWidget::getEncoderWidget(
+    uint8_t position
+    )
 {
     if (position >= encoderWidgets.size())
     {

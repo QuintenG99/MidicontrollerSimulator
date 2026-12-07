@@ -4,36 +4,45 @@
 #include <QWidget>
 #include <array>
 #include <cstdint>
+#include <memory>
 
 #include "sim_bank.h"
 #include "sim_encoderwidget.h"
+#include "sim_ledmanager.h"
+#include "idmanager.h"
+
+class Sim_Ledring;
 
 class Sim_BankWidget : public QWidget
 {
     Q_OBJECT
 
 private:
-    // Bank reference
-    Sim_Bank& bank;
 
-    // Encoder widgets
+    Sim_Bank& bank;
+    const IDManager& idManager;
+
     std::array<Sim_EncoderWidget*, 8> encoderWidgets{};
 
+    std::array<std::unique_ptr<Sim_LedManager>, 8> ledManagers;
+
+    std::array<Sim_Ledring*, 8> ledRingWidgets{};
+
 public:
-    // Constructor
+
     explicit Sim_BankWidget(
         Sim_Bank& bank,
+        const IDManager& idManager,
         QWidget* parent = nullptr
         );
 
-    // Getters
     uint16_t getID() const;
     uint8_t getBankNumber() const;
 
     Sim_EncoderWidget* getEncoderWidget(uint8_t position);
 
 signals:
-    // Forward encoder rotation
+
     void encoderRotated(uint16_t id, int steps);
 };
 

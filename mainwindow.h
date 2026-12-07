@@ -18,6 +18,7 @@ QT_END_NAMESPACE
 class ConfigurationEditor;
 class DebugConfigurationViewer;
 class PresetManagerWidget;
+class Sim_ControllerWidget;
 
 class MainWindow : public QMainWindow
 {
@@ -57,6 +58,8 @@ private:
     Sim_Controller simController;
 
     Sim_PresetReceiver simPresetReceiver;
+
+    Sim_ControllerWidget *simControllerWidget = nullptr;
 
 
     // ========================================================

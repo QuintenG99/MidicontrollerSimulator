@@ -47,33 +47,84 @@ qt_add_executable(MidicontrollerSimulator
     buttonwidget.h
     buttonwidget.cpp
     buttonwidget.ui
-    configuration.h
-    configurationeditor.h configurationeditor.cpp
-    debugconfigurationviewer.h debugconfigurationviewer.cpp debugconfigurationviewer.ui
+
+    # Configuration Editor
+    configurationeditor.h
+    configurationeditor.cpp
+
+    # Debug Configuration Viewer
+    debugconfigurationviewer.h
+    debugconfigurationviewer.cpp
+    debugconfigurationviewer.ui
+
+    # Simulator Definitions
     Sim_ButtonState.h
     Sim_ElementType.h
-    sim_led.h sim_led.cpp
-    sim_ledmanager.h sim_ledmanager.cpp
-    sim_ledring.h sim_ledring.cpp
-    sim_encoderwidget.h sim_encoderwidget.cpp
-    sim_encoder.h sim_encoder.cpp
-    sim_button.h sim_button.cpp
-    sim_buttonwidget.h sim_buttonwidget.cpp
-    sim_lcd.h sim_lcd.cpp
-    sim_lcdwidget.h sim_lcdwidget.cpp
-    sim_controller.h sim_controller.cpp
-    preset.h preset.cpp
-    presetmanager.h presetmanager.cpp
-    savepresetcommand.h savepresetcommand.cpp
-    deletepresetcommand.h deletepresetcommand.cpp
-    renamepresetcommand.h renamepresetcommand.cpp
-    uploadpresetcommand.h uploadpresetcommand.cpp
+
+    # Simulator LED
+    sim_led.h
+    sim_led.cpp
+    sim_ledmanager.h
+    sim_ledmanager.cpp
+    sim_ledring.h
+    sim_ledring.cpp
+
+    # Simulator Encoder
+    sim_encoder.h
+    sim_encoder.cpp
+    sim_encoderwidget.h
+    sim_encoderwidget.cpp
+
+    # Simulator Button
+    sim_button.h
+    sim_button.cpp
+    sim_buttonwidget.h
+    sim_buttonwidget.cpp
+
+    # Simulator LCD
+    sim_lcd.h
+    sim_lcd.cpp
+    sim_lcdwidget.h
+    sim_lcdwidget.cpp
+
+    # Simulator Bank
+    sim_bank.h
+    sim_bank.cpp
+    sim_bankwidget.h
+    sim_bankwidget.cpp
+
+    # Simulator Controller
+    sim_controller.h
+    sim_controller.cpp
+    sim_controllerwidget.h
+    sim_controllerwidget.cpp
+    sim_controllerwidget.ui
+
+    # Presets
+    preset.h
+    preset.cpp
+    presetmanager.h
+    presetmanager.cpp
+
+    # Preset Commands
     Command.h
-    sim_presetreceiver.h sim_presetreceiver.cpp
-    sim_controller.h sim_controller.cpp
-    sim_bank.h sim_bank.cpp
-    sim_bankwidget.h sim_bankwidget.cpp
-    presetmanagerwidget.h presetmanagerwidget.cpp presetmanagerwidget.ui
+    savepresetcommand.h
+    savepresetcommand.cpp
+    deletepresetcommand.h
+    deletepresetcommand.cpp
+    renamepresetcommand.h
+    renamepresetcommand.cpp
+    uploadpresetcommand.h
+    uploadpresetcommand.cpp
+
+    # Preset Receiver
+    sim_presetreceiver.h
+    sim_presetreceiver.cpp
+
+    # Preset Manager Widget
+    presetmanagerwidget.h
+    presetmanagerwidget.cpp
+    presetmanagerwidget.ui
 )
 
 qt_add_translations(
