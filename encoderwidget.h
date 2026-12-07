@@ -5,11 +5,15 @@
 #include <QString>
 #include <QColor>
 
+#include <cstdint>
+#include <optional>
+
+#include "buttonfunction.h"
+#include "buttonmode.h"
 
 namespace Ui {
 class EncoderWidget;
 }
-
 
 class EncoderWidget : public QWidget
 {
@@ -26,8 +30,22 @@ public:
     // ========================================================
 
     void setEncoderName(const QString &name);
-
     QString encoderName() const;
+
+
+    // ========================================================
+    // MIDI CONFIGURATION
+    // ========================================================
+
+    void setMidiChannel(int channel);
+    void setMidiNote(std::optional<uint8_t> note);
+    void setMidiCCRange(int minValue, int maxValue);
+
+    int midiChannel() const;
+    std::optional<uint8_t> midiNote() const;
+
+    int minMidiCCValue() const;
+    int maxMidiCCValue() const;
 
 
     // ========================================================
@@ -35,7 +53,6 @@ public:
     // ========================================================
 
     void setBankLedColorEnabled(bool enabled);
-
     void setBankLedColor(const QColor &color);
 
 
@@ -43,27 +60,11 @@ public:
     // INDIVIDUAL LED COLOR
     // ========================================================
 
+    void setIndividualLedColorEnabled(bool enabled);
+    void setLedColor(const QColor &color);
+
+    bool individualLedColorEnabled() const;
     QColor ledColor() const;
-
-
-    // ========================================================
-    // ENCODER BUTTON FUNCTION
-    // ========================================================
-
-    enum class ButtonFunction {
-        EncoderReset,
-        MidiButton
-    };
-
-
-    // ========================================================
-    // ENCODER BUTTON MODE
-    // ========================================================
-
-    enum class ButtonMode {
-        Momentary,
-        OnOff
-    };
 
 
     // ========================================================
@@ -74,40 +75,25 @@ public:
     {
         QString name;
 
-        int midiNote = 60;
+        std::optional<uint8_t> midiNote = std::nullopt;
 
-        ButtonFunction function = ButtonFunction::EncoderReset;
+        ButtonFunction function = ButtonFunction::ENCODER_RESET;
 
-        ButtonMode mode = ButtonMode::Momentary;
+        ButtonMode mode = ButtonMode::MOMENTARY;
     };
 
-
-    // ========================================================
-    // ENCODER BUTTON CONFIGURATION GETTER
-    // ========================================================
-
+    void setButtonConfiguration(const ButtonConfiguration &config);
     ButtonConfiguration buttonConfiguration() const;
 
 
 signals:
 
-    // ========================================================
-    // ENCODER NAME
-    // ========================================================
-
     void encoderNameChanged(const QString &name);
 
+    void encoderMidiConfigurationChanged();
 
-    // ========================================================
-    // INDIVIDUAL LED COLOR
-    // ========================================================
-
+    void ledColorEnabledChanged(bool enabled);
     void ledColorChanged(const QColor &color);
-
-
-    // ========================================================
-    // ENCODER BUTTON CONFIGURATION
-    // ========================================================
 
     void buttonConfigurationChanged();
 
@@ -122,7 +108,6 @@ private:
     // ========================================================
 
     QColor currentColor;
-
     QColor bankColor;
 
     bool bankLedColorActive = false;
@@ -133,9 +118,7 @@ private:
     // ========================================================
 
     void updateLedColorState();
-
     void updateColorPreview();
-
     void chooseLedColor();
 
 

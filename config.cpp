@@ -1,490 +1,654 @@
 #include "config.h"
 
-    // OBJECT OPHALEN
 
-    // Geeft een object terug op basis van elementtype en objectnummer.
-    ObjectConfig* Config::getObject(ElementType type, uint8_t objectNumber)
-{
-    uint8_t index = static_cast<uint8_t>(type);
+// ============================================================
+// CONSTRUCTOR
+// ============================================================
 
-    if (index >= objects.size() ||
-        objectNumber == 0 ||
-        objectNumber > objects[index].size())
-        return nullptr;
-
-    return &objects[index][objectNumber - 1];
-}
-
-// Geeft een object terug op basis van elementtype en objectnummer (const).
-const ObjectConfig* Config::getObject(ElementType type, uint8_t objectNumber) const
-{
-    uint8_t index = static_cast<uint8_t>(type);
-
-    if (index >= objects.size() ||
-        objectNumber == 0 ||
-        objectNumber > objects[index].size())
-        return nullptr;
-
-    return &objects[index][objectNumber - 1];
-}
-
-
-// VALIDATIE
-
-// Controleert of het buttonnummer geldig is.
-bool Config::isValidButtonNumber(uint8_t buttonNumber) const
-{
-    return getObject(ElementType::BUTTON, buttonNumber) != nullptr;
-}
-
-// Controleert of een button een bepaalde functie mag gebruiken.
-bool Config::isValidButtonFunction(
-    uint8_t buttonNumber,
-    ButtonFunction function) const
-{
-    if (!isValidButtonNumber(buttonNumber))
-        return false;
-
-    switch (function)
-    {
-    case ButtonFunction::NOTE:
-    case ButtonFunction::ENCODER_RESET:
-    case ButtonFunction::BANK_RESET:
-        return true;
-
-    case ButtonFunction::BANK_CHANGE:
-        return buttonNumber >= 65 && buttonNumber <= 72 && bankCount > 1;
-
-    default:
-        return false;
-    }
-}
-
-// Controleert of een button een MIDI Note heeft ingesteld.
-bool Config::hasMidiNote(uint8_t buttonNumber) const
-{
-    const ObjectConfig* button = getObject(ElementType::BUTTON, buttonNumber);
-
-    return button != nullptr && button->midiNote.has_value();
-}
-
-// Controleert of het banknummer geldig is.
-bool Config::isValidBankNumber(uint8_t bankNumber) const
-{
-    return bankNumber > 0 && bankNumber <= bankCount;
-}
-
-// Controleert of de encoderpositie geldig is.
-bool Config::isValidEncoderPosition(uint8_t encoderPosition) const
-{
-    return encoderPosition > 0 && encoderPosition <= 8;
-}
-
-
-// INITIALISATIE
-
-// Initialiseert de configuratie.
 Config::Config(const IDManager& idManager)
 {
-    initialize(idManager);
-}
-
-// Initialiseert alle objecten met hun standaardwaarden.
-void Config::initialize(const IDManager& idManager)
-{
-    for (uint8_t i = 0; i < objects.size(); i++)
+    // Initialize banks and encoders
+    for (uint8_t bankNumber = 1; bankNumber <= banks.size(); bankNumber++)
     {
-        ElementType type = static_cast<ElementType>(i);
-        uint8_t capacity = idManager.getMaxCapacity(type);
+        BankConfig& bank = banks[bankNumber - 1];
 
-        for (uint8_t objectNumber = 1; objectNumber <= capacity; objectNumber++)
+        bank.id = idManager.getID(ElementType::BANK, bankNumber);
+
+        for (uint8_t position = 1; position <= bank.encoders.size(); position++)
         {
-            ObjectConfig object;
+            EncoderConfig& encoder = bank.encoders[position - 1];
 
-            object.id = idManager.getID(type, objectNumber);
+            uint8_t encoderNumber = ((bankNumber - 1) * 8) + position;
 
-            if (type != ElementType::LEDRING)
-                object.name = "";
+            encoder.id = idManager.getID(ElementType::ENCODER, encoderNumber);
 
-            if (type == ElementType::ENCODER)
-                object.maxMidiCCValue = 127;
-
-            objects[i].push_back(object);
+            encoder.button.id = idManager.getID(ElementType::BUTTON, encoderNumber);
         }
     }
-}
 
-
-// OBJECTEN OPHALEN
-
-// Geeft de volledige lijst met objectconfiguraties terug.
-const std::vector<ObjectConfig>& Config::getObjects(ElementType type) const
-{
-    uint8_t index = static_cast<uint8_t>(type);
-
-    if (index >= objects.size())
+    // Initialize general buttons
+    for (uint8_t i = 0; i < buttons.size(); i++)
     {
-        static const std::vector<ObjectConfig> emptyObjects;
-        return emptyObjects;
+        uint8_t buttonNumber = 65 + i;
+
+        buttons[i].id = idManager.getID(ElementType::BUTTON, buttonNumber);
     }
-
-    return objects[index];
 }
 
 
-// OBJECTCONFIG AANPASSEN
+// ============================================================
+// INTERNAL ACCESS
+// ============================================================
 
-// Stelt de naam in van een object.
-bool Config::setObjectName(ElementType type, uint8_t objectNumber, const std::string& name)
+BankConfig* Config::getMutableBank(uint8_t bankNumber)
 {
-    if (type == ElementType::LEDRING)
+    if (bankNumber == 0 || bankNumber > banks.size())
+        return nullptr;
+
+    return &banks[bankNumber - 1];
+}
+
+
+EncoderConfig* Config::getMutableEncoder(uint8_t bankNumber,
+                                         uint8_t position)
+{
+    BankConfig* bank = getMutableBank(bankNumber);
+
+    if (bank == nullptr || position == 0 || position > bank->encoders.size())
+        return nullptr;
+
+    return &bank->encoders[position - 1];
+}
+
+
+EncoderButtonConfig* Config::getMutableEncoderButton(uint8_t bankNumber,
+                                                     uint8_t position)
+{
+    EncoderConfig* encoder = getMutableEncoder(bankNumber, position);
+
+    if (encoder == nullptr)
+        return nullptr;
+
+    return &encoder->button;
+}
+
+
+ButtonConfig* Config::getMutableButton(uint8_t buttonNumber)
+{
+    if (buttonNumber < 65 || buttonNumber > 73)
+        return nullptr;
+
+    return &buttons[buttonNumber - 65];
+}
+
+
+// ============================================================
+// BANK COUNT
+// ============================================================
+
+bool Config::setBankCount(uint8_t count)
+{
+    if (count > banks.size())
         return false;
 
-    ObjectConfig* object = getObject(type, objectNumber);
-
-    if (object == nullptr)
-        return false;
-
-    object->name = name;
-    return true;
-}
-
-// Geeft de naam van een object terug.
-std::optional<std::string> Config::getObjectName(ElementType type, uint8_t objectNumber) const
-{
-    if (type == ElementType::LEDRING)
-        return std::nullopt;
-
-    const ObjectConfig* object = getObject(type, objectNumber);
-
-    return object != nullptr ? object->name : std::nullopt;
-}
-
-// Stelt het MIDI Note-nummer in van een object.
-bool Config::setMidiNote(ElementType type, uint8_t objectNumber, uint8_t value)
-{
-    if ((type != ElementType::ENCODER && type != ElementType::BUTTON) ||
-        value > 127)
-        return false;
-
-    ObjectConfig* object = getObject(type, objectNumber);
-
-    if (object == nullptr)
-        return false;
-
-    object->midiNote = value;
-    return true;
-}
-
-// Geeft het MIDI Note-nummer van een object terug.
-std::optional<uint8_t> Config::getMidiNote(ElementType type, uint8_t objectNumber) const
-{
-    if (type != ElementType::ENCODER && type != ElementType::BUTTON)
-        return std::nullopt;
-
-    const ObjectConfig* object = getObject(type, objectNumber);
-
-    return object != nullptr ? object->midiNote : std::nullopt;
-}
-
-
-// MIDI CC RANGE CONFIGURATIE
-
-// Stelt de minimale MIDI CC-waarde van een encoder in.
-bool Config::setMinMidiCCValue(uint8_t encoderNumber, uint8_t value)
-{
-    ObjectConfig* encoder = getObject(ElementType::ENCODER, encoderNumber);
-
-    if (encoder == nullptr || value > 127 || value > encoder->maxMidiCCValue)
-        return false;
-
-    encoder->minMidiCCValue = value;
-    return true;
-}
-
-// Geeft de minimale MIDI CC-waarde van een encoder terug.
-uint8_t Config::getMinMidiCCValue(uint8_t encoderNumber) const
-{
-    const ObjectConfig* encoder = getObject(ElementType::ENCODER, encoderNumber);
-
-    return encoder != nullptr ? encoder->minMidiCCValue : 0;
-}
-
-// Stelt de maximale MIDI CC-waarde van een encoder in.
-bool Config::setMaxMidiCCValue(uint8_t encoderNumber, uint8_t value)
-{
-    ObjectConfig* encoder = getObject(ElementType::ENCODER, encoderNumber);
-
-    if (encoder == nullptr || value > 127 || value < encoder->minMidiCCValue)
-        return false;
-
-    encoder->maxMidiCCValue = value;
-    return true;
-}
-
-// Geeft de maximale MIDI CC-waarde van een encoder terug.
-uint8_t Config::getMaxMidiCCValue(uint8_t encoderNumber) const
-{
-    const ObjectConfig* encoder = getObject(ElementType::ENCODER, encoderNumber);
-
-    return encoder != nullptr ? encoder->maxMidiCCValue : 0;
-}
-
-
-// MIDI CHANNEL CONFIGURATIE
-
-// Stelt het MIDI-kanaal in van een object.
-bool Config::setMidiChannel(ElementType type, uint8_t objectNumber, uint8_t value)
-{
-    if ((type != ElementType::ENCODER && type != ElementType::BUTTON) ||
-        value < 1 || value > 16)
-        return false;
-
-    ObjectConfig* object = getObject(type, objectNumber);
-
-    if (object == nullptr)
-        return false;
-
-    object->midiChannel = value;
-    return true;
-}
-
-// Geeft het MIDI-kanaal van een object terug.
-std::optional<uint8_t> Config::getMidiChannel(ElementType type, uint8_t objectNumber) const
-{
-    if (type != ElementType::ENCODER && type != ElementType::BUTTON)
-        return std::nullopt;
-
-    const ObjectConfig* object = getObject(type, objectNumber);
-
-    return object != nullptr ? object->midiChannel : std::nullopt;
-}
-
-
-// BANK CONFIGURATIE
-
-// Stelt het aantal actieve banken in.
-bool Config::setBankCount(uint8_t bankCount)
-{
-    if (bankCount > 8)
-        return false;
-
-    for (uint8_t buttonNumber = 65; buttonNumber <= 72; buttonNumber++)
+    // Do not allow removing banks that are still referenced
+    for (const ButtonConfig& button : buttons)
     {
-        const ObjectConfig* button = getObject(ElementType::BUTTON, buttonNumber);
-
-        if (button == nullptr)
-            return false;
-
-        if (button->buttonFunction == ButtonFunction::BANK_CHANGE)
+        if (button.targetBank.has_value() &&
+            *button.targetBank > count)
         {
-            if (bankCount <= 1 ||
-                (button->targetBank.has_value() && button->targetBank.value() > bankCount))
+            return false;
+        }
+
+        for (uint8_t i = count; i < button.resetBanks.size(); i++)
+        {
+            if (button.resetBanks[i])
                 return false;
         }
     }
 
-    this->bankCount = bankCount;
+    bankCount = count;
     return true;
 }
 
-// Geeft het aantal actieve banken terug.
+
 uint8_t Config::getBankCount() const
 {
     return bankCount;
 }
 
-// Activeert of deactiveert een encoder binnen een bank.
-bool Config::setEncoderActive(uint8_t bankNumber, uint8_t encoderPosition, bool active)
+
+// ============================================================
+// BANK ACCESS
+// ============================================================
+
+const BankConfig* Config::getBank(uint8_t bankNumber) const
 {
-    if (!isValidBankNumber(bankNumber) ||
-        !isValidEncoderPosition(encoderPosition))
-        return false;
+    if (bankNumber == 0 || bankNumber > banks.size())
+        return nullptr;
 
-    encoderActive[bankNumber - 1][encoderPosition - 1] = active;
-    return true;
-}
-
-// Controleert of een encoder actief is binnen een bank.
-bool Config::isEncoderActive(uint8_t bankNumber, uint8_t encoderPosition) const
-{
-    if (!isValidBankNumber(bankNumber) ||
-        !isValidEncoderPosition(encoderPosition))
-        return false;
-
-    return encoderActive[bankNumber - 1][encoderPosition - 1];
+    return &banks[bankNumber - 1];
 }
 
 
-// BUTTON CONFIGURATIE
+// ============================================================
+// BANK NAME
+// ============================================================
 
-// Stelt de functie van een button in.
-bool Config::setButtonFunction(uint8_t buttonNumber, ButtonFunction function)
+bool Config::setBankName(uint8_t bankNumber,
+                         const std::string& name)
 {
-    if (!hasMidiNote(buttonNumber) ||
-        !isValidButtonFunction(buttonNumber, function))
+    BankConfig* bank = getMutableBank(bankNumber);
+
+    if (bank == nullptr)
         return false;
 
-    ObjectConfig* button = getObject(ElementType::BUTTON, buttonNumber);
-
-    bool functionChanged = button->buttonFunction != function;
-    button->buttonFunction = function;
-
-    if (function != ButtonFunction::NOTE)
-        button->buttonMode = ButtonMode::MOMENTARY;
-
-    if (functionChanged)
-    {
-        if (buttonNumber >= 65 && function != ButtonFunction::ENCODER_RESET)
-            button->targetEncoder = std::nullopt;
-
-        if (function != ButtonFunction::BANK_CHANGE)
-            button->targetBank = std::nullopt;
-    }
+    bank->name = name;
 
     return true;
 }
 
-// Geeft de functie van een button terug.
-std::optional<ButtonFunction> Config::getButtonFunction(uint8_t buttonNumber) const
-{
-    const ObjectConfig* button = getObject(ElementType::BUTTON, buttonNumber);
 
-    return button != nullptr ? button->buttonFunction : std::nullopt;
-}
+// ============================================================
+// BANK LED COLOR
+// ============================================================
 
-// Stelt de modus van een button in.
-bool Config::setButtonMode(uint8_t buttonNumber, ButtonMode mode)
+bool Config::setBankLedColor(uint8_t bankNumber,
+                             std::optional<Color> color)
 {
-    if (!hasMidiNote(buttonNumber))
+    BankConfig* bank = getMutableBank(bankNumber);
+
+    if (bank == nullptr)
         return false;
 
-    ObjectConfig* button = getObject(ElementType::BUTTON, buttonNumber);
+    bank->ledColor = color;
 
-    if (button == nullptr ||
-        button->buttonFunction != ButtonFunction::NOTE ||
-        (mode != ButtonMode::MOMENTARY && mode != ButtonMode::ON_OFF))
-        return false;
-
-    button->buttonMode = mode;
     return true;
 }
 
-// Geeft de modus van een button terug.
-std::optional<ButtonMode> Config::getButtonMode(uint8_t buttonNumber) const
-{
-    const ObjectConfig* button = getObject(ElementType::BUTTON, buttonNumber);
 
-    return button != nullptr ? button->buttonMode : std::nullopt;
+// ============================================================
+// ENCODER ACCESS
+// ============================================================
+
+const EncoderConfig* Config::getEncoder(uint8_t bankNumber,
+                                        uint8_t position) const
+{
+    const BankConfig* bank = getBank(bankNumber);
+
+    if (bank == nullptr || position == 0 || position > bank->encoders.size())
+        return nullptr;
+
+    return &bank->encoders[position - 1];
 }
 
-// Stelt de encoder in die door een button gereset wordt.
-bool Config::setButtonTargetEncoder(uint8_t buttonNumber, uint8_t encoderNumber)
+
+// ============================================================
+// ENCODER ACTIVATION
+// ============================================================
+
+bool Config::setEncoderActive(uint8_t bankNumber,
+                              uint8_t position,
+                              bool active)
+{
+    BankConfig* bank = getMutableBank(bankNumber);
+
+    if (bank == nullptr || position == 0 || position > bank->activeEncoders.size())
+        return false;
+
+    bank->activeEncoders[position - 1] = active;
+
+    return true;
+}
+
+
+bool Config::isEncoderActive(uint8_t bankNumber,
+                             uint8_t position) const
+{
+    const BankConfig* bank = getBank(bankNumber);
+
+    if (bank == nullptr || position == 0 || position > bank->activeEncoders.size())
+        return false;
+
+    return bank->activeEncoders[position - 1];
+}
+
+
+// ============================================================
+// ENCODER NAME
+// ============================================================
+
+bool Config::setEncoderName(uint8_t bankNumber,
+                            uint8_t position,
+                            const std::string& name)
+{
+    EncoderConfig* encoder = getMutableEncoder(bankNumber, position);
+
+    if (encoder == nullptr)
+        return false;
+
+    encoder->name = name;
+
+    return true;
+}
+
+
+// ============================================================
+// ENCODER MIDI CHANNEL
+// ============================================================
+
+bool Config::setEncoderMidiChannel(uint8_t bankNumber,
+                                   uint8_t position,
+                                   std::optional<uint8_t> channel)
+{
+    EncoderConfig* encoder = getMutableEncoder(bankNumber, position);
+
+    if (encoder == nullptr)
+        return false;
+
+    if (channel.has_value() && (*channel < 1 || *channel > 16))
+        return false;
+
+    encoder->midiChannel = channel;
+
+    return true;
+}
+
+
+// ============================================================
+// ENCODER MIDI NOTE
+// ============================================================
+
+bool Config::setEncoderMidiNote(uint8_t bankNumber,
+                                uint8_t position,
+                                std::optional<uint8_t> note)
+{
+    EncoderConfig* encoder = getMutableEncoder(bankNumber, position);
+
+    if (encoder == nullptr)
+        return false;
+
+    if (note.has_value() && *note > 127)
+        return false;
+
+    encoder->midiNote = note;
+
+    return true;
+}
+
+
+// ============================================================
+// ENCODER MIDI CC RANGE
+// ============================================================
+
+bool Config::setEncoderMidiCCRange(uint8_t bankNumber,
+                                   uint8_t position,
+                                   uint8_t minValue,
+                                   uint8_t maxValue)
+{
+    EncoderConfig* encoder = getMutableEncoder(bankNumber, position);
+
+    if (encoder == nullptr)
+        return false;
+
+    if (minValue > 127 || maxValue > 127 || minValue > maxValue)
+        return false;
+
+    encoder->minMidiCCValue = minValue;
+    encoder->maxMidiCCValue = maxValue;
+
+    return true;
+}
+
+
+// ============================================================
+// ENCODER LED COLOR
+// ============================================================
+
+bool Config::setEncoderLedColor(uint8_t bankNumber,
+                                uint8_t position,
+                                std::optional<Color> color)
+{
+    EncoderConfig* encoder = getMutableEncoder(bankNumber, position);
+
+    if (encoder == nullptr)
+        return false;
+
+    encoder->ledColor = color;
+
+    return true;
+}
+
+
+// ============================================================
+// ENCODER BUTTON ACCESS
+// ============================================================
+
+const EncoderButtonConfig* Config::getEncoderButton(uint8_t bankNumber,
+                                                    uint8_t position) const
+{
+    const EncoderConfig* encoder = getEncoder(bankNumber, position);
+
+    if (encoder == nullptr)
+        return nullptr;
+
+    return &encoder->button;
+}
+
+
+// ============================================================
+// ENCODER BUTTON NAME
+// ============================================================
+
+bool Config::setEncoderButtonName(uint8_t bankNumber,
+                                  uint8_t position,
+                                  const std::string& name)
+{
+    EncoderButtonConfig* button = getMutableEncoderButton(bankNumber, position);
+
+    if (button == nullptr)
+        return false;
+
+    button->name = name;
+
+    return true;
+}
+
+
+// ============================================================
+// ENCODER BUTTON MIDI NOTE
+// ============================================================
+
+bool Config::setEncoderButtonMidiNote(uint8_t bankNumber,
+                                      uint8_t position,
+                                      std::optional<uint8_t> note)
+{
+    EncoderButtonConfig* button = getMutableEncoderButton(bankNumber, position);
+
+    if (button == nullptr)
+        return false;
+
+    if (note.has_value() && *note > 127)
+        return false;
+
+    button->midiNote = note;
+
+    return true;
+}
+
+
+// ============================================================
+// ENCODER BUTTON FUNCTION
+// ============================================================
+
+bool Config::setEncoderButtonFunction(uint8_t bankNumber,
+                                      uint8_t position,
+                                      ButtonFunction function)
+{
+    EncoderButtonConfig* button = getMutableEncoderButton(bankNumber, position);
+
+    if (button == nullptr)
+        return false;
+
+    if (function != ButtonFunction::ENCODER_RESET &&
+        function != ButtonFunction::NOTE)
+        return false;
+
+    button->function = function;
+
+    return true;
+}
+
+
+// ============================================================
+// ENCODER BUTTON MODE
+// ============================================================
+
+bool Config::setEncoderButtonMode(uint8_t bankNumber,
+                                  uint8_t position,
+                                  ButtonMode mode)
+{
+    EncoderButtonConfig* button = getMutableEncoderButton(bankNumber, position);
+
+    if (button == nullptr)
+        return false;
+
+    if (mode != ButtonMode::MOMENTARY &&
+        mode != ButtonMode::ON_OFF)
+        return false;
+
+    button->mode = mode;
+
+    return true;
+}
+
+
+// ============================================================
+// GENERAL BUTTON ACCESS
+// ============================================================
+
+const ButtonConfig* Config::getButton(uint8_t buttonNumber) const
 {
     if (buttonNumber < 65 || buttonNumber > 73)
+        return nullptr;
+
+    return &buttons[buttonNumber - 65];
+}
+
+
+// ============================================================
+// GENERAL BUTTON ACTIVE
+// ============================================================
+
+bool Config::setButtonActive(uint8_t buttonNumber,
+                             bool active)
+{
+    ButtonConfig* button = getMutableButton(buttonNumber);
+
+    if (button == nullptr)
         return false;
 
-    ObjectConfig* button = getObject(ElementType::BUTTON, buttonNumber);
+    button->active = active;
 
-    if (button == nullptr ||
-        getObject(ElementType::ENCODER, encoderNumber) == nullptr ||
-        !button->midiNote.has_value() ||
-        button->buttonFunction != ButtonFunction::ENCODER_RESET)
-        return false;
-
-    button->targetEncoder = encoderNumber;
     return true;
 }
 
-// Geeft de encoder terug die door een button gereset wordt.
-std::optional<uint8_t> Config::getButtonTargetEncoder(uint8_t buttonNumber) const
-{
-    const ObjectConfig* button = getObject(ElementType::BUTTON, buttonNumber);
 
-    return button != nullptr ? button->targetEncoder : std::nullopt;
+// ============================================================
+// GENERAL BUTTON NAME
+// ============================================================
+
+bool Config::setButtonName(uint8_t buttonNumber,
+                           const std::string& name)
+{
+    ButtonConfig* button = getMutableButton(buttonNumber);
+
+    if (button == nullptr)
+        return false;
+
+    button->name = name;
+
+    return true;
 }
 
-// Stelt de bank in waarnaar een button schakelt.
-bool Config::setButtonTargetBank(uint8_t buttonNumber, uint8_t bankNumber)
+
+// ============================================================
+// GENERAL BUTTON MIDI NOTE
+// ============================================================
+
+bool Config::setButtonMidiNote(uint8_t buttonNumber,
+                               std::optional<uint8_t> note)
 {
-    if (buttonNumber < 65 || buttonNumber > 72 ||
-        !isValidBankNumber(bankNumber))
+    ButtonConfig* button = getMutableButton(buttonNumber);
+
+    if (button == nullptr)
         return false;
 
-    ObjectConfig* button = getObject(ElementType::BUTTON, buttonNumber);
-
-    if (button == nullptr ||
-        !button->midiNote.has_value() ||
-        button->buttonFunction != ButtonFunction::BANK_CHANGE)
+    if (note.has_value() && *note > 127)
         return false;
 
-    for (uint8_t otherNumber = 65; otherNumber <= 72; otherNumber++)
+    button->midiNote = note;
+
+    return true;
+}
+
+
+// ============================================================
+// GENERAL BUTTON FUNCTION
+// ============================================================
+
+bool Config::setButtonFunction(uint8_t buttonNumber,
+                               ButtonFunction function)
+{
+    ButtonConfig* button = getMutableButton(buttonNumber);
+
+    if (button == nullptr)
+        return false;
+
+    if (buttonNumber <= 72)
     {
-        if (otherNumber == buttonNumber)
-            continue;
-
-        const ObjectConfig* other = getObject(ElementType::BUTTON, otherNumber);
-
-        if (other != nullptr && other->targetBank == bankNumber)
+        if (function != ButtonFunction::NOTE &&
+            function != ButtonFunction::BANK_CHANGE)
+            return false;
+    }
+    else
+    {
+        if (function != ButtonFunction::NOTE &&
+            function != ButtonFunction::BANK_RESET)
             return false;
     }
 
+    button->function = function;
+
+    return true;
+}
+
+
+// ============================================================
+// GENERAL BUTTON MODE
+// ============================================================
+
+bool Config::setButtonMode(uint8_t buttonNumber,
+                           ButtonMode mode)
+{
+    ButtonConfig* button = getMutableButton(buttonNumber);
+
+    if (button == nullptr)
+        return false;
+
+    if (mode != ButtonMode::MOMENTARY &&
+        mode != ButtonMode::ON_OFF)
+        return false;
+
+    button->mode = mode;
+
+    return true;
+}
+
+
+// ============================================================
+// GENERAL BUTTON TARGET BANK
+// ============================================================
+
+bool Config::setButtonTargetBank(uint8_t buttonNumber,
+                                 std::optional<uint8_t> bankNumber)
+{
+    ButtonConfig* button = getMutableButton(buttonNumber);
+
+    if (button == nullptr || buttonNumber == 73)
+        return false;
+
+    if (bankNumber.has_value() &&
+        (*bankNumber == 0 || *bankNumber > bankCount))
+        return false;
+
     button->targetBank = bankNumber;
+
     return true;
 }
 
-// Geeft de bank terug waarnaar een button schakelt.
-std::optional<uint8_t> Config::getButtonTargetBank(uint8_t buttonNumber) const
+
+// ============================================================
+// MULTIFUNCTIONAL BUTTON: RESET CURRENT BANK
+// ============================================================
+
+bool Config::setButtonResetCurrentBank(bool enabled)
 {
-    const ObjectConfig* button = getObject(ElementType::BUTTON, buttonNumber);
+    ButtonConfig* button = getMutableButton(73);
 
-    return button != nullptr ? button->targetBank : std::nullopt;
-}
-
-
-// LEDRING CONFIGURATIE
-
-// Stelt de individuele kleur van een LED-ring in.
-bool Config::setLedringColor(
-    uint8_t bankNumber,
-    uint8_t encoderPosition,
-    const Color& color)
-{
-    if (!isValidBankNumber(bankNumber) ||
-        !isValidEncoderPosition(encoderPosition))
+    if (button == nullptr)
         return false;
 
-    bankLedringColors[bankNumber - 1][encoderPosition - 1] = color;
+    button->resetCurrentBank = enabled;
+
+    if (enabled)
+    {
+        button->resetAllBanks = false;
+        button->resetBanks.fill(false);
+    }
+
     return true;
 }
 
-// Geeft de individuele kleur van een LED-ring terug.
-std::optional<Color> Config::getLedringColor(
-    uint8_t bankNumber,
-    uint8_t encoderPosition) const
-{
-    if (!isValidBankNumber(bankNumber) ||
-        !isValidEncoderPosition(encoderPosition))
-        return std::nullopt;
 
-    return bankLedringColors[bankNumber - 1][encoderPosition - 1];
-}
+// ============================================================
+// MULTIFUNCTIONAL BUTTON: RESET ALL BANKS
+// ============================================================
 
-// Stelt de kleur van een volledige bank in.
-bool Config::setBankColor(uint8_t bankNumber, const Color& color)
+bool Config::setButtonResetAllBanks(bool enabled)
 {
-    if (!isValidBankNumber(bankNumber))
+    ButtonConfig* button = getMutableButton(73);
+
+    if (button == nullptr)
         return false;
 
-    bankColors[bankNumber - 1] = color;
+    button->resetAllBanks = enabled;
+
+    if (enabled)
+    {
+        button->resetCurrentBank = false;
+        button->resetBanks.fill(false);
+    }
+
     return true;
 }
 
-// Geeft de kleur van een volledige bank terug.
-std::optional<Color> Config::getBankColor(uint8_t bankNumber) const
-{
-    if (!isValidBankNumber(bankNumber))
-        return std::nullopt;
 
-    return bankColors[bankNumber - 1];
+// ============================================================
+// MULTIFUNCTIONAL BUTTON: RESET SELECTED BANKS
+// ============================================================
+
+bool Config::setButtonResetBanks(const std::array<bool, 8>& resetBanks)
+{
+    ButtonConfig* button = getMutableButton(73);
+
+    if (button == nullptr)
+        return false;
+
+    for (uint8_t i = 0; i < resetBanks.size(); i++)
+    {
+        if (resetBanks[i] && (i + 1) > bankCount)
+            return false;
+    }
+
+    button->resetBanks = resetBanks;
+
+    bool anyBankSelected = false;
+
+    for (bool selected : resetBanks)
+    {
+        if (selected)
+        {
+            anyBankSelected = true;
+            break;
+        }
+    }
+
+    if (anyBankSelected)
+    {
+        button->resetCurrentBank = false;
+        button->resetAllBanks = false;
+    }
+
+    return true;
 }

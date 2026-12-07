@@ -6,14 +6,17 @@
 #include <QStringList>
 #include <QList>
 
+#include <optional>
+#include <cstdint>
+
+#include "buttonfunction.h"
+#include "buttonmode.h"
 
 class QCheckBox;
-
 
 namespace Ui {
 class ButtonWidget;
 }
-
 
 class ButtonWidget : public QWidget
 {
@@ -26,27 +29,6 @@ public:
 
 
     // ========================================================
-    // BUTTON FUNCTIONS
-    // ========================================================
-
-    enum class ButtonFunction {
-        MidiButton,
-        BankChange,
-        BankReset
-    };
-
-
-    // ========================================================
-    // BUTTON MODES
-    // ========================================================
-
-    enum class ButtonMode {
-        Momentary,
-        OnOff
-    };
-
-
-    // ========================================================
     // BUTTON CONFIGURATION
     // ========================================================
 
@@ -54,17 +36,15 @@ public:
     {
         QString name;
 
-        int midiNote = 60;
+        std::optional<uint8_t> midiNote = std::nullopt;
 
-        ButtonFunction function = ButtonFunction::MidiButton;
+        ButtonFunction function = ButtonFunction::NOTE;
 
-        ButtonMode mode = ButtonMode::Momentary;
+        ButtonMode mode = ButtonMode::MOMENTARY;
 
         int targetBank = 1;
 
         bool active = false;
-
-        // BANK RESET CONFIGURATION
 
         bool resetCurrentBank = false;
 
@@ -72,6 +52,20 @@ public:
 
         QList<int> resetBanks;
     };
+
+
+    // ========================================================
+    // SET BUTTON CONFIGURATION
+    // ========================================================
+
+    void setButtonConfiguration(
+        int buttonNumber,
+        const ButtonConfiguration &config
+        );
+
+    void setMultifunctionalButtonConfiguration(
+        const ButtonConfiguration &config
+        );
 
 
     // ========================================================

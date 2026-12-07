@@ -3,36 +3,52 @@
 
 #include <QMainWindow>
 
+#include "config.h"
+#include "idmanager.h"
+
 QT_BEGIN_NAMESPACE
 namespace Ui {
 class MainWindow;
 }
 QT_END_NAMESPACE
 
-class QTabWidget;
-class BankWidget;
-class ButtonWidget;
+class ConfigurationEditor;
 
 class MainWindow : public QMainWindow
 {
     Q_OBJECT
 
 public:
+
     explicit MainWindow(QWidget *parent = nullptr);
+
     ~MainWindow();
 
+
 private:
+
+    // ========================================================
+    // CONFIGURATION
+    // ========================================================
+
+    IDManager idManager;
+
+    Config config;
+
+
+    // ========================================================
+    // GUI
+    // ========================================================
+
     Ui::MainWindow *ui;
 
-    QTabWidget *encoderBankTabs = nullptr;
 
-    ButtonWidget *buttonWidget = nullptr;
+    // ========================================================
+    // CONFIGURATION EDITOR
+    // ========================================================
 
-    void setupBankEncoders(
-        BankWidget *bank,
-        QTabWidget *encoderTabs,
-        int bankNumber
-        );
+    ConfigurationEditor *configurationEditor = nullptr;
+
 };
 
 #endif // MAINWINDOW_H

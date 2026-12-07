@@ -12,7 +12,40 @@
 #include <QVBoxLayout>
 #include <QGridLayout>
 #include <QWidget>
+#include <QLayoutItem>
 
+
+    // ============================================================
+    // OPTIONAL MIDI NOTE CONVERSION
+    // ============================================================
+
+    static std::optional<uint8_t> midiNoteFromSpinBox(
+        const QSpinBox *spinBox)
+{
+    int note = spinBox->value();
+
+    if (note == -1) {
+        return std::nullopt;
+    }
+
+    return static_cast<uint8_t>(note);
+}
+
+
+static int midiNoteToSpinBox(
+    const std::optional<uint8_t> &note)
+{
+    if (!note.has_value()) {
+        return -1;
+    }
+
+    return static_cast<int>(*note);
+}
+
+
+// ============================================================
+// CONSTRUCTOR
+// ============================================================
 
 ButtonWidget::ButtonWidget(QWidget *parent)
     : QWidget(parent)
@@ -22,43 +55,42 @@ ButtonWidget::ButtonWidget(QWidget *parent)
 
 
     // ========================================================
-    // BUTTON SELECTION
+    // OPTIONAL MIDI NOTE CONFIGURATION
+    // ========================================================
+
+    // -1 represents no MIDI Note.
+    // 0 through 127 are valid MIDI Notes.
+
+    for (int i = 1; i <= 8; i++) {
+
+        QSpinBox *midiNoteSpin =
+            findChild<QSpinBox*>(
+                QString("spinMidiNote%1").arg(i)
+                );
+
+        if (midiNoteSpin) {
+            midiNoteSpin->setRange(-1, 127);
+            midiNoteSpin->setSpecialValueText("None");
+        }
+    }
+
+    ui->spinMidiNoteMulti->setRange(-1, 127);
+    ui->spinMidiNoteMulti->setSpecialValueText("None");
+
+
+    // ========================================================
+    // INITIALIZATION
     // ========================================================
 
     setupButtonSelection();
 
-
-    // ========================================================
-    // BUTTON NAMES
-    // ========================================================
-
     setupButtonNames();
-
-
-    // ========================================================
-    // BANK RESET CONFIGURATION
-    // ========================================================
 
     setupBankResetConfiguration();
 
-
-    // ========================================================
-    // BUTTON CONNECTIONS
-    // ========================================================
-
     setupButtonConnections();
 
-
-    // ========================================================
-    // MULTIFUNCTIONAL BUTTON CONNECTIONS
-    // ========================================================
-
     setupMultifunctionalButtonConnections();
-
-
-    // ========================================================
-    // INITIAL BUTTON STATES
-    // ========================================================
 
     for (int i = 1; i <= 8; i++) {
         updateButtonState(i);
@@ -67,6 +99,10 @@ ButtonWidget::ButtonWidget(QWidget *parent)
     updateMultifunctionalButtonState();
 }
 
+
+// ============================================================
+// DESTRUCTOR
+// ============================================================
 
 ButtonWidget::~ButtonWidget()
 {
@@ -80,14 +116,9 @@ ButtonWidget::~ButtonWidget()
 
 void ButtonWidget::setupButtonSelection()
 {
-    // REMOVE ALL INITIAL TABS
-
     while (ui->tabWidgetButtons->count() > 0) {
         ui->tabWidgetButtons->removeTab(0);
     }
-
-
-    // CONNECT REGULAR BUTTON CHECKBOXES
 
     for (int i = 1; i <= 8; i++) {
 
@@ -100,7 +131,6 @@ void ButtonWidget::setupButtonSelection()
             continue;
         }
 
-
         connect(checkbox,
                 &QCheckBox::toggled,
                 this,
@@ -110,9 +140,6 @@ void ButtonWidget::setupButtonSelection()
                 });
     }
 
-
-    // CONNECT MULTIFUNCTIONAL CHECKBOX
-
     connect(ui->checkMultifunctional,
             &QCheckBox::toggled,
             this,
@@ -121,33 +148,23 @@ void ButtonWidget::setupButtonSelection()
                 updateMultifunctionalActiveState(active);
             });
 
-
-    // INITIAL TABS
-
     updateButtonTabs();
 }
 
 
+// ============================================================
 // UPDATE BUTTON TABS
+// ============================================================
 
 void ButtonWidget::updateButtonTabs()
 {
-    // REMEMBER CURRENT TAB
-
     QWidget *currentPage = ui->tabWidgetButtons->currentWidget();
-
-
-    // REMOVE EXISTING TABS
 
     while (ui->tabWidgetButtons->count() > 0) {
         ui->tabWidgetButtons->removeTab(0);
     }
 
-
     QWidget *firstActivePage = nullptr;
-
-
-    // ADD ACTIVE REGULAR BUTTONS
 
     for (int i = 1; i <= 8; i++) {
 
@@ -161,22 +178,18 @@ void ButtonWidget::updateButtonTabs()
                 QString("pageButton%1").arg(i)
                 );
 
-
         if (!checkbox || !page) {
             continue;
         }
-
 
         if (!checkbox->isChecked()) {
             continue;
         }
 
-
         QLineEdit *nameEdit =
             findChild<QLineEdit*>(
                 QString("lineEditButtonName%1").arg(i)
                 );
-
 
         QString tabName;
 
@@ -184,25 +197,16 @@ void ButtonWidget::updateButtonTabs()
             tabName = nameEdit->text().trimmed();
         }
 
-
         if (tabName.isEmpty()) {
             tabName = "Button " + QString::number(i);
         }
 
-
-        ui->tabWidgetButtons->addTab(
-            page,
-            tabName
-            );
-
+        ui->tabWidgetButtons->addTab(page, tabName);
 
         if (!firstActivePage) {
             firstActivePage = page;
         }
     }
-
-
-    // ADD MULTIFUNCTIONAL BUTTON
 
     if (ui->checkMultifunctional->isChecked()) {
 
@@ -211,29 +215,19 @@ void ButtonWidget::updateButtonTabs()
         QString tabName =
             ui->lineEditButtonNameMulti->text().trimmed();
 
-
         if (tabName.isEmpty()) {
             tabName = "Multifunctional";
         }
 
-
-        ui->tabWidgetButtons->addTab(
-            page,
-            tabName
-            );
-
+        ui->tabWidgetButtons->addTab(page, tabName);
 
         if (!firstActivePage) {
             firstActivePage = page;
         }
     }
 
-
-    // RESTORE CURRENT TAB WHEN POSSIBLE
-
     int previousIndex =
         ui->tabWidgetButtons->indexOf(currentPage);
-
 
     if (previousIndex >= 0) {
 
@@ -246,7 +240,9 @@ void ButtonWidget::updateButtonTabs()
 }
 
 
+// ============================================================
 // UPDATE REGULAR BUTTON ACTIVATION
+// ============================================================
 
 void ButtonWidget::updateButtonActiveState(
     int buttonNumber,
@@ -260,7 +256,9 @@ void ButtonWidget::updateButtonActiveState(
 }
 
 
+// ============================================================
 // UPDATE MULTIFUNCTIONAL BUTTON ACTIVATION
+// ============================================================
 
 void ButtonWidget::updateMultifunctionalActiveState(bool active)
 {
@@ -278,8 +276,6 @@ void ButtonWidget::updateMultifunctionalActiveState(bool active)
 
 void ButtonWidget::setupButtonNames()
 {
-    // REGULAR BUTTONS
-
     for (int i = 1; i <= 8; i++) {
 
         QLineEdit *nameEdit =
@@ -287,11 +283,9 @@ void ButtonWidget::setupButtonNames()
                 QString("lineEditButtonName%1").arg(i)
                 );
 
-
         if (!nameEdit) {
             continue;
         }
-
 
         connect(nameEdit,
                 &QLineEdit::textChanged,
@@ -303,12 +297,8 @@ void ButtonWidget::setupButtonNames()
                     emit buttonConfigurationChanged(i);
                 });
 
-
         updateButtonTabName(i);
     }
-
-
-    // MULTIFUNCTIONAL BUTTON
 
     connect(ui->lineEditButtonNameMulti,
             &QLineEdit::textChanged,
@@ -320,12 +310,13 @@ void ButtonWidget::setupButtonNames()
                 emit multifunctionalConfigurationChanged();
             });
 
-
     updateMultifunctionalTabName();
 }
 
 
+// ============================================================
 // UPDATE REGULAR BUTTON TAB NAME
+// ============================================================
 
 void ButtonWidget::updateButtonTabName(int buttonNumber)
 {
@@ -339,58 +330,45 @@ void ButtonWidget::updateButtonTabName(int buttonNumber)
             QString("pageButton%1").arg(buttonNumber)
             );
 
-
     if (!nameEdit || !page) {
         return;
     }
 
-
     QString name = nameEdit->text().trimmed();
-
 
     if (name.isEmpty()) {
         name = "Button " + QString::number(buttonNumber);
     }
 
-
-    int tabIndex = ui->tabWidgetButtons->indexOf(page);
-
+    int tabIndex =
+        ui->tabWidgetButtons->indexOf(page);
 
     if (tabIndex >= 0) {
-
-        ui->tabWidgetButtons->setTabText(
-            tabIndex,
-            name
-            );
+        ui->tabWidgetButtons->setTabText(tabIndex, name);
     }
 }
 
 
+// ============================================================
 // UPDATE MULTIFUNCTIONAL TAB NAME
+// ============================================================
 
 void ButtonWidget::updateMultifunctionalTabName()
 {
     QString name =
         ui->lineEditButtonNameMulti->text().trimmed();
 
-
     if (name.isEmpty()) {
         name = "Multifunctional";
     }
-
 
     int tabIndex =
         ui->tabWidgetButtons->indexOf(
             ui->pageMultifunctional
             );
 
-
     if (tabIndex >= 0) {
-
-        ui->tabWidgetButtons->setTabText(
-            tabIndex,
-            name
-            );
+        ui->tabWidgetButtons->setTabText(tabIndex, name);
     }
 }
 
@@ -423,15 +401,10 @@ void ButtonWidget::setupButtonConnections()
                 QString("spinMidiNote%1").arg(i)
                 );
 
-
         if (!functionCombo || !modeCombo ||
             !bankCombo || !midiNoteSpin) {
-
             continue;
         }
-
-
-        // FUNCTION CHANGED
 
         connect(functionCombo,
                 qOverload<int>(&QComboBox::currentIndexChanged),
@@ -443,9 +416,6 @@ void ButtonWidget::setupButtonConnections()
                     emit buttonConfigurationChanged(i);
                 });
 
-
-        // MODE CHANGED
-
         connect(modeCombo,
                 qOverload<int>(&QComboBox::currentIndexChanged),
                 this,
@@ -454,9 +424,6 @@ void ButtonWidget::setupButtonConnections()
                     emit buttonConfigurationChanged(i);
                 });
 
-
-        // TARGET BANK CHANGED
-
         connect(bankCombo,
                 qOverload<int>(&QComboBox::currentIndexChanged),
                 this,
@@ -464,9 +431,6 @@ void ButtonWidget::setupButtonConnections()
                 {
                     emit buttonConfigurationChanged(i);
                 });
-
-
-        // MIDI NOTE CHANGED
 
         connect(midiNoteSpin,
                 qOverload<int>(&QSpinBox::valueChanged),
@@ -479,12 +443,12 @@ void ButtonWidget::setupButtonConnections()
 }
 
 
+// ============================================================
 // MULTIFUNCTIONAL BUTTON CONNECTIONS
+// ============================================================
 
 void ButtonWidget::setupMultifunctionalButtonConnections()
 {
-    // FUNCTION CHANGED
-
     connect(ui->comboFunctionMulti,
             qOverload<int>(&QComboBox::currentIndexChanged),
             this,
@@ -495,9 +459,6 @@ void ButtonWidget::setupMultifunctionalButtonConnections()
                 emit multifunctionalConfigurationChanged();
             });
 
-
-    // MODE CHANGED
-
     connect(ui->comboModeMulti,
             qOverload<int>(&QComboBox::currentIndexChanged),
             this,
@@ -505,9 +466,6 @@ void ButtonWidget::setupMultifunctionalButtonConnections()
             {
                 emit multifunctionalConfigurationChanged();
             });
-
-
-    // MIDI NOTE CHANGED
 
     connect(ui->spinMidiNoteMulti,
             qOverload<int>(&QSpinBox::valueChanged),
@@ -550,16 +508,11 @@ void ButtonWidget::updateButtonState(int buttonNumber)
             QString("labelTargetBank%1").arg(buttonNumber)
             );
 
-
     if (!functionCombo || !modeCombo || !bankCombo) {
         return;
     }
 
-
     bool bankChange = functionCombo->currentIndex() == 1;
-
-
-    // FORCE MOMENTARY FOR BANK CHANGE
 
     if (bankChange) {
 
@@ -568,17 +521,11 @@ void ButtonWidget::updateButtonState(int buttonNumber)
         modeCombo->setCurrentIndex(0);
     }
 
-
-    // MODE
-
     modeCombo->setEnabled(!bankChange);
 
     if (modeLabel) {
         modeLabel->setEnabled(!bankChange);
     }
-
-
-    // TARGET BANK
 
     bankCombo->setEnabled(bankChange);
 
@@ -588,15 +535,14 @@ void ButtonWidget::updateButtonState(int buttonNumber)
 }
 
 
+// ============================================================
 // MULTIFUNCTIONAL BUTTON STATE
+// ============================================================
 
 void ButtonWidget::updateMultifunctionalButtonState()
 {
     bool bankReset =
         ui->comboFunctionMulti->currentIndex() == 1;
-
-
-    // FORCE MOMENTARY FOR BANK RESET
 
     if (bankReset) {
 
@@ -605,15 +551,9 @@ void ButtonWidget::updateMultifunctionalButtonState()
         ui->comboModeMulti->setCurrentIndex(0);
     }
 
-
-    // MODE
-
     ui->comboModeMulti->setEnabled(!bankReset);
 
     ui->labelModeMulti->setEnabled(!bankReset);
-
-
-    // BANK RESET CONFIGURATION VISIBILITY
 
     updateBankResetVisibility();
 }
@@ -625,72 +565,60 @@ void ButtonWidget::updateMultifunctionalButtonState()
 
 void ButtonWidget::setupBankResetConfiguration()
 {
-    // CREATE GROUP BOX
-
     QGroupBox *groupBankReset =
-        new QGroupBox("Bank Reset Configuration",
-                      ui->pageMultifunctional);
+        new QGroupBox(
+            "Bank Reset Configuration",
+            ui->pageMultifunctional
+            );
 
     groupBankReset->setObjectName("groupBankReset");
-
-
-    // MAIN LAYOUT
 
     QVBoxLayout *mainLayout =
         new QVBoxLayout(groupBankReset);
 
-
-    // CURRENT BANK CHECKBOX
-
     checkResetCurrentBank =
-        new QCheckBox("Current Bank", groupBankReset);
+        new QCheckBox(
+            "Current Bank",
+            groupBankReset
+            );
 
     checkResetCurrentBank->setObjectName(
         "checkResetCurrentBank"
         );
 
-
-    // ALL BANKS CHECKBOX
-
     checkResetAllBanks =
-        new QCheckBox("All Banks", groupBankReset);
+        new QCheckBox(
+            "All Banks",
+            groupBankReset
+            );
 
     checkResetAllBanks->setObjectName(
         "checkResetAllBanks"
         );
 
-
     mainLayout->addWidget(checkResetCurrentBank);
 
     mainLayout->addWidget(checkResetAllBanks);
 
-
-    // INDIVIDUAL BANKS
-
     QGroupBox *individualGroup =
-        new QGroupBox("Individual Banks", groupBankReset);
+        new QGroupBox(
+            "Individual Banks",
+            groupBankReset
+            );
 
     individualGroup->setObjectName(
         "groupIndividualBanks"
         );
 
-
     QGridLayout *bankLayout =
         new QGridLayout(individualGroup);
 
-
     mainLayout->addWidget(individualGroup);
-
-
-    // ADD INDIVIDUAL GROUP TO MAIN LAYOUT
 
     ui->layoutMultifunctional->insertWidget(
         1,
         groupBankReset
         );
-
-
-    // CURRENT BANK CONNECTION
 
     connect(checkResetCurrentBank,
             &QCheckBox::toggled,
@@ -709,9 +637,6 @@ void ButtonWidget::setupBankResetConfiguration()
                 emit multifunctionalConfigurationChanged();
             });
 
-
-    // ALL BANKS CONNECTION
-
     connect(checkResetAllBanks,
             &QCheckBox::toggled,
             this,
@@ -729,40 +654,35 @@ void ButtonWidget::setupBankResetConfiguration()
                 emit multifunctionalConfigurationChanged();
             });
 
-
-    // INITIAL VISIBILITY
-
     groupBankReset->setVisible(false);
-
-
-    // INITIAL SELECTION STATE
 
     updateBankResetSelection();
 }
 
 
+// ============================================================
 // UPDATE BANK RESET VISIBILITY
+// ============================================================
 
 void ButtonWidget::updateBankResetVisibility()
 {
     QGroupBox *groupBankReset =
         findChild<QGroupBox*>("groupBankReset");
 
-
     if (!groupBankReset) {
         return;
     }
 
-
     bool bankReset =
         ui->comboFunctionMulti->currentIndex() == 1;
-
 
     groupBankReset->setVisible(bankReset);
 }
 
 
+// ============================================================
 // UPDATE BANK RESET SELECTION
+// ============================================================
 
 void ButtonWidget::updateBankResetSelection()
 {
@@ -770,41 +690,33 @@ void ButtonWidget::updateBankResetSelection()
         checkResetCurrentBank->isChecked() ||
         checkResetAllBanks->isChecked();
 
-
-    // ENABLE / DISABLE INDIVIDUAL BANKS
-
     for (QCheckBox *checkbox : bankResetCheckboxes) {
-
         checkbox->setEnabled(!specialSelection);
     }
 }
 
 
+// ============================================================
 // UPDATE INDIVIDUAL BANK CHECKBOXES
+// ============================================================
 
 void ButtonWidget::updateBankResetBanks()
 {
     QGroupBox *individualGroup =
         findChild<QGroupBox*>("groupIndividualBanks");
 
-
     if (!individualGroup) {
         return;
     }
-
 
     QGridLayout *bankLayout =
         qobject_cast<QGridLayout*>(
             individualGroup->layout()
             );
 
-
     if (!bankLayout) {
         return;
     }
-
-
-    // REMEMBER PREVIOUS SELECTIONS
 
     QList<int> selectedBanks;
 
@@ -818,9 +730,6 @@ void ButtonWidget::updateBankResetBanks()
         }
     }
 
-
-    // REMOVE OLD CHECKBOXES
-
     while (QLayoutItem *item = bankLayout->takeAt(0)) {
 
         if (QWidget *widget = item->widget()) {
@@ -830,11 +739,7 @@ void ButtonWidget::updateBankResetBanks()
         delete item;
     }
 
-
     bankResetCheckboxes.clear();
-
-
-    // CREATE CHECKBOXES FOR AVAILABLE BANKS
 
     for (int i = 0; i < availableBankNames.size(); i++) {
 
@@ -846,19 +751,14 @@ void ButtonWidget::updateBankResetBanks()
                 individualGroup
                 );
 
-
         checkbox->setProperty(
             "bankNumber",
             bankNumber
             );
 
-
         checkbox->setChecked(
             selectedBanks.contains(bankNumber)
             );
-
-
-        // BANK SELECTION CHANGED
 
         connect(checkbox,
                 &QCheckBox::toggled,
@@ -867,9 +767,6 @@ void ButtonWidget::updateBankResetBanks()
                 {
                     emit multifunctionalConfigurationChanged();
                 });
-
-
-        // GRID POSITION
 
         int row = i / 3;
         int column = i % 3;
@@ -880,24 +777,28 @@ void ButtonWidget::updateBankResetBanks()
             column
             );
 
-
         bankResetCheckboxes.append(checkbox);
     }
-
 
     updateBankResetSelection();
 }
 
 
 // ============================================================
-// CONFIGURATION RETRIEVAL
+// SET REGULAR BUTTON CONFIGURATION
 // ============================================================
 
-ButtonWidget::ButtonConfiguration
-ButtonWidget::getButtonConfiguration(int buttonNumber) const
+void ButtonWidget::setButtonConfiguration(
+    int buttonNumber,
+    const ButtonConfiguration &config)
 {
-    ButtonConfiguration config;
+    if (buttonNumber < 1 || buttonNumber > 8) {
+        return;
+    }
 
+    // Prevent configuration loading from emitting signals.
+
+    QSignalBlocker blocker(this);
 
     QLineEdit *nameEdit =
         findChild<QLineEdit*>(
@@ -929,127 +830,255 @@ ButtonWidget::getButtonConfiguration(int buttonNumber) const
             QString("checkButton%1").arg(buttonNumber)
             );
 
-
     if (!nameEdit || !functionCombo || !modeCombo ||
         !bankCombo || !midiNoteSpin || !activeCheckbox) {
-
-        return config;
+        return;
     }
 
 
     // NAME
 
-    config.name = nameEdit->text().trimmed();
-
-
-    // ACTIVE
-
-    config.active = activeCheckbox->isChecked();
+    nameEdit->setText(config.name);
 
 
     // MIDI NOTE
 
-    config.midiNote = midiNoteSpin->value();
+    midiNoteSpin->setValue(
+        midiNoteToSpinBox(config.midiNote)
+        );
 
 
     // FUNCTION
 
-    if (functionCombo->currentIndex() == 1) {
-
-        config.function = ButtonFunction::BankChange;
-
+    if (config.function == ButtonFunction::BANK_CHANGE) {
+        functionCombo->setCurrentIndex(1);
     } else {
-
-        config.function = ButtonFunction::MidiButton;
+        functionCombo->setCurrentIndex(0);
     }
 
 
     // MODE
 
-    if (modeCombo->currentIndex() == 1) {
-
-        config.mode = ButtonMode::OnOff;
-
+    if (config.mode == ButtonMode::ON_OFF) {
+        modeCombo->setCurrentIndex(1);
     } else {
-
-        config.mode = ButtonMode::Momentary;
+        modeCombo->setCurrentIndex(0);
     }
 
 
     // TARGET BANK
 
+    int bankIndex = bankCombo->findData(config.targetBank);
+
+    if (bankIndex >= 0) {
+        bankCombo->setCurrentIndex(bankIndex);
+    }
+
+
+    // ACTIVE
+
+    activeCheckbox->setChecked(config.active);
+
+
+    // UPDATE VISUAL STATE
+
+    updateButtonState(buttonNumber);
+
+    updateButtonTabName(buttonNumber);
+
+    updateButtonTabs();
+}
+
+
+// ============================================================
+// SET MULTIFUNCTIONAL BUTTON CONFIGURATION
+// ============================================================
+
+void ButtonWidget::setMultifunctionalButtonConfiguration(
+    const ButtonConfiguration &config)
+{
+    QSignalBlocker blocker(this);
+
+
+    // NAME
+
+    ui->lineEditButtonNameMulti->setText(config.name);
+
+
+    // MIDI NOTE
+
+    ui->spinMidiNoteMulti->setValue(
+        midiNoteToSpinBox(config.midiNote)
+        );
+
+
+    // FUNCTION
+
+    if (config.function == ButtonFunction::BANK_RESET) {
+        ui->comboFunctionMulti->setCurrentIndex(1);
+    } else {
+        ui->comboFunctionMulti->setCurrentIndex(0);
+    }
+
+
+    // MODE
+
+    if (config.mode == ButtonMode::ON_OFF) {
+        ui->comboModeMulti->setCurrentIndex(1);
+    } else {
+        ui->comboModeMulti->setCurrentIndex(0);
+    }
+
+
+    // ACTIVE
+
+    ui->checkMultifunctional->setChecked(config.active);
+
+
+    // RESET CURRENT BANK
+
+    checkResetCurrentBank->setChecked(
+        config.resetCurrentBank
+        );
+
+
+    // RESET ALL BANKS
+
+    checkResetAllBanks->setChecked(
+        config.resetAllBanks
+        );
+
+
+    // RESET INDIVIDUAL BANKS
+
+    for (QCheckBox *checkbox : bankResetCheckboxes) {
+
+        int bankNumber =
+            checkbox->property("bankNumber").toInt();
+
+        checkbox->setChecked(
+            config.resetBanks.contains(bankNumber)
+            );
+    }
+
+
+    // UPDATE VISUAL STATE
+
+    updateBankResetSelection();
+
+    updateMultifunctionalButtonState();
+
+    updateMultifunctionalTabName();
+
+    updateButtonTabs();
+}
+
+
+// ============================================================
+// CONFIGURATION RETRIEVAL
+// ============================================================
+
+ButtonWidget::ButtonConfiguration
+ButtonWidget::getButtonConfiguration(int buttonNumber) const
+{
+    ButtonConfiguration config;
+
+    QLineEdit *nameEdit =
+        findChild<QLineEdit*>(
+            QString("lineEditButtonName%1").arg(buttonNumber)
+            );
+
+    QComboBox *functionCombo =
+        findChild<QComboBox*>(
+            QString("comboFunction%1").arg(buttonNumber)
+            );
+
+    QComboBox *modeCombo =
+        findChild<QComboBox*>(
+            QString("comboMode%1").arg(buttonNumber)
+            );
+
+    QComboBox *bankCombo =
+        findChild<QComboBox*>(
+            QString("comboTargetBank%1").arg(buttonNumber)
+            );
+
+    QSpinBox *midiNoteSpin =
+        findChild<QSpinBox*>(
+            QString("spinMidiNote%1").arg(buttonNumber)
+            );
+
+    QCheckBox *activeCheckbox =
+        findChild<QCheckBox*>(
+            QString("checkButton%1").arg(buttonNumber)
+            );
+
+    if (!nameEdit || !functionCombo || !modeCombo ||
+        !bankCombo || !midiNoteSpin || !activeCheckbox) {
+        return config;
+    }
+
+    config.name = nameEdit->text().trimmed();
+
+    config.active = activeCheckbox->isChecked();
+
+    config.midiNote = midiNoteFromSpinBox(midiNoteSpin);
+
+    if (functionCombo->currentIndex() == 1) {
+        config.function = ButtonFunction::BANK_CHANGE;
+    } else {
+        config.function = ButtonFunction::NOTE;
+    }
+
+    if (modeCombo->currentIndex() == 1) {
+        config.mode = ButtonMode::ON_OFF;
+    } else {
+        config.mode = ButtonMode::MOMENTARY;
+    }
+
     config.targetBank = bankCombo->currentData().isValid()
                             ? bankCombo->currentData().toInt()
                             : bankCombo->currentIndex() + 1;
-
 
     return config;
 }
 
 
+// ============================================================
 // MULTIFUNCTIONAL CONFIGURATION
+// ============================================================
 
 ButtonWidget::ButtonConfiguration
 ButtonWidget::getMultifunctionalConfiguration() const
 {
     ButtonConfiguration config;
 
-
-    // NAME
-
     config.name =
         ui->lineEditButtonNameMulti->text().trimmed();
-
-
-    // ACTIVE
 
     config.active =
         ui->checkMultifunctional->isChecked();
 
-
-    // MIDI NOTE
-
     config.midiNote =
-        ui->spinMidiNoteMulti->value();
-
-
-    // FUNCTION
+        midiNoteFromSpinBox(ui->spinMidiNoteMulti);
 
     if (ui->comboFunctionMulti->currentIndex() == 1) {
-
-        config.function = ButtonFunction::BankReset;
-
+        config.function = ButtonFunction::BANK_RESET;
     } else {
-
-        config.function = ButtonFunction::MidiButton;
+        config.function = ButtonFunction::NOTE;
     }
-
-
-    // MODE
 
     if (ui->comboModeMulti->currentIndex() == 1) {
-
-        config.mode = ButtonMode::OnOff;
-
+        config.mode = ButtonMode::ON_OFF;
     } else {
-
-        config.mode = ButtonMode::Momentary;
+        config.mode = ButtonMode::MOMENTARY;
     }
-
-
-    // BANK RESET: CURRENT BANK
 
     config.resetCurrentBank =
         checkResetCurrentBank->isChecked();
 
-
-    // BANK RESET: ALL BANKS
-
     config.resetAllBanks =
         checkResetAllBanks->isChecked();
-
-
-    // BANK RESET: INDIVIDUAL BANKS
 
     for (QCheckBox *checkbox : bankResetCheckboxes) {
 
@@ -1060,7 +1089,6 @@ ButtonWidget::getMultifunctionalConfiguration() const
                 );
         }
     }
-
 
     return config;
 }
@@ -1076,7 +1104,6 @@ ButtonWidget::buttonConfiguration(int buttonNumber) const
     if (buttonNumber < 1 || buttonNumber > 8) {
         return ButtonConfiguration();
     }
-
 
     return getButtonConfiguration(buttonNumber);
 }
@@ -1099,12 +1126,10 @@ bool ButtonWidget::isButtonActive(int buttonNumber) const
         return false;
     }
 
-
     QCheckBox *checkbox =
         findChild<QCheckBox*>(
             QString("checkButton%1").arg(buttonNumber)
             );
-
 
     return checkbox && checkbox->isChecked();
 }
@@ -1120,14 +1145,12 @@ QList<int> ButtonWidget::activeButtons() const
 {
     QList<int> buttons;
 
-
     for (int i = 1; i <= 8; i++) {
 
         if (isButtonActive(i)) {
             buttons.append(i);
         }
     }
-
 
     return buttons;
 }
@@ -1139,8 +1162,6 @@ QList<int> ButtonWidget::activeButtons() const
 
 void ButtonWidget::setAvailableBanks(const QStringList &bankNames)
 {
-    // STORE AVAILABLE BANK NAMES
-
     availableBankNames = bankNames;
 
 
@@ -1153,23 +1174,18 @@ void ButtonWidget::setAvailableBanks(const QStringList &bankNames)
                 QString("comboTargetBank%1").arg(i)
                 );
 
-
         if (!bankCombo) {
             continue;
         }
-
 
         int previousBank =
             bankCombo->currentData().isValid()
                 ? bankCombo->currentData().toInt()
                 : bankCombo->currentIndex() + 1;
 
-
         QSignalBlocker blocker(bankCombo);
 
-
         bankCombo->clear();
-
 
         for (int j = 0; j < bankNames.size() && j < 8; j++) {
 
@@ -1179,18 +1195,15 @@ void ButtonWidget::setAvailableBanks(const QStringList &bankNames)
                 );
         }
 
-
         if (bankCombo->count() == 0) {
             continue;
         }
-
 
         int newIndex = qBound(
             0,
             previousBank - 1,
             bankCombo->count() - 1
             );
-
 
         bankCombo->setCurrentIndex(newIndex);
     }
@@ -1200,6 +1213,12 @@ void ButtonWidget::setAvailableBanks(const QStringList &bankNames)
 
     updateBankResetBanks();
 
+
+    // NOTIFY CONFIGURATION CHANGES
+
+    for (int i = 1; i <= 8; i++) {
+        emit buttonConfigurationChanged(i);
+    }
 
     emit multifunctionalConfigurationChanged();
 }

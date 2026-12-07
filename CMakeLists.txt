@@ -11,31 +11,44 @@ qt_standard_project_setup()
 
 qt_add_executable(MidicontrollerSimulator
     WIN32 MACOSX_BUNDLE
+
+    # Main
     main.cpp
     mainwindow.cpp
     mainwindow.h
     mainwindow.ui
 
-
-
-    idmanager.h idmanager.cpp
+    # ID Management
+    idmanager.h
+    idmanager.cpp
     elementtype.h
-    config.h config.cpp
-    objectconfig.h
+
+    # Configuration
+    config.h
+    config.cpp
+    configuration.h
+
+    # Shared definitions
     color.h
     buttonfunction.h
     buttonmode.h
-    bankwidget.h bankwidget.cpp bankwidget.ui
-    encoderwidget.h encoderwidget.cpp encoderwidget.ui
-    buttonwidget.h buttonwidget.cpp buttonwidget.ui
 
+    # Bank Widget
+    bankwidget.h
+    bankwidget.cpp
+    bankwidget.ui
 
+    # Encoder Widget
+    encoderwidget.h
+    encoderwidget.cpp
+    encoderwidget.ui
 
-
-
-
-
-
+    # Button Widget
+    buttonwidget.h
+    buttonwidget.cpp
+    buttonwidget.ui
+    configuration.h
+    configurationeditor.h configurationeditor.cpp
 )
 
 qt_add_translations(
@@ -50,7 +63,7 @@ target_link_libraries(MidicontrollerSimulator
 )
 
 install(TARGETS MidicontrollerSimulator
-    BUNDLE  DESTINATION .
+    BUNDLE DESTINATION .
     RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
     LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}
 )
@@ -60,4 +73,5 @@ qt_generate_deploy_app_script(
     OUTPUT_SCRIPT deploy_script
     NO_UNSUPPORTED_PLATFORM_ERROR
 )
+
 install(SCRIPT ${deploy_script})
