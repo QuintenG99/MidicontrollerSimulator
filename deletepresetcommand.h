@@ -1,0 +1,31 @@
+#ifndef DELETEPRESETCOMMAND_H
+#define DELETEPRESETCOMMAND_H
+
+#include <cstdint>
+
+#include "command.h"
+#include "presetmanager.h"
+
+class DeletePresetCommand : public Command
+{
+private:
+
+    PresetManager& presetManager;
+
+    uint16_t presetID;
+
+
+public:
+
+    // Constructor
+    DeletePresetCommand(
+        PresetManager& presetManager,
+        uint16_t presetID
+        );
+
+
+    // Execute command
+    bool execute() override;
+};
+
+#endif // DELETEPRESETCOMMAND_H

@@ -1,0 +1,986 @@
+#include "preset.h"
+
+#include <QJsonArray>
+#include <QJsonDocument>
+#include <QJsonValue>
+#include <QFile>
+#include <QFileInfo>
+#include <QDir>
+
+#include <limits>
+
+
+namespace
+{
+
+// ============================================================
+// JSON HELPER FUNCTIONS
+// ============================================================
+
+QJsonValue optionalToJson(const std::optional<uint8_t>& value)
+{
+    if (!value.has_value())
+        return QJsonValue(QJsonValue::Null);
+
+    return QJsonValue(static_cast<int>(*value));
+}
+
+
+bool jsonToOptionalUint8(const QJsonValue& value,
+                         std::optional<uint8_t>& result)
+{
+    if (value.isNull())
+    {
+        result = std::nullopt;
+        return true;
+    }
+
+    if (!value.isDouble())
+        return false;
+
+    double number = value.toDouble();
+
+    if (number < 0 || number > 255 ||
+        number != static_cast<int>(number))
+        return false;
+
+    result = static_cast<uint8_t>(number);
+
+    return true;
+}
+
+
+// ============================================================
+// COLOR SERIALIZATION
+// ============================================================
+
+QJsonValue colorToJson(const std::optional<Color>& color)
+{
+    if (!color.has_value())
+        return QJsonValue(QJsonValue::Null);
+
+    QJsonObject object;
+
+    object["red"] = static_cast<int>(color->red);
+    object["green"] = static_cast<int>(color->green);
+    object["blue"] = static_cast<int>(color->blue);
+
+    return object;
+}
+
+
+bool jsonToColor(const QJsonValue& value,
+                 std::optional<Color>& color)
+{
+    if (value.isNull())
+    {
+        color = std::nullopt;
+        return true;
+    }
+
+    if (!value.isObject())
+        return false;
+
+    QJsonObject object = value.toObject();
+
+    if (!object["red"].isDouble() ||
+        !object["green"].isDouble() ||
+        !object["blue"].isDouble())
+        return false;
+
+    int red = object["red"].toInt(-1);
+    int green = object["green"].toInt(-1);
+    int blue = object["blue"].toInt(-1);
+
+    if (red < 0 || red > 255 ||
+        green < 0 || green > 255 ||
+        blue < 0 || blue > 255)
+        return false;
+
+    color = Color{
+        static_cast<uint8_t>(red),
+        static_cast<uint8_t>(green),
+        static_cast<uint8_t>(blue)
+    };
+
+    return true;
+}
+
+
+// ============================================================
+// JSON VALUE VALIDATION
+// ============================================================
+
+bool jsonToUint8(const QJsonValue& value, uint8_t& result)
+{
+    if (!value.isDouble())
+        return false;
+
+    double number = value.toDouble();
+
+    if (number < 0 || number > 255 ||
+        number != static_cast<int>(number))
+        return false;
+
+    result = static_cast<uint8_t>(number);
+
+    return true;
+}
+
+
+bool jsonToUint16(const QJsonValue& value, uint16_t& result)
+{
+    if (!value.isDouble())
+        return false;
+
+    double number = value.toDouble();
+
+    if (number < 0 ||
+        number > std::numeric_limits<uint16_t>::max() ||
+        number != static_cast<int>(number))
+        return false;
+
+    result = static_cast<uint16_t>(number);
+
+    return true;
+}
+
+
+bool jsonToBool(const QJsonValue& value, bool& result)
+{
+    if (!value.isBool())
+        return false;
+
+    result = value.toBool();
+
+    return true;
+}
+
+
+// ============================================================
+// ENUM SERIALIZATION
+// ============================================================
+
+bool jsonToButtonFunction(const QJsonValue& value,
+                          ButtonFunction& result)
+{
+    uint8_t number;
+
+    if (!jsonToUint8(value, number))
+        return false;
+
+    if (number > static_cast<uint8_t>(ButtonFunction::BANK_CHANGE))
+        return false;
+
+    result = static_cast<ButtonFunction>(number);
+
+    return true;
+}
+
+
+bool jsonToButtonMode(const QJsonValue& value,
+                      ButtonMode& result)
+{
+    uint8_t number;
+
+    if (!jsonToUint8(value, number))
+        return false;
+
+    if (number > static_cast<uint8_t>(ButtonMode::ON_OFF))
+        return false;
+
+    result = static_cast<ButtonMode>(number);
+
+    return true;
+}
+
+
+// ============================================================
+// ID VALIDATION
+// ============================================================
+
+bool validateID(const QJsonValue& value,
+                uint16_t expectedID)
+{
+    uint16_t receivedID;
+
+    if (!jsonToUint16(value, receivedID))
+        return false;
+
+    return receivedID == expectedID;
+}
+
+
+// ============================================================
+// ENCODER BUTTON SERIALIZATION
+// ============================================================
+
+QJsonObject encoderButtonToJson(const EncoderButtonConfig& button)
+{
+    QJsonObject object;
+
+    object["id"] = static_cast<int>(button.id);
+    object["active"] = button.active;
+    object["name"] = QString::fromStdString(button.name);
+
+    object["midiNote"] = optionalToJson(button.midiNote);
+
+    object["function"] = static_cast<int>(button.function);
+    object["mode"] = static_cast<int>(button.mode);
+
+    return object;
+}
+
+
+bool jsonToEncoderButton(const QJsonObject& object,
+                         Config& config,
+                         uint8_t bank,
+                         uint8_t position)
+{
+    const EncoderButtonConfig* original =
+        config.getEncoderButton(bank, position);
+
+    if (original == nullptr)
+        return false;
+
+    if (!validateID(object["id"], original->id))
+        return false;
+
+    bool active;
+    bool valid;
+
+    if (!jsonToBool(object["active"], active))
+        return false;
+
+    if (!object["name"].isString())
+        return false;
+
+    std::string name = object["name"].toString().toStdString();
+
+    std::optional<uint8_t> midiNote;
+
+    if (!jsonToOptionalUint8(object["midiNote"], midiNote))
+        return false;
+
+    if (midiNote.has_value() && *midiNote > 127)
+        return false;
+
+    ButtonFunction function;
+
+    if (!jsonToButtonFunction(object["function"], function))
+        return false;
+
+    ButtonMode mode;
+
+    if (!jsonToButtonMode(object["mode"], mode))
+        return false;
+
+    valid = config.setEncoderButtonActive(bank, position, active);
+
+    if (!valid)
+        return false;
+
+    valid = config.setEncoderButtonName(bank, position, name);
+
+    if (!valid)
+        return false;
+
+    valid = config.setEncoderButtonMidiNote(bank, position, midiNote);
+
+    if (!valid)
+        return false;
+
+    valid = config.setEncoderButtonFunction(bank, position, function);
+
+    if (!valid)
+        return false;
+
+    valid = config.setEncoderButtonMode(bank, position, mode);
+
+    return valid;
+}
+
+
+// ============================================================
+// ENCODER SERIALIZATION
+// ============================================================
+
+QJsonObject encoderToJson(const EncoderConfig& encoder)
+{
+    QJsonObject object;
+
+    object["id"] = static_cast<int>(encoder.id);
+    object["name"] = QString::fromStdString(encoder.name);
+
+    object["midiChannel"] = optionalToJson(encoder.midiChannel);
+    object["midiNote"] = optionalToJson(encoder.midiNote);
+
+    object["minMidiCCValue"] = static_cast<int>(encoder.minMidiCCValue);
+    object["maxMidiCCValue"] = static_cast<int>(encoder.maxMidiCCValue);
+
+    object["ledColor"] = colorToJson(encoder.ledColor);
+
+    object["button"] = encoderButtonToJson(encoder.button);
+
+    return object;
+}
+
+
+bool jsonToEncoder(const QJsonObject& object,
+                   Config& config,
+                   const IDManager& idManager,
+                   uint8_t bank,
+                   uint8_t position)
+{
+    const EncoderConfig* original =
+        config.getEncoder(bank, position);
+
+    if (original == nullptr)
+        return false;
+
+    uint8_t encoderNumber = ((bank - 1) * 8) + position;
+
+    uint16_t expectedID =
+        idManager.getID(ElementType::ENCODER, encoderNumber);
+
+    if (!validateID(object["id"], expectedID))
+        return false;
+
+    if (!object["name"].isString())
+        return false;
+
+    std::string name = object["name"].toString().toStdString();
+
+    std::optional<uint8_t> midiChannel;
+    std::optional<uint8_t> midiNote;
+
+    if (!jsonToOptionalUint8(object["midiChannel"], midiChannel))
+        return false;
+
+    if (!jsonToOptionalUint8(object["midiNote"], midiNote))
+        return false;
+
+    if (midiChannel.has_value() &&
+        (*midiChannel < 1 || *midiChannel > 16))
+        return false;
+
+    if (midiNote.has_value() && *midiNote > 127)
+        return false;
+
+    uint8_t minValue;
+    uint8_t maxValue;
+
+    if (!jsonToUint8(object["minMidiCCValue"], minValue))
+        return false;
+
+    if (!jsonToUint8(object["maxMidiCCValue"], maxValue))
+        return false;
+
+    std::optional<Color> ledColor;
+
+    if (!jsonToColor(object["ledColor"], ledColor))
+        return false;
+
+    if (!object["button"].isObject())
+        return false;
+
+    if (!config.setEncoderName(bank, position, name))
+        return false;
+
+    if (!config.setEncoderMidiChannel(bank, position, midiChannel))
+        return false;
+
+    if (!config.setEncoderMidiNote(bank, position, midiNote))
+        return false;
+
+    if (!config.setEncoderMidiCCRange(bank, position, minValue, maxValue))
+        return false;
+
+    if (!config.setEncoderLedColor(bank, position, ledColor))
+        return false;
+
+    return jsonToEncoderButton(
+        object["button"].toObject(),
+        config,
+        bank,
+        position
+        );
+}
+
+
+// ============================================================
+// BANK SERIALIZATION
+// ============================================================
+
+QJsonObject bankToJson(const BankConfig& bank)
+{
+    QJsonObject object;
+
+    object["id"] = static_cast<int>(bank.id);
+    object["name"] = QString::fromStdString(bank.name);
+
+    object["ledColor"] = colorToJson(bank.ledColor);
+
+    QJsonArray activeEncoders;
+
+    for (bool active : bank.activeEncoders)
+        activeEncoders.append(active);
+
+    object["activeEncoders"] = activeEncoders;
+
+    QJsonArray encoders;
+
+    for (const EncoderConfig& encoder : bank.encoders)
+        encoders.append(encoderToJson(encoder));
+
+    object["encoders"] = encoders;
+
+    return object;
+}
+
+
+bool jsonToBank(const QJsonObject& object,
+                Config& config,
+                const IDManager& idManager,
+                uint8_t bankNumber)
+{
+    const BankConfig* original = config.getBank(bankNumber);
+
+    if (original == nullptr)
+        return false;
+
+    uint16_t expectedID =
+        idManager.getID(ElementType::BANK, bankNumber);
+
+    if (!validateID(object["id"], expectedID))
+        return false;
+
+    if (!object["name"].isString())
+        return false;
+
+    std::string name = object["name"].toString().toStdString();
+
+    std::optional<Color> ledColor;
+
+    if (!jsonToColor(object["ledColor"], ledColor))
+        return false;
+
+    if (!object["activeEncoders"].isArray())
+        return false;
+
+    QJsonArray activeEncoders = object["activeEncoders"].toArray();
+
+    if (activeEncoders.size() != 8)
+        return false;
+
+    if (!object["encoders"].isArray())
+        return false;
+
+    QJsonArray encoders = object["encoders"].toArray();
+
+    if (encoders.size() != 8)
+        return false;
+
+    if (!config.setBankName(bankNumber, name))
+        return false;
+
+    if (!config.setBankLedColor(bankNumber, ledColor))
+        return false;
+
+    for (uint8_t i = 0; i < 8; i++)
+    {
+        bool active;
+
+        if (!jsonToBool(activeEncoders[i], active))
+            return false;
+
+        if (!config.setEncoderActive(bankNumber, i + 1, active))
+            return false;
+    }
+
+    for (uint8_t i = 0; i < 8; i++)
+    {
+        if (!encoders[i].isObject())
+            return false;
+
+        if (!jsonToEncoder(
+                encoders[i].toObject(),
+                config,
+                idManager,
+                bankNumber,
+                i + 1))
+            return false;
+    }
+
+    return true;
+}
+
+
+// ============================================================
+// GENERAL BUTTON SERIALIZATION
+// ============================================================
+
+QJsonObject buttonToJson(const ButtonConfig& button)
+{
+    QJsonObject object;
+
+    object["id"] = static_cast<int>(button.id);
+
+    object["name"] = QString::fromStdString(button.name);
+
+    object["active"] = button.active;
+
+    object["midiNote"] = optionalToJson(button.midiNote);
+
+    object["function"] = static_cast<int>(button.function);
+
+    object["mode"] = static_cast<int>(button.mode);
+
+    object["targetBank"] = optionalToJson(button.targetBank);
+
+    object["resetCurrentBank"] = button.resetCurrentBank;
+
+    object["resetAllBanks"] = button.resetAllBanks;
+
+    QJsonArray resetBanks;
+
+    for (bool reset : button.resetBanks)
+        resetBanks.append(reset);
+
+    object["resetBanks"] = resetBanks;
+
+    return object;
+}
+
+
+bool jsonToButton(const QJsonObject& object,
+                  Config& config,
+                  uint8_t buttonNumber)
+{
+    const ButtonConfig* original =
+        config.getButton(buttonNumber);
+
+    if (original == nullptr)
+        return false;
+
+    if (!validateID(object["id"], original->id))
+        return false;
+
+    if (!object["name"].isString())
+        return false;
+
+    std::string name = object["name"].toString().toStdString();
+
+    bool active;
+
+    if (!jsonToBool(object["active"], active))
+        return false;
+
+    std::optional<uint8_t> midiNote;
+
+    if (!jsonToOptionalUint8(object["midiNote"], midiNote))
+        return false;
+
+    if (midiNote.has_value() && *midiNote > 127)
+        return false;
+
+    ButtonFunction function;
+
+    if (!jsonToButtonFunction(object["function"], function))
+        return false;
+
+    ButtonMode mode;
+
+    if (!jsonToButtonMode(object["mode"], mode))
+        return false;
+
+    std::optional<uint8_t> targetBank;
+
+    if (!jsonToOptionalUint8(object["targetBank"], targetBank))
+        return false;
+
+    bool resetCurrentBank;
+    bool resetAllBanks;
+
+    if (!jsonToBool(object["resetCurrentBank"], resetCurrentBank))
+        return false;
+
+    if (!jsonToBool(object["resetAllBanks"], resetAllBanks))
+        return false;
+
+    if (!object["resetBanks"].isArray())
+        return false;
+
+    QJsonArray resetBanksJson = object["resetBanks"].toArray();
+
+    if (resetBanksJson.size() != 8)
+        return false;
+
+    std::array<bool, 8> resetBanks{};
+
+    for (uint8_t i = 0; i < 8; i++)
+    {
+        if (!jsonToBool(resetBanksJson[i], resetBanks[i]))
+            return false;
+    }
+
+    if (!config.setButtonActive(buttonNumber, active))
+        return false;
+
+    if (!config.setButtonName(buttonNumber, name))
+        return false;
+
+    if (!config.setButtonMidiNote(buttonNumber, midiNote))
+        return false;
+
+    if (!config.setButtonFunction(buttonNumber, function))
+        return false;
+
+    if (!config.setButtonMode(buttonNumber, mode))
+        return false;
+
+    if (buttonNumber != 73)
+    {
+        if (!config.setButtonTargetBank(buttonNumber, targetBank))
+            return false;
+    }
+    else if (targetBank.has_value())
+    {
+        return false;
+    }
+
+    if (buttonNumber == 73)
+    {
+        if (!config.setButtonResetCurrentBank(resetCurrentBank))
+            return false;
+
+        if (!config.setButtonResetAllBanks(resetAllBanks))
+            return false;
+
+        if (!config.setButtonResetBanks(resetBanks))
+            return false;
+    }
+    else
+    {
+        if (resetCurrentBank || resetAllBanks)
+            return false;
+
+        for (bool reset : resetBanks)
+        {
+            if (reset)
+                return false;
+        }
+    }
+
+    return true;
+}
+
+}
+
+
+// ============================================================
+// CONSTRUCTOR
+// ============================================================
+
+Preset::Preset(const Config& config, const IDManager& idManager)
+    : configuration(config),
+    lcdID(idManager.getID(ElementType::LCD, 1))
+{
+}
+
+
+// ============================================================
+// CONFIGURATION ACCESS
+// ============================================================
+
+const Config& Preset::getConfiguration() const
+{
+    return configuration;
+}
+
+
+// ============================================================
+// LCD ACCESS
+// ============================================================
+
+uint16_t Preset::getLcdID() const
+{
+    return lcdID;
+}
+
+
+// ============================================================
+// JSON SERIALIZATION
+// ============================================================
+
+QJsonObject Preset::toJson(uint16_t presetID,
+                           const std::string& presetName) const
+{
+    QJsonObject root;
+
+    // Metadata
+    QJsonObject metadata;
+
+    metadata["id"] = static_cast<int>(presetID);
+    metadata["name"] = QString::fromStdString(presetName);
+    metadata["version"] = 1;
+
+    root["metadata"] = metadata;
+
+
+    // Configuration
+    QJsonObject configObject;
+
+    // LCD
+    QJsonObject lcdObject;
+
+    lcdObject["id"] = static_cast<int>(lcdID);
+
+    configObject["lcd"] = lcdObject;
+
+
+    // Bank count
+    configObject["bankCount"] =
+        static_cast<int>(configuration.getBankCount());
+
+
+    // Banks
+    QJsonArray banks;
+
+    for (uint8_t bankNumber = 1; bankNumber <= 8; bankNumber++)
+    {
+        const BankConfig* bank = configuration.getBank(bankNumber);
+
+        banks.append(bankToJson(*bank));
+    }
+
+    configObject["banks"] = banks;
+
+
+    // General buttons
+    QJsonArray buttons;
+
+    for (uint8_t buttonNumber = 65; buttonNumber <= 73; buttonNumber++)
+    {
+        const ButtonConfig* button =
+            configuration.getButton(buttonNumber);
+
+        buttons.append(buttonToJson(*button));
+    }
+
+    configObject["buttons"] = buttons;
+
+    root["configuration"] = configObject;
+
+    return root;
+}
+
+
+// ============================================================
+// JSON DESERIALIZATION
+// ============================================================
+
+std::optional<Preset> Preset::fromJson(
+    const QJsonObject& json,
+    const IDManager& idManager,
+    uint16_t* presetID,
+    std::string* presetName)
+{
+    if (!json["metadata"].isObject() ||
+        !json["configuration"].isObject())
+        return std::nullopt;
+
+    QJsonObject metadata = json["metadata"].toObject();
+
+    uint16_t receivedID;
+
+    if (!jsonToUint16(metadata["id"], receivedID))
+        return std::nullopt;
+
+    if (!metadata["name"].isString())
+        return std::nullopt;
+
+    if (!metadata["version"].isDouble() ||
+        metadata["version"].toInt() != 1)
+        return std::nullopt;
+
+    std::string receivedName =
+        metadata["name"].toString().toStdString();
+
+    QJsonObject configObject =
+        json["configuration"].toObject();
+
+
+    // ========================================================
+    // LCD VALIDATION
+    // ========================================================
+
+    if (!configObject["lcd"].isObject())
+        return std::nullopt;
+
+    QJsonObject lcdObject = configObject["lcd"].toObject();
+
+    uint16_t receivedLcdID;
+
+    if (!jsonToUint16(lcdObject["id"], receivedLcdID))
+        return std::nullopt;
+
+    uint16_t expectedLcdID =
+        idManager.getID(ElementType::LCD, 1);
+
+    if (receivedLcdID != expectedLcdID)
+        return std::nullopt;
+
+
+    // ========================================================
+    // CREATE CONFIGURATION
+    // ========================================================
+
+    Config config(idManager);
+
+
+    // Bank count
+    uint8_t bankCount;
+
+    if (!jsonToUint8(configObject["bankCount"], bankCount))
+        return std::nullopt;
+
+    if (bankCount > 8)
+        return std::nullopt;
+
+    if (!config.setBankCount(bankCount))
+        return std::nullopt;
+
+
+    // ========================================================
+    // BANKS
+    // ========================================================
+
+    if (!configObject["banks"].isArray())
+        return std::nullopt;
+
+    QJsonArray banks = configObject["banks"].toArray();
+
+    if (banks.size() != 8)
+        return std::nullopt;
+
+    for (uint8_t i = 0; i < 8; i++)
+    {
+        if (!banks[i].isObject())
+            return std::nullopt;
+
+        if (!jsonToBank(
+                banks[i].toObject(),
+                config,
+                idManager,
+                i + 1))
+            return std::nullopt;
+    }
+
+
+    // ========================================================
+    // GENERAL BUTTONS
+    // ========================================================
+
+    if (!configObject["buttons"].isArray())
+        return std::nullopt;
+
+    QJsonArray buttons = configObject["buttons"].toArray();
+
+    if (buttons.size() != 9)
+        return std::nullopt;
+
+    for (uint8_t i = 0; i < 9; i++)
+    {
+        if (!buttons[i].isObject())
+            return std::nullopt;
+
+        if (!jsonToButton(
+                buttons[i].toObject(),
+                config,
+                i + 65))
+            return std::nullopt;
+    }
+
+
+    // ========================================================
+    // RETURN METADATA
+    // ========================================================
+
+    if (presetID != nullptr)
+        *presetID = receivedID;
+
+    if (presetName != nullptr)
+        *presetName = receivedName;
+
+
+    return Preset(config, idManager);
+}
+
+
+// ============================================================
+// SAVE TO FILE
+// ============================================================
+
+bool Preset::saveToFile(const QString& filePath,
+                        uint16_t presetID,
+                        const std::string& presetName) const
+{
+    if (filePath.isEmpty() || presetName.empty())
+        return false;
+
+    QJsonObject json = toJson(presetID, presetName);
+
+    QJsonDocument document(json);
+
+    QFile file(filePath);
+
+    if (!file.open(QIODevice::WriteOnly | QIODevice::Truncate))
+        return false;
+
+    qint64 bytesWritten =
+        file.write(document.toJson(QJsonDocument::Indented));
+
+    file.close();
+
+    return bytesWritten >= 0;
+}
+
+
+// ============================================================
+// LOAD FROM FILE
+// ============================================================
+
+std::optional<Preset> Preset::loadFromFile(
+    const QString& filePath,
+    const IDManager& idManager,
+    uint16_t* presetID,
+    std::string* presetName)
+{
+    QFile file(filePath);
+
+    if (!file.open(QIODevice::ReadOnly))
+        return std::nullopt;
+
+    QByteArray data = file.readAll();
+
+    file.close();
+
+    QJsonParseError error;
+
+    QJsonDocument document =
+        QJsonDocument::fromJson(data, &error);
+
+    if (error.error != QJsonParseError::NoError)
+        return std::nullopt;
+
+    if (!document.isObject())
+        return std::nullopt;
+
+    return fromJson(
+        document.object(),
+        idManager,
+        presetID,
+        presetName
+        );
+}

@@ -50,6 +50,29 @@ qt_add_executable(MidicontrollerSimulator
     configuration.h
     configurationeditor.h configurationeditor.cpp
     debugconfigurationviewer.h debugconfigurationviewer.cpp debugconfigurationviewer.ui
+    Sim_ButtonState.h
+    Sim_ElementType.h
+    sim_led.h sim_led.cpp
+    sim_ledmanager.h sim_ledmanager.cpp
+    sim_ledring.h sim_ledring.cpp
+    sim_encoderwidget.h sim_encoderwidget.cpp
+    sim_encoder.h sim_encoder.cpp
+    sim_button.h sim_button.cpp
+    sim_buttonwidget.h sim_buttonwidget.cpp
+    sim_lcd.h sim_lcd.cpp
+    sim_lcdwidget.h sim_lcdwidget.cpp
+    sim_controller.h sim_controller.cpp
+    preset.h preset.cpp
+    presetmanager.h presetmanager.cpp
+    savepresetcommand.h savepresetcommand.cpp
+    deletepresetcommand.h deletepresetcommand.cpp
+    renamepresetcommand.h renamepresetcommand.cpp
+    uploadpresetcommand.h uploadpresetcommand.cpp
+    Command.h
+    sim_presetreceiver.h sim_presetreceiver.cpp
+    sim_controller.h sim_controller.cpp
+    sim_bank.h sim_bank.cpp
+    sim_bankwidget.h sim_bankwidget.cpp
 )
 
 qt_add_translations(
