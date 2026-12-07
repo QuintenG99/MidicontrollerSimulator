@@ -73,6 +73,7 @@ qt_add_executable(MidicontrollerSimulator
     sim_controller.h sim_controller.cpp
     sim_bank.h sim_bank.cpp
     sim_bankwidget.h sim_bankwidget.cpp
+    presetmanagerwidget.h presetmanagerwidget.cpp presetmanagerwidget.ui
 )
 
 qt_add_translations(

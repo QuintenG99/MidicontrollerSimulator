@@ -1,10 +1,44 @@
 #ifndef SIM_BANK_H
 #define SIM_BANK_H
 
+#include <array>
+#include <memory>
+#include <cstdint>
+
+#include "sim_encoder.h"
+#include "configuration.h"
+
 class Sim_Bank
 {
+private:
+    // Bank identification
+    uint16_t id;
+    uint8_t bankNumber;
+
+    // Encoder management
+    std::array<std::unique_ptr<Sim_Encoder>, 8> encoders;
+
 public:
-    Sim_Bank();
+    // Constructor
+    Sim_Bank(
+        uint16_t id,
+        uint8_t bankNumber,
+        const BankConfig& configuration
+        );
+
+    // Getters
+    uint16_t getID() const;
+    uint8_t getBankNumber() const;
+
+    Sim_Encoder* getEncoder(uint8_t position);
+    const Sim_Encoder* getEncoder(uint8_t position) const;
+
+    // Encoder management
+    bool hasEncoder(uint8_t position) const;
+
+    // Encoder control
+    void resetEncoder(uint8_t position);
+    void resetAllEncoders();
 };
 
 #endif // SIM_BANK_H

@@ -5,6 +5,9 @@
 
 #include "config.h"
 #include "idmanager.h"
+#include "presetmanager.h"
+#include "sim_controller.h"
+#include "sim_presetreceiver.h"
 
 QT_BEGIN_NAMESPACE
 namespace Ui {
@@ -14,6 +17,7 @@ QT_END_NAMESPACE
 
 class ConfigurationEditor;
 class DebugConfigurationViewer;
+class PresetManagerWidget;
 
 class MainWindow : public QMainWindow
 {
@@ -38,6 +42,24 @@ private:
 
 
     // ========================================================
+    // PRESET MANAGEMENT
+    // ========================================================
+
+    PresetManager presetManager;
+
+    PresetManagerWidget *presetManagerWidget = nullptr;
+
+
+    // ========================================================
+    // DIGITAL CLONE
+    // ========================================================
+
+    Sim_Controller simController;
+
+    Sim_PresetReceiver simPresetReceiver;
+
+
+    // ========================================================
     // GUI
     // ========================================================
 
@@ -56,6 +78,13 @@ private:
     // ========================================================
 
     DebugConfigurationViewer *debugConfigurationViewer = nullptr;
+
+
+    // ========================================================
+    // PRIVATE FUNCTIONS
+    // ========================================================
+
+    void savePreset();
 
 };
 
