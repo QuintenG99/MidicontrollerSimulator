@@ -121,6 +121,8 @@ DebugConfigurationViewer::DebugConfigurationViewer(
 
     setupTree();
 
+    setupPresetTree();
+
 
     // ========================================================
     // AUTOMATIC CONFIGURATION REFRESH
@@ -171,8 +173,6 @@ void DebugConfigurationViewer::setupTree()
     ui->treeConfiguration->setUniformRowHeights(true);
 
     ui->treeConfiguration->setColumnWidth(0, 180);
-
-    ui->treeConfiguration->setExpandsOnDoubleClick(true);
 
 
     // ========================================================
@@ -864,4 +864,173 @@ void DebugConfigurationViewer::displayButton(uint8_t buttonNumber)
                 );
         }
     }
+}
+
+
+// ============================================================
+// PRESET MANAGER DEBUG SETUP
+// ============================================================
+
+void DebugConfigurationViewer::setupPresetTree()
+{
+    QTreeWidget *tree = ui->treePresetManager;
+
+    tree->setColumnCount(2);
+
+    tree->setHeaderLabels({
+        "Operation",
+        "Result"
+    });
+
+    tree->setAlternatingRowColors(true);
+
+    tree->setRootIsDecorated(false);
+
+    tree->setUniformRowHeights(true);
+
+    tree->setColumnWidth(0, 180);
+
+
+    // ========================================================
+    // PRESET SAVED
+    // ========================================================
+
+    statusPresetSaved = new QTreeWidgetItem(tree);
+
+    statusPresetSaved->setText(0, "Preset Saved");
+
+
+    // ========================================================
+    // JSON CREATED
+    // ========================================================
+
+    statusJsonCreated = new QTreeWidgetItem(tree);
+
+    statusJsonCreated->setText(0, "JSON Created");
+
+
+    // ========================================================
+    // PRESET RENAMED
+    // ========================================================
+
+    statusPresetRenamed = new QTreeWidgetItem(tree);
+
+    statusPresetRenamed->setText(0, "Preset Renamed");
+
+
+    // ========================================================
+    // PRESET DELETED
+    // ========================================================
+
+    statusPresetDeleted = new QTreeWidgetItem(tree);
+
+    statusPresetDeleted->setText(0, "Preset Deleted");
+
+
+    // ========================================================
+    // PRESET RECEIVED
+    // ========================================================
+
+    statusPresetReceived = new QTreeWidgetItem(tree);
+
+    statusPresetReceived->setText(0, "Preset Received");
+
+
+    // ========================================================
+    // INITIAL STATUS
+    // ========================================================
+
+    setPresetSavedStatus(false);
+
+    setJsonCreatedStatus(false);
+
+    setPresetRenamedStatus(false);
+
+    setPresetDeletedStatus(false);
+
+    setPresetReceivedStatus(false);
+}
+
+
+// ============================================================
+// UPDATE PRESET STATUS
+// ============================================================
+
+void DebugConfigurationViewer::updatePresetStatus(
+    QTreeWidgetItem *item,
+    bool success
+    )
+{
+    if (item == nullptr)
+        return;
+
+    item->setText(
+        1,
+        success ? "TRUE" : "FALSE"
+        );
+}
+
+
+// ============================================================
+// PRESET SAVED STATUS
+// ============================================================
+
+void DebugConfigurationViewer::setPresetSavedStatus(bool success)
+{
+    updatePresetStatus(
+        statusPresetSaved,
+        success
+        );
+}
+
+
+// ============================================================
+// JSON CREATED STATUS
+// ============================================================
+
+void DebugConfigurationViewer::setJsonCreatedStatus(bool success)
+{
+    updatePresetStatus(
+        statusJsonCreated,
+        success
+        );
+}
+
+
+// ============================================================
+// PRESET RENAMED STATUS
+// ============================================================
+
+void DebugConfigurationViewer::setPresetRenamedStatus(bool success)
+{
+    updatePresetStatus(
+        statusPresetRenamed,
+        success
+        );
+}
+
+
+// ============================================================
+// PRESET DELETED STATUS
+// ============================================================
+
+void DebugConfigurationViewer::setPresetDeletedStatus(bool success)
+{
+    updatePresetStatus(
+        statusPresetDeleted,
+        success
+        );
+}
+
+
+// ============================================================
+// PRESET RECEIVED STATUS
+// ============================================================
+
+void DebugConfigurationViewer::setPresetReceivedStatus(bool success)
+{
+    updatePresetStatus(
+        statusPresetReceived,
+        success
+        );
 }

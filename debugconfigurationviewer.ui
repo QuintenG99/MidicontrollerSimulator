@@ -3,34 +3,59 @@
  <class>DebugConfigurationViewer</class>
  <widget class="QWidget" name="DebugConfigurationViewer">
   <property name="windowTitle">
-   <string>Debug Configuration Viewer</string>
+   <string>Debug Viewer</string>
   </property>
   <layout class="QVBoxLayout" name="verticalLayout">
    <property name="spacing">
     <number>6</number>
    </property>
    <item>
-    <widget class="QLabel" name="labelTitle">
-     <property name="text">
-      <string>Debug Configuration</string>
-     </property>
-     <property name="alignment">
-      <set>Qt::AlignmentFlag::AlignCenter</set>
-     </property>
-    </widget>
-   </item>
-   <item>
-    <widget class="QTreeWidget" name="treeConfiguration">
-     <column>
-      <property name="text">
-       <string>Property</string>
-      </property>
-     </column>
-     <column>
-      <property name="text">
-       <string>Value</string>
-      </property>
-     </column>
+    <widget class="QToolBox" name="toolBoxDebug">
+
+     <widget class="QWidget" name="configurationDebugPage">
+      <attribute name="label">
+       <string>Configuration Debug</string>
+      </attribute>
+      <layout class="QVBoxLayout" name="configurationDebugLayout">
+       <item>
+        <widget class="QTreeWidget" name="treeConfiguration">
+         <column>
+          <property name="text">
+           <string>Property</string>
+          </property>
+         </column>
+         <column>
+          <property name="text">
+           <string>Value</string>
+          </property>
+         </column>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+
+     <widget class="QWidget" name="presetDebugPage">
+      <attribute name="label">
+       <string>Preset Manager Debug</string>
+      </attribute>
+      <layout class="QVBoxLayout" name="presetDebugLayout">
+       <item>
+        <widget class="QTreeWidget" name="treePresetManager">
+         <column>
+          <property name="text">
+           <string>Operation</string>
+          </property>
+         </column>
+         <column>
+          <property name="text">
+           <string>Result</string>
+          </property>
+         </column>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+
     </widget>
    </item>
   </layout>

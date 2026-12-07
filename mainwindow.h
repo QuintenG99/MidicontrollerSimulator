@@ -86,6 +86,17 @@ private:
 
     void savePreset();
 
+
+signals:
+
+    // ========================================================
+    // PRESET DEBUG SIGNALS
+    // ========================================================
+
+    void presetSavedStatusChanged(bool success);
+
+    void jsonCreatedStatusChanged(bool success);
+
 };
 
 #endif // MAINWINDOW_H

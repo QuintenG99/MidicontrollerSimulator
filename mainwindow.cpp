@@ -11,6 +11,7 @@
 #include <QPushButton>
 #include <QInputDialog>
 #include <QMessageBox>
+#include <QFileInfo>
 
 
 // ============================================================
@@ -100,6 +101,25 @@ MainWindow::MainWindow(QWidget *parent)
 
 
     // ========================================================
+    // CONNECT MAINWINDOW DEBUG SIGNALS
+    // ========================================================
+
+    connect(
+        this,
+        &MainWindow::presetSavedStatusChanged,
+        debugConfigurationViewer,
+        &DebugConfigurationViewer::setPresetSavedStatus
+        );
+
+    connect(
+        this,
+        &MainWindow::jsonCreatedStatusChanged,
+        debugConfigurationViewer,
+        &DebugConfigurationViewer::setJsonCreatedStatus
+        );
+
+
+    // ========================================================
     // PRESET MANAGER WIDGET
     // ========================================================
 
@@ -116,6 +136,32 @@ MainWindow::MainWindow(QWidget *parent)
         );
 
     ui->presetLayout->addWidget(presetManagerWidget);
+
+
+    // ========================================================
+    // CONNECT PRESET MANAGER DEBUG SIGNALS
+    // ========================================================
+
+    connect(
+        presetManagerWidget,
+        &PresetManagerWidget::presetRenamed,
+        debugConfigurationViewer,
+        &DebugConfigurationViewer::setPresetRenamedStatus
+        );
+
+    connect(
+        presetManagerWidget,
+        &PresetManagerWidget::presetDeleted,
+        debugConfigurationViewer,
+        &DebugConfigurationViewer::setPresetDeletedStatus
+        );
+
+    connect(
+        presetManagerWidget,
+        &PresetManagerWidget::presetReceived,
+        debugConfigurationViewer,
+        &DebugConfigurationViewer::setPresetReceivedStatus
+        );
 
 
     // ========================================================
@@ -162,6 +208,7 @@ void MainWindow::savePreset()
     if (!accepted)
         return;
 
+
     if (presetName.trimmed().isEmpty())
     {
         QMessageBox::warning(
@@ -174,15 +221,28 @@ void MainWindow::savePreset()
     }
 
 
-    // Execute SavePresetCommand.
+    // ========================================================
+    // GENERATE EXPECTED PRESET ID
+    // ========================================================
+
+    uint16_t newPresetID = presetManager.getNextFreeID();
+
+
+    // ========================================================
+    // EXECUTE SAVE PRESET COMMAND
+    // ========================================================
 
     SavePresetCommand command(
         presetManager,
         presetName.trimmed()
         );
 
+
     if (!command.execute())
     {
+        emit presetSavedStatusChanged(false);
+        emit jsonCreatedStatusChanged(false);
+
         QMessageBox::critical(
             this,
             "Save failed",
@@ -193,10 +253,44 @@ void MainWindow::savePreset()
     }
 
 
-    // Refresh the preset list.
+    // ========================================================
+    // CHECK JSON FILE CREATION
+    // ========================================================
+
+    bool jsonCreated = false;
+
+    auto presetInfo = presetManager.getPresetInfo(newPresetID);
+
+    if (presetInfo.has_value())
+    {
+        QFileInfo fileInfo(presetInfo->filePath);
+
+        jsonCreated =
+            fileInfo.exists() &&
+            fileInfo.isFile() &&
+            fileInfo.size() > 0;
+    }
+
+
+    // ========================================================
+    // UPDATE DEBUG STATUS
+    // ========================================================
+
+    emit presetSavedStatusChanged(true);
+
+    emit jsonCreatedStatusChanged(jsonCreated);
+
+
+    // ========================================================
+    // REFRESH PRESET LIST
+    // ========================================================
 
     presetManagerWidget->refreshPresets();
 
+
+    // ========================================================
+    // SUCCESS MESSAGE
+    // ========================================================
 
     QMessageBox::information(
         this,

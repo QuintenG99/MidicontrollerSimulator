@@ -12,6 +12,7 @@ class DebugConfigurationViewer;
 }
 QT_END_NAMESPACE
 
+class QTreeWidgetItem;
 
 class DebugConfigurationViewer : public QWidget
 {
@@ -19,30 +20,35 @@ class DebugConfigurationViewer : public QWidget
 
 public:
 
-    // ========================================================
-    // CONSTRUCTOR / DESTRUCTOR
-    // ========================================================
-
-    explicit DebugConfigurationViewer(Config& config,
-                                      QWidget *parent = nullptr);
+    explicit DebugConfigurationViewer(
+        Config& config,
+        QWidget *parent = nullptr
+        );
 
     ~DebugConfigurationViewer();
 
 
-protected:
+    // ========================================================
+    // PRESET MANAGER DEBUG STATUS
+    // ========================================================
 
-    // ========================================================
-    // KEYBOARD EVENTS
-    // ========================================================
+    void setPresetSavedStatus(bool success);
+
+    void setJsonCreatedStatus(bool success);
+
+    void setPresetRenamedStatus(bool success);
+
+    void setPresetDeletedStatus(bool success);
+
+    void setPresetReceivedStatus(bool success);
+
+
+protected:
 
     bool eventFilter(QObject *watched, QEvent *event) override;
 
 
 private slots:
-
-    // ========================================================
-    // CONFIGURATION REFRESH
-    // ========================================================
 
     void refreshConfiguration();
 
@@ -55,23 +61,13 @@ private:
 
     Config& config;
 
-
-    // ========================================================
-    // GUI
-    // ========================================================
-
     Ui::DebugConfigurationViewer *ui;
-
-
-    // ========================================================
-    // REFRESH TIMER
-    // ========================================================
 
     QTimer *refreshTimer = nullptr;
 
 
     // ========================================================
-    // TREE CONFIGURATION
+    // CONFIGURATION DEBUG
     // ========================================================
 
     void setupTree();
@@ -82,23 +78,43 @@ private:
 
     void displayBank(uint8_t bankNumber);
 
-    void displayEncoder(uint8_t bankNumber,
-                        uint8_t position);
+    void displayEncoder(
+        uint8_t bankNumber,
+        uint8_t position
+        );
 
-    void displayEncoderButton(uint8_t bankNumber,
-                              uint8_t position);
+    void displayEncoderButton(
+        uint8_t bankNumber,
+        uint8_t position
+        );
 
     void displayButtons();
 
     void displayButton(uint8_t buttonNumber);
 
-
-    // ========================================================
-    // COPY CONFIGURATION
-    // ========================================================
-
     void copySelectedItems();
 
+
+    // ========================================================
+    // PRESET MANAGER DEBUG
+    // ========================================================
+
+    void setupPresetTree();
+
+    void updatePresetStatus(
+        QTreeWidgetItem *item,
+        bool success
+        );
+
+    QTreeWidgetItem *statusPresetSaved = nullptr;
+
+    QTreeWidgetItem *statusJsonCreated = nullptr;
+
+    QTreeWidgetItem *statusPresetRenamed = nullptr;
+
+    QTreeWidgetItem *statusPresetDeleted = nullptr;
+
+    QTreeWidgetItem *statusPresetReceived = nullptr;
 };
 
 #endif // DEBUGCONFIGURATIONVIEWER_H

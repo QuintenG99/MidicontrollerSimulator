@@ -71,6 +71,19 @@ public:
 
     void refreshPresets();
 
+
+signals:
+
+    // ========================================================
+    // PRESET DEBUG SIGNALS
+    // ========================================================
+
+    void presetRenamed(bool success);
+
+    void presetDeleted(bool success);
+
+    void presetReceived(bool success);
+
 };
 
 #endif // PRESETMANAGERWIDGET_H

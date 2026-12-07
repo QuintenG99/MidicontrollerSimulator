@@ -26,7 +26,11 @@ PresetManagerWidget::PresetManagerWidget(
 {
     ui->setupUi(this);
 
-    // Connect buttons.
+
+    // ========================================================
+    // CONNECT BUTTONS
+    // ========================================================
+
     connect(
         ui->btnRenamePreset,
         &QPushButton::clicked,
@@ -48,7 +52,11 @@ PresetManagerWidget::PresetManagerWidget(
         &PresetManagerWidget::uploadSelectedPreset
         );
 
-    // Update buttons when selection changes.
+
+    // ========================================================
+    // UPDATE BUTTONS WHEN SELECTION CHANGES
+    // ========================================================
+
     connect(
         ui->listPresets,
         &QListWidget::itemSelectionChanged,
@@ -56,7 +64,9 @@ PresetManagerWidget::PresetManagerWidget(
         &PresetManagerWidget::updateButtonStates
         );
 
+
     refreshPresets();
+
     updateButtonStates();
 }
 
@@ -101,7 +111,9 @@ void PresetManagerWidget::updateButtonStates()
     bool hasSelection = getSelectedPresetID().has_value();
 
     ui->btnRenamePreset->setEnabled(hasSelection);
+
     ui->btnDeletePreset->setEnabled(hasSelection);
+
     ui->btnUploadPreset->setEnabled(
         hasSelection && static_cast<bool>(uploadHandler)
         );
@@ -154,6 +166,7 @@ void PresetManagerWidget::renameSelectedPreset()
     if (!presetInfo.has_value())
         return;
 
+
     bool accepted = false;
 
     QString newName = QInputDialog::getText(
@@ -168,6 +181,7 @@ void PresetManagerWidget::renameSelectedPreset()
     if (!accepted)
         return;
 
+
     if (newName.trimmed().isEmpty())
     {
         QMessageBox::warning(
@@ -179,13 +193,28 @@ void PresetManagerWidget::renameSelectedPreset()
         return;
     }
 
+
+    // ========================================================
+    // EXECUTE RENAME COMMAND
+    // ========================================================
+
     RenamePresetCommand command(
         presetManager,
         *selectedID,
         newName.trimmed()
         );
 
-    if (!command.execute())
+    bool success = command.execute();
+
+
+    // ========================================================
+    // EMIT DEBUG SIGNAL
+    // ========================================================
+
+    emit presetRenamed(success);
+
+
+    if (!success)
     {
         QMessageBox::critical(
             this,
@@ -195,6 +224,7 @@ void PresetManagerWidget::renameSelectedPreset()
 
         return;
     }
+
 
     refreshPresets();
 }
@@ -216,6 +246,7 @@ void PresetManagerWidget::deleteSelectedPreset()
     if (!presetInfo.has_value())
         return;
 
+
     QMessageBox::StandardButton answer =
         QMessageBox::question(
             this,
@@ -229,12 +260,27 @@ void PresetManagerWidget::deleteSelectedPreset()
     if (answer != QMessageBox::Yes)
         return;
 
+
+    // ========================================================
+    // EXECUTE DELETE COMMAND
+    // ========================================================
+
     DeletePresetCommand command(
         presetManager,
         *selectedID
         );
 
-    if (!command.execute())
+    bool success = command.execute();
+
+
+    // ========================================================
+    // EMIT DEBUG SIGNAL
+    // ========================================================
+
+    emit presetDeleted(success);
+
+
+    if (!success)
     {
         QMessageBox::critical(
             this,
@@ -244,6 +290,7 @@ void PresetManagerWidget::deleteSelectedPreset()
 
         return;
     }
+
 
     refreshPresets();
 }
@@ -263,13 +310,28 @@ void PresetManagerWidget::uploadSelectedPreset()
     if (!uploadHandler)
         return;
 
+
+    // ========================================================
+    // EXECUTE UPLOAD COMMAND
+    // ========================================================
+
     UploadPresetCommand command(
         presetManager,
         *selectedID,
         uploadHandler
         );
 
-    if (!command.execute())
+    bool success = command.execute();
+
+
+    // ========================================================
+    // EMIT DEBUG SIGNAL
+    // ========================================================
+
+    emit presetReceived(success);
+
+
+    if (!success)
     {
         QMessageBox::critical(
             this,
@@ -279,6 +341,7 @@ void PresetManagerWidget::uploadSelectedPreset()
 
         return;
     }
+
 
     QMessageBox::information(
         this,
