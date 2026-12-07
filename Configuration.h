@@ -19,7 +19,10 @@ struct EncoderButtonConfig
 {
     uint16_t id = 0;
 
+    bool active = false;
+
     std::string name = "";
+
     std::optional<uint8_t> midiNote = std::nullopt;
 
     ButtonFunction function = ButtonFunction::ENCODER_RESET;

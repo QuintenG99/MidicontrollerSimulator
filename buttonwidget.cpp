@@ -1,6 +1,9 @@
 #include "buttonwidget.h"
 #include "ui_buttonwidget.h"
 
+#include <optional>
+#include <cstdint>
+
 #include <QComboBox>
 #include <QSpinBox>
 #include <QLabel>
@@ -14,13 +17,12 @@
 #include <QWidget>
 #include <QLayoutItem>
 
+// ============================================================
+// OPTIONAL MIDI NOTE CONVERSION
+// ============================================================
 
-    // ============================================================
-    // OPTIONAL MIDI NOTE CONVERSION
-    // ============================================================
-
-    static std::optional<uint8_t> midiNoteFromSpinBox(
-        const QSpinBox *spinBox)
+static std::optional<uint8_t> midiNoteFromSpinBox(
+    const QSpinBox *spinBox)
 {
     int note = spinBox->value();
 
@@ -53,7 +55,6 @@ ButtonWidget::ButtonWidget(QWidget *parent)
 {
     ui->setupUi(this);
 
-
     // ========================================================
     // OPTIONAL MIDI NOTE CONFIGURATION
     // ========================================================
@@ -71,11 +72,13 @@ ButtonWidget::ButtonWidget(QWidget *parent)
         if (midiNoteSpin) {
             midiNoteSpin->setRange(-1, 127);
             midiNoteSpin->setSpecialValueText("None");
+            midiNoteSpin->setValue(-1);
         }
     }
 
     ui->spinMidiNoteMulti->setRange(-1, 127);
     ui->spinMidiNoteMulti->setSpecialValueText("None");
+    ui->spinMidiNoteMulti->setValue(-1);
 
 
     // ========================================================

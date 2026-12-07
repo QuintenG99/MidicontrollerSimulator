@@ -1,0 +1,867 @@
+#include "debugconfigurationviewer.h"
+#include "ui_debugconfigurationviewer.h"
+
+#include <QTreeWidgetItem>
+#include <QString>
+#include <QAbstractItemView>
+#include <QApplication>
+#include <QClipboard>
+#include <QKeyEvent>
+#include <QEvent>
+#include <QHash>
+
+#include <functional>
+
+
+// ============================================================
+// HELPER FUNCTIONS
+// ============================================================
+
+namespace
+{
+
+QString optionalValue(const std::optional<uint8_t>& value)
+{
+    if (!value.has_value())
+        return "None";
+
+    return QString::number(*value);
+}
+
+
+QString colorToString(const std::optional<Color>& color)
+{
+    if (!color.has_value())
+        return "None";
+
+    return QString("RGB(%1, %2, %3)")
+        .arg(color->red)
+        .arg(color->green)
+        .arg(color->blue);
+}
+
+
+QString buttonFunctionToString(ButtonFunction function)
+{
+    switch (function)
+    {
+    case ButtonFunction::NOTE:
+        return "NOTE";
+
+    case ButtonFunction::ENCODER_RESET:
+        return "ENCODER_RESET";
+
+    case ButtonFunction::BANK_RESET:
+        return "BANK_RESET";
+
+    case ButtonFunction::BANK_CHANGE:
+        return "BANK_CHANGE";
+    }
+
+    return "UNKNOWN";
+}
+
+
+QString buttonModeToString(ButtonMode mode)
+{
+    switch (mode)
+    {
+    case ButtonMode::MOMENTARY:
+        return "MOMENTARY";
+
+    case ButtonMode::ON_OFF:
+        return "ON_OFF";
+    }
+
+    return "UNKNOWN";
+}
+
+
+QString boolToString(bool value)
+{
+    return value ? "Yes" : "No";
+}
+
+
+QString idToString(uint16_t id)
+{
+    return QString("%1 (0x%2)")
+    .arg(id)
+        .arg(id, 4, 16, QChar('0'))
+        .toUpper();
+}
+
+
+void addProperty(QTreeWidgetItem *parent,
+                 const QString& property,
+                 const QString& value)
+{
+    QTreeWidgetItem *item = new QTreeWidgetItem(parent);
+
+    item->setText(0, property);
+    item->setText(1, value);
+}
+
+}
+
+
+// ============================================================
+// CONSTRUCTOR
+// ============================================================
+
+DebugConfigurationViewer::DebugConfigurationViewer(
+    Config& config,
+    QWidget *parent
+    )
+    : QWidget(parent)
+    , config(config)
+    , ui(new Ui::DebugConfigurationViewer)
+{
+    ui->setupUi(this);
+
+    setupTree();
+
+
+    // ========================================================
+    // AUTOMATIC CONFIGURATION REFRESH
+    // ========================================================
+
+    refreshTimer = new QTimer(this);
+
+    connect(refreshTimer,
+            &QTimer::timeout,
+            this,
+            &DebugConfigurationViewer::refreshConfiguration);
+
+    refreshTimer->start(500);
+
+
+    // Initial configuration display.
+
+    refreshConfiguration();
+}
+
+
+// ============================================================
+// DESTRUCTOR
+// ============================================================
+
+DebugConfigurationViewer::~DebugConfigurationViewer()
+{
+    delete ui;
+}
+
+
+// ============================================================
+// TREE SETUP
+// ============================================================
+
+void DebugConfigurationViewer::setupTree()
+{
+    ui->treeConfiguration->setColumnCount(2);
+
+    ui->treeConfiguration->setHeaderLabels(
+        {"Property", "Value"}
+        );
+
+    ui->treeConfiguration->setAlternatingRowColors(true);
+
+    ui->treeConfiguration->setRootIsDecorated(true);
+
+    ui->treeConfiguration->setUniformRowHeights(true);
+
+    ui->treeConfiguration->setColumnWidth(0, 180);
+
+    ui->treeConfiguration->setExpandsOnDoubleClick(true);
+
+
+    // ========================================================
+    // SELECTION
+    // ========================================================
+
+    ui->treeConfiguration->setSelectionMode(
+        QAbstractItemView::ExtendedSelection
+        );
+
+    ui->treeConfiguration->setSelectionBehavior(
+        QAbstractItemView::SelectRows
+        );
+
+
+    // ========================================================
+    // KEYBOARD EVENTS
+    // ========================================================
+
+    ui->treeConfiguration->installEventFilter(this);
+
+    ui->treeConfiguration->setFocusPolicy(Qt::StrongFocus);
+}
+
+
+// ============================================================
+// EVENT FILTER
+// ============================================================
+
+bool DebugConfigurationViewer::eventFilter(
+    QObject *watched,
+    QEvent *event
+    )
+{
+    if (watched == ui->treeConfiguration &&
+        event->type() == QEvent::KeyPress)
+    {
+        QKeyEvent *keyEvent = static_cast<QKeyEvent*>(event);
+
+
+        // ====================================================
+        // CTRL + C : COPY SELECTED ITEMS
+        // ====================================================
+
+        if (keyEvent->matches(QKeySequence::Copy))
+        {
+            copySelectedItems();
+            return true;
+        }
+
+
+        // ====================================================
+        // ESC : CLEAR SELECTION
+        // ====================================================
+
+        if (keyEvent->key() == Qt::Key_Escape)
+        {
+            ui->treeConfiguration->clearSelection();
+            return true;
+        }
+    }
+
+    return QWidget::eventFilter(watched, event);
+}
+
+
+// ============================================================
+// COPY SELECTED ITEMS
+// ============================================================
+
+void DebugConfigurationViewer::copySelectedItems()
+{
+    QList<QTreeWidgetItem*> selectedItems =
+        ui->treeConfiguration->selectedItems();
+
+    if (selectedItems.isEmpty())
+        return;
+
+
+    QString copiedText;
+
+
+    for (QTreeWidgetItem *item : selectedItems)
+    {
+        copiedText += item->text(0);
+
+        if (!item->text(1).isEmpty())
+        {
+            copiedText += "\t";
+            copiedText += item->text(1);
+        }
+
+        copiedText += "\n";
+    }
+
+
+    QApplication::clipboard()->setText(copiedText);
+}
+
+
+// ============================================================
+// REFRESH CONFIGURATION
+// ============================================================
+
+void DebugConfigurationViewer::refreshConfiguration()
+{
+    QTreeWidget *tree = ui->treeConfiguration;
+
+
+    // ========================================================
+    // DO NOT REFRESH WHILE ITEMS ARE SELECTED
+    // ========================================================
+
+    if (!tree->selectedItems().isEmpty())
+        return;
+
+
+    // ========================================================
+    // SAVE CURRENT EXPANSION STATES
+    // ========================================================
+
+    QHash<QString, bool> expandedStates;
+
+    bool previousTreeExists =
+        tree->topLevelItemCount() > 0;
+
+
+    if (previousTreeExists)
+    {
+        std::function<void(QTreeWidgetItem*, const QString&)> saveStates;
+
+        saveStates =
+            [&saveStates, &expandedStates](
+                QTreeWidgetItem *item,
+                const QString& parentPath)
+        {
+            QString currentPath =
+                parentPath.isEmpty()
+                    ? item->text(0)
+                    : parentPath + "/" + item->text(0);
+
+
+            expandedStates.insert(
+                currentPath,
+                item->isExpanded()
+                );
+
+
+            for (int i = 0; i < item->childCount(); i++)
+            {
+                saveStates(
+                    item->child(i),
+                    currentPath
+                    );
+            }
+        };
+
+
+        for (int i = 0; i < tree->topLevelItemCount(); i++)
+        {
+            saveStates(
+                tree->topLevelItem(i),
+                ""
+                );
+        }
+    }
+
+
+    // ========================================================
+    // REBUILD TREE
+    // ========================================================
+
+    tree->setUpdatesEnabled(false);
+
+    tree->clear();
+
+
+    // ========================================================
+    // GENERAL
+    // ========================================================
+
+    displayGeneralConfiguration();
+
+
+    // ========================================================
+    // BANKS
+    // ========================================================
+
+    displayBanks();
+
+
+    // ========================================================
+    // GENERAL BUTTONS
+    // ========================================================
+
+    displayButtons();
+
+
+    // ========================================================
+    // RESTORE EXPANSION STATES
+    // ========================================================
+
+    if (previousTreeExists)
+    {
+        std::function<void(QTreeWidgetItem*, const QString&)> restoreStates;
+
+        restoreStates =
+            [&restoreStates, &expandedStates](
+                QTreeWidgetItem *item,
+                const QString& parentPath)
+        {
+            QString currentPath =
+                parentPath.isEmpty()
+                    ? item->text(0)
+                    : parentPath + "/" + item->text(0);
+
+
+            if (expandedStates.contains(currentPath))
+            {
+                item->setExpanded(
+                    expandedStates.value(currentPath)
+                    );
+            }
+
+
+            for (int i = 0; i < item->childCount(); i++)
+            {
+                restoreStates(
+                    item->child(i),
+                    currentPath
+                    );
+            }
+        };
+
+
+        for (int i = 0; i < tree->topLevelItemCount(); i++)
+        {
+            restoreStates(
+                tree->topLevelItem(i),
+                ""
+                );
+        }
+    }
+    else
+    {
+        // Initial display only.
+
+        tree->expandToDepth(1);
+    }
+
+
+    tree->setUpdatesEnabled(true);
+}
+
+
+// ============================================================
+// GENERAL CONFIGURATION
+// ============================================================
+
+void DebugConfigurationViewer::displayGeneralConfiguration()
+{
+    QTreeWidgetItem *generalItem =
+        new QTreeWidgetItem(ui->treeConfiguration);
+
+    generalItem->setText(0, "General");
+
+    addProperty(
+        generalItem,
+        "Bank Count",
+        QString::number(config.getBankCount())
+        );
+
+    addProperty(
+        generalItem,
+        "Maximum Banks",
+        "8"
+        );
+}
+
+
+// ============================================================
+// BANKS
+// ============================================================
+
+void DebugConfigurationViewer::displayBanks()
+{
+    QTreeWidgetItem *banksItem =
+        new QTreeWidgetItem(ui->treeConfiguration);
+
+    banksItem->setText(0, "Banks");
+
+    addProperty(
+        banksItem,
+        "Configured Banks",
+        QString::number(config.getBankCount())
+        );
+
+
+    for (uint8_t bankNumber = 1;
+         bankNumber <= config.getBankCount();
+         bankNumber++)
+    {
+        displayBank(bankNumber);
+    }
+}
+
+
+// ============================================================
+// BANK
+// ============================================================
+
+void DebugConfigurationViewer::displayBank(uint8_t bankNumber)
+{
+    const BankConfig *bank = config.getBank(bankNumber);
+
+    if (bank == nullptr)
+        return;
+
+
+    QTreeWidgetItem *bankItem =
+        new QTreeWidgetItem(
+            ui->treeConfiguration->topLevelItem(1)
+            );
+
+    bankItem->setText(
+        0,
+        QString("Bank %1").arg(bankNumber)
+        );
+
+
+    addProperty(
+        bankItem,
+        "ID",
+        idToString(bank->id)
+        );
+
+    addProperty(
+        bankItem,
+        "Name",
+        QString::fromStdString(bank->name)
+        );
+
+    addProperty(
+        bankItem,
+        "LED Color",
+        colorToString(bank->ledColor)
+        );
+
+
+    // ========================================================
+    // ACTIVE ENCODERS
+    // ========================================================
+
+    uint8_t activeEncoderCount = 0;
+
+    for (bool active : bank->activeEncoders)
+    {
+        if (active)
+            activeEncoderCount++;
+    }
+
+    addProperty(
+        bankItem,
+        "Active Encoders",
+        QString("%1 / 8").arg(activeEncoderCount)
+        );
+
+
+    // ========================================================
+    // ENCODERS
+    // ========================================================
+
+    QTreeWidgetItem *encodersItem =
+        new QTreeWidgetItem(bankItem);
+
+    encodersItem->setText(0, "Encoders");
+
+
+    for (uint8_t position = 1; position <= 8; position++)
+    {
+        displayEncoder(bankNumber, position);
+    }
+}
+
+
+// ============================================================
+// ENCODER
+// ============================================================
+
+void DebugConfigurationViewer::displayEncoder(
+    uint8_t bankNumber,
+    uint8_t position
+    )
+{
+    const EncoderConfig *encoder =
+        config.getEncoder(bankNumber, position);
+
+    if (encoder == nullptr)
+        return;
+
+
+    QTreeWidgetItem *bankItem =
+        ui->treeConfiguration->topLevelItem(1)
+            ->child(bankNumber);
+
+    if (bankItem == nullptr)
+        return;
+
+    QTreeWidgetItem *encodersItem =
+        bankItem->child(
+            bankItem->childCount() - 1
+            );
+
+    if (encodersItem == nullptr)
+        return;
+
+
+    QTreeWidgetItem *encoderItem =
+        new QTreeWidgetItem(encodersItem);
+
+    encoderItem->setText(
+        0,
+        QString("Encoder %1").arg(position)
+        );
+
+
+    addProperty(
+        encoderItem,
+        "ID",
+        idToString(encoder->id)
+        );
+
+    addProperty(
+        encoderItem,
+        "Active",
+        boolToString(config.isEncoderActive(bankNumber, position))
+        );
+
+    addProperty(
+        encoderItem,
+        "Name",
+        QString::fromStdString(encoder->name)
+        );
+
+    addProperty(
+        encoderItem,
+        "MIDI Channel",
+        optionalValue(encoder->midiChannel)
+        );
+
+    addProperty(
+        encoderItem,
+        "MIDI Note",
+        optionalValue(encoder->midiNote)
+        );
+
+    addProperty(
+        encoderItem,
+        "CC Minimum",
+        QString::number(encoder->minMidiCCValue)
+        );
+
+    addProperty(
+        encoderItem,
+        "CC Maximum",
+        QString::number(encoder->maxMidiCCValue)
+        );
+
+    addProperty(
+        encoderItem,
+        "LED Color",
+        colorToString(encoder->ledColor)
+        );
+
+
+    // ========================================================
+    // ENCODER BUTTON
+    // ========================================================
+
+    displayEncoderButton(bankNumber, position);
+}
+
+
+// ============================================================
+// ENCODER BUTTON
+// ============================================================
+
+void DebugConfigurationViewer::displayEncoderButton(
+    uint8_t bankNumber,
+    uint8_t position
+    )
+{
+    const EncoderButtonConfig *button =
+        config.getEncoderButton(bankNumber, position);
+
+    if (button == nullptr)
+        return;
+
+
+    QTreeWidgetItem *bankItem =
+        ui->treeConfiguration->topLevelItem(1)
+            ->child(bankNumber);
+
+    if (bankItem == nullptr)
+        return;
+
+    QTreeWidgetItem *encodersItem =
+        bankItem->child(
+            bankItem->childCount() - 1
+            );
+
+    if (encodersItem == nullptr)
+        return;
+
+    QTreeWidgetItem *encoderItem =
+        encodersItem->child(position - 1);
+
+    if (encoderItem == nullptr)
+        return;
+
+
+    QTreeWidgetItem *buttonItem =
+        new QTreeWidgetItem(encoderItem);
+
+    buttonItem->setText(0, "Encoder Button");
+
+
+    addProperty(
+        buttonItem,
+        "ID",
+        idToString(button->id)
+        );
+
+    addProperty(
+        buttonItem,
+        "Name",
+        QString::fromStdString(button->name)
+        );
+
+    addProperty(
+        buttonItem,
+        "MIDI Note",
+        optionalValue(button->midiNote)
+        );
+
+    addProperty(
+        buttonItem,
+        "Function",
+        buttonFunctionToString(button->function)
+        );
+
+    addProperty(
+        buttonItem,
+        "Mode",
+        buttonModeToString(button->mode)
+        );
+}
+
+
+// ============================================================
+// GENERAL BUTTONS
+// ============================================================
+
+void DebugConfigurationViewer::displayButtons()
+{
+    QTreeWidgetItem *buttonsItem =
+        new QTreeWidgetItem(ui->treeConfiguration);
+
+    buttonsItem->setText(0, "General Buttons");
+
+
+    for (uint8_t buttonNumber = 65;
+         buttonNumber <= 73;
+         buttonNumber++)
+    {
+        displayButton(buttonNumber);
+    }
+}
+
+
+// ============================================================
+// BUTTON
+// ============================================================
+
+void DebugConfigurationViewer::displayButton(uint8_t buttonNumber)
+{
+    const ButtonConfig *button =
+        config.getButton(buttonNumber);
+
+    if (button == nullptr)
+        return;
+
+
+    QTreeWidgetItem *buttonsItem =
+        ui->treeConfiguration->topLevelItem(2);
+
+    if (buttonsItem == nullptr)
+        return;
+
+
+    QTreeWidgetItem *buttonItem =
+        new QTreeWidgetItem(buttonsItem);
+
+    buttonItem->setText(
+        0,
+        QString("Button %1").arg(buttonNumber)
+        );
+
+
+    addProperty(
+        buttonItem,
+        "ID",
+        idToString(button->id)
+        );
+
+    addProperty(
+        buttonItem,
+        "Active",
+        boolToString(button->active)
+        );
+
+    addProperty(
+        buttonItem,
+        "Name",
+        QString::fromStdString(button->name)
+        );
+
+    addProperty(
+        buttonItem,
+        "MIDI Note",
+        optionalValue(button->midiNote)
+        );
+
+    addProperty(
+        buttonItem,
+        "Function",
+        buttonFunctionToString(button->function)
+        );
+
+    addProperty(
+        buttonItem,
+        "Mode",
+        buttonModeToString(button->mode)
+        );
+
+
+    // ========================================================
+    // TARGET BANK
+    // ========================================================
+
+    addProperty(
+        buttonItem,
+        "Target Bank",
+        optionalValue(button->targetBank)
+        );
+
+
+    // ========================================================
+    // MULTIFUNCTIONAL BUTTON
+    // ========================================================
+
+    if (buttonNumber == 73)
+    {
+        addProperty(
+            buttonItem,
+            "Reset Current Bank",
+            boolToString(button->resetCurrentBank)
+            );
+
+        addProperty(
+            buttonItem,
+            "Reset All Banks",
+            boolToString(button->resetAllBanks)
+            );
+
+
+        QTreeWidgetItem *resetBanksItem =
+            new QTreeWidgetItem(buttonItem);
+
+        resetBanksItem->setText(0, "Reset Selected Banks");
+
+
+        for (uint8_t i = 0; i < button->resetBanks.size(); i++)
+        {
+            addProperty(
+                resetBanksItem,
+                QString("Bank %1").arg(i + 1),
+                boolToString(button->resetBanks[i])
+                );
+        }
+    }
+}

@@ -49,6 +49,7 @@ qt_add_executable(MidicontrollerSimulator
     buttonwidget.ui
     configuration.h
     configurationeditor.h configurationeditor.cpp
+    debugconfigurationviewer.h debugconfigurationviewer.cpp debugconfigurationviewer.ui
 )
 
 qt_add_translations(

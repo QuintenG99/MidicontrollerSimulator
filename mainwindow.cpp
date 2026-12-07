@@ -2,6 +2,7 @@
 #include "ui_mainwindow.h"
 
 #include "configurationeditor.h"
+#include "debugconfigurationviewer.h"
 
 #include <QSplitter>
 
@@ -75,6 +76,19 @@ MainWindow::MainWindow(QWidget *parent)
         ui->labelButton,
         this
         );
+
+
+    // ========================================================
+    // DEBUG CONFIGURATION VIEWER
+    // ========================================================
+
+    debugConfigurationViewer = new DebugConfigurationViewer(
+        config,
+        ui->midimonitor
+        );
+
+    ui->midiMonitorLayout->addWidget(debugConfigurationViewer);
+
 }
 
 

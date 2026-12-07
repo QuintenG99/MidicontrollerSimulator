@@ -13,6 +13,7 @@ class MainWindow;
 QT_END_NAMESPACE
 
 class ConfigurationEditor;
+class DebugConfigurationViewer;
 
 class MainWindow : public QMainWindow
 {
@@ -48,6 +49,13 @@ private:
     // ========================================================
 
     ConfigurationEditor *configurationEditor = nullptr;
+
+
+    // ========================================================
+    // DEBUG CONFIGURATION VIEWER
+    // ========================================================
+
+    DebugConfigurationViewer *debugConfigurationViewer = nullptr;
 
 };
 

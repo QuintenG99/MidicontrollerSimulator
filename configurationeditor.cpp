@@ -11,6 +11,7 @@
 #include <QColor>
 #include <QVBoxLayout>
 #include <QLabel>
+#include <QSignalBlocker>
 
 #include <array>
 #include <optional>
@@ -143,7 +144,9 @@ void ConfigurationEditor::setupBankCountSelection()
             );
     }
 
-    bankCountCombo->setCurrentIndex(0);
+    bankCountCombo->setCurrentIndex(
+        bankCountCombo->findData(config.getBankCount())
+        );
 
     connect(
         bankCountCombo,
@@ -151,34 +154,36 @@ void ConfigurationEditor::setupBankCountSelection()
         this,
         [this](int index)
         {
-            int bankCount =
+            int newBankCount =
                 bankCountCombo->itemData(index).toInt();
 
-            // CLEAR REFERENCES TO BANKS THAT MAY BE REMOVED
+            // STORE PREVIOUS BANK COUNT
 
-            for (int i = 65; i <= 72; i++) {
-
-                config.setButtonTargetBank(
-                    i,
-                    std::nullopt
-                    );
-            }
-
-            config.setButtonResetCurrentBank(false);
-
-            config.setButtonResetAllBanks(false);
-
-            config.setButtonResetBanks({});
+            uint8_t previousBankCount =
+                config.getBankCount();
 
             // UPDATE CONFIG BANK COUNT
 
-            config.setBankCount(
-                static_cast<uint8_t>(bankCount)
+            bool success = config.setBankCount(
+                static_cast<uint8_t>(newBankCount)
                 );
+
+            // RESTORE PREVIOUS SELECTION IF INVALID
+
+            if (!success) {
+
+                QSignalBlocker blocker(bankCountCombo);
+
+                bankCountCombo->setCurrentIndex(
+                    bankCountCombo->findData(previousBankCount)
+                    );
+
+                return;
+            }
 
             // CREATE BANKS
 
-            createBanks(bankCount);
+            createBanks(newBankCount);
         });
 }
 
@@ -237,11 +242,19 @@ void ConfigurationEditor::createBanks(int bankCount)
 
         loadBankConfiguration(bank, i);
 
+        // GET SAVED BANK NAME
+
+        QString bankName = bank->bankName();
+
+        if (bankName.isEmpty()) {
+            bankName = defaultName;
+        }
+
         // BANK CONFIGURATION TAB
 
         bankTabs->addTab(
             bank,
-            defaultName
+            bankName
             );
 
         // ENCODER CONFIGURATION TAB
@@ -251,7 +264,7 @@ void ConfigurationEditor::createBanks(int bankCount)
 
         encoderBankTabs->addTab(
             encoderTabs,
-            defaultName
+            bankName
             );
 
         // CREATE ENCODERS
@@ -712,6 +725,14 @@ void ConfigurationEditor::connectEncoderConfiguration(
             EncoderWidget::ButtonConfiguration button =
                 encoder->buttonConfiguration();
 
+            // BUTTON ACTIVATION
+
+            config.setEncoderButtonActive(
+                bankNumber,
+                encoderPosition,
+                button.active
+                );
+
             config.setEncoderButtonName(
                 bankNumber,
                 encoderPosition,
@@ -994,6 +1015,11 @@ void ConfigurationEditor::loadEncoderConfiguration(
     if (button) {
 
         EncoderWidget::ButtonConfiguration buttonConfig;
+
+        // BUTTON ACTIVATION
+
+        buttonConfig.active =
+            button->active;
 
         buttonConfig.name =
             QString::fromStdString(button->name);

@@ -337,6 +337,37 @@ const EncoderButtonConfig* Config::getEncoderButton(uint8_t bankNumber,
 
 
 // ============================================================
+// ENCODER BUTTON ACTIVATION
+// ============================================================
+
+bool Config::setEncoderButtonActive(uint8_t bankNumber,
+                                    uint8_t position,
+                                    bool active)
+{
+    EncoderButtonConfig* button = getMutableEncoderButton(bankNumber, position);
+
+    if (button == nullptr)
+        return false;
+
+    button->active = active;
+
+    return true;
+}
+
+
+bool Config::isEncoderButtonActive(uint8_t bankNumber,
+                                   uint8_t position) const
+{
+    const EncoderButtonConfig* button = getEncoderButton(bankNumber, position);
+
+    if (button == nullptr)
+        return false;
+
+    return button->active;
+}
+
+
+// ============================================================
 // ENCODER BUTTON NAME
 // ============================================================
 

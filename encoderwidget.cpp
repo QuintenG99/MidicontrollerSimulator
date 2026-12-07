@@ -44,6 +44,9 @@ EncoderWidget::EncoderWidget(QWidget *parent)
     ui->spinButtonMidiNote->setRange(-1, 127);
     ui->spinButtonMidiNote->setSpecialValueText("None");
 
+    // Encoder push button MIDI Note defaults to None.
+    ui->spinButtonMidiNote->setValue(-1);
+
 
     // ========================================================
     // ENCODER NAME
@@ -116,6 +119,21 @@ EncoderWidget::EncoderWidget(QWidget *parent)
             &QPushButton::clicked,
             this,
             &EncoderWidget::chooseLedColor);
+
+
+    // ========================================================
+    // ENCODER BUTTON ACTIVATION
+    // ========================================================
+
+    connect(ui->checkEncoderButtonActive,
+            &QCheckBox::toggled,
+            this,
+            [this]()
+            {
+                updateButtonState();
+
+                emit buttonConfigurationChanged();
+            });
 
 
     // ========================================================
@@ -406,6 +424,9 @@ void EncoderWidget::chooseLedColor()
 
 void EncoderWidget::updateButtonState()
 {
+    bool buttonActive =
+        ui->checkEncoderButtonActive->isChecked();
+
     bool encoderReset =
         ui->comboButtonFunction->currentIndex() == 0;
 
@@ -420,11 +441,27 @@ void EncoderWidget::updateButtonState()
     }
 
 
-    // ENABLE / DISABLE MODE
+    // ENABLE / DISABLE BUTTON CONFIGURATION
 
-    ui->comboButtonMode->setEnabled(!encoderReset);
+    ui->lineEditButtonName->setEnabled(buttonActive);
+    ui->labelButtonName->setEnabled(buttonActive);
 
-    ui->labelButtonMode->setEnabled(!encoderReset);
+    ui->spinButtonMidiNote->setEnabled(buttonActive);
+    ui->labelButtonMidiNote->setEnabled(buttonActive);
+
+    ui->comboButtonFunction->setEnabled(buttonActive);
+    ui->labelButtonFunction->setEnabled(buttonActive);
+
+    // Mode is only available when the button is active
+    // and the selected function is not Encoder Reset.
+
+    ui->comboButtonMode->setEnabled(
+        buttonActive && !encoderReset
+        );
+
+    ui->labelButtonMode->setEnabled(
+        buttonActive && !encoderReset
+        );
 }
 
 
@@ -435,10 +472,16 @@ void EncoderWidget::updateButtonState()
 void EncoderWidget::setButtonConfiguration(
     const ButtonConfiguration &config)
 {
+    QSignalBlocker blockerActive(ui->checkEncoderButtonActive);
     QSignalBlocker blockerName(ui->lineEditButtonName);
     QSignalBlocker blockerNote(ui->spinButtonMidiNote);
     QSignalBlocker blockerFunction(ui->comboButtonFunction);
     QSignalBlocker blockerMode(ui->comboButtonMode);
+
+
+    // BUTTON ACTIVATION
+
+    ui->checkEncoderButtonActive->setChecked(config.active);
 
 
     // BUTTON NAME
@@ -491,6 +534,12 @@ EncoderWidget::ButtonConfiguration
 EncoderWidget::buttonConfiguration() const
 {
     ButtonConfiguration config;
+
+
+    // BUTTON ACTIVATION
+
+    config.active =
+        ui->checkEncoderButtonActive->isChecked();
 
 
     // BUTTON NAME

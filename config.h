@@ -112,6 +112,13 @@ public:
     const EncoderButtonConfig* getEncoderButton(uint8_t bankNumber,
                                                 uint8_t position) const;
 
+    bool setEncoderButtonActive(uint8_t bankNumber,
+                                uint8_t position,
+                                bool active);
+
+    bool isEncoderButtonActive(uint8_t bankNumber,
+                               uint8_t position) const;
+
     bool setEncoderButtonName(uint8_t bankNumber,
                               uint8_t position,
                               const std::string& name);

@@ -167,6 +167,15 @@
     </widget>
    </item>
 
+   <!-- ENCODER BUTTON ACTIVATION -->
+   <item>
+    <widget class="QCheckBox" name="checkEncoderButtonActive">
+     <property name="text">
+      <string>Enable Encoder Push Button</string>
+     </property>
+    </widget>
+   </item>
+
    <item>
     <widget class="QLabel" name="labelButtonName">
      <property name="text">
@@ -210,13 +219,13 @@
      <item row="0" column="1">
       <widget class="QSpinBox" name="spinButtonMidiNote">
        <property name="minimum">
-        <number>0</number>
+        <number>-1</number>
        </property>
        <property name="maximum">
         <number>127</number>
        </property>
        <property name="value">
-        <number>60</number>
+        <number>-1</number>
        </property>
       </widget>
      </item>
