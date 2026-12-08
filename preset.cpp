@@ -740,16 +740,22 @@ QJsonObject Preset::toJson(uint16_t presetID,
 
 
     // Bank count
-    configObject["bankCount"] =
-        static_cast<int>(configuration.getBankCount());
+    uint8_t bankCount = configuration.getBankCount();
+
+    configObject["bankCount"] = static_cast<int>(bankCount);
 
 
     // Banks
     QJsonArray banks;
 
-    for (uint8_t bankNumber = 1; bankNumber <= 8; bankNumber++)
+    for (uint8_t bankNumber = 1;
+         bankNumber <= bankCount;
+         bankNumber++)
     {
         const BankConfig* bank = configuration.getBank(bankNumber);
+
+        if (bank == nullptr)
+            continue;
 
         banks.append(bankToJson(*bank));
     }
@@ -861,10 +867,11 @@ std::optional<Preset> Preset::fromJson(
 
     QJsonArray banks = configObject["banks"].toArray();
 
-    if (banks.size() != 8)
+    // Het aantal banken moet overeenkomen met bankCount.
+    if (banks.size() != bankCount)
         return std::nullopt;
 
-    for (uint8_t i = 0; i < 8; i++)
+    for (uint8_t i = 0; i < bankCount; i++)
     {
         if (!banks[i].isObject())
             return std::nullopt;
