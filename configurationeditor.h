@@ -29,6 +29,8 @@ public:
         QObject *parent = nullptr
         );
 
+    // Configuration synchronization
+    void refreshFromConfiguration();
 private:
 
     // ========================================================

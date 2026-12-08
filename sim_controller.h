@@ -4,12 +4,14 @@
 #include <optional>
 #include <memory>
 #include <vector>
+#include <array>
 #include <cstdint>
 
 #include "config.h"
 #include "idmanager.h"
 #include "sim_lcd.h"
 #include "sim_bank.h"
+#include "sim_button.h"
 
 class Sim_Controller
 {
@@ -23,6 +25,9 @@ private:
     // Bank management
     std::vector<std::unique_ptr<Sim_Bank>> banks;
 
+    // Button management
+    std::array<std::unique_ptr<Sim_Button>, 9> buttons;
+
 public:
     // Constructor
     explicit Sim_Controller(const IDManager& idManager);
@@ -33,17 +38,24 @@ public:
         uint16_t lcdID
         );
 
+    Config& getConfiguration();
     const Config& getConfiguration() const;
+
+    // Bank management
+    void rebuildBanks();
+
+    uint8_t getBankCount() const;
+
+    Sim_Bank* getBank(uint8_t bankNumber);
+    const Sim_Bank* getBank(uint8_t bankNumber) const;
 
     // LCD management
     Sim_Lcd* getLcd();
     const Sim_Lcd* getLcd() const;
 
-    // Bank management
-    uint8_t getBankCount() const;
-
-    Sim_Bank* getBank(uint8_t bankNumber);
-    const Sim_Bank* getBank(uint8_t bankNumber) const;
+    // Button management
+    Sim_Button* getButton(uint8_t buttonNumber);
+    const Sim_Button* getButton(uint8_t buttonNumber) const;
 };
 
 #endif // SIM_CONTROLLER_H

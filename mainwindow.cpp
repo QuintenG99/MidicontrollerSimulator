@@ -23,9 +23,8 @@
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)
     , idManager()
-    , config(idManager)
-    , presetManager(config, idManager)
     , simController(idManager)
+    , presetManager(simController.getConfiguration(), idManager)
     , simPresetReceiver(simController, idManager)
     , ui(new Ui::MainWindow)
 {
@@ -79,6 +78,7 @@ MainWindow::MainWindow(QWidget *parent)
     // ========================================================
 
     simControllerWidget = new Sim_ControllerWidget(
+        simController,
         idManager,
         ui->frameSimulation
         );
@@ -95,7 +95,7 @@ MainWindow::MainWindow(QWidget *parent)
     // ========================================================
 
     configurationEditor = new ConfigurationEditor(
-        config,
+        simController.getConfiguration(),
         ui->comboBankCount,
         ui->tabWidgetBanks,
         ui->encoderLayout,
@@ -111,7 +111,7 @@ MainWindow::MainWindow(QWidget *parent)
     // ========================================================
 
     debugConfigurationViewer = new DebugConfigurationViewer(
-        config,
+        simController.getConfiguration(),
         ui->midimonitor
         );
 
@@ -149,7 +149,19 @@ MainWindow::MainWindow(QWidget *parent)
         // Upload handler.
         [this](const QJsonObject& json)
         {
-            return simPresetReceiver.receivePreset(json);
+            // Load preset into the central controller.
+            bool success = simPresetReceiver.receivePreset(json);
+
+            if (success)
+            {
+                // Refresh configuration editor.
+                configurationEditor->refreshFromConfiguration();
+
+                // Refresh hardware simulation.
+                simControllerWidget->refreshFromController();
+            }
+
+            return success;
         },
 
         ui->presetwindow

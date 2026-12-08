@@ -3,12 +3,9 @@
 
 #include <QWidget>
 #include <array>
-#include <memory>
 
 #include "idmanager.h"
-#include "sim_lcd.h"
-#include "sim_bank.h"
-#include "sim_button.h"
+#include "sim_controller.h"
 
 QT_BEGIN_NAMESPACE
 namespace Ui {
@@ -25,38 +22,38 @@ class Sim_ControllerWidget : public QWidget
     Q_OBJECT
 
 private:
+    // Central simulation model
+    Sim_Controller& controller;
+
     const IDManager& idManager;
 
-    Sim_Lcd lcd;
-    Sim_Bank bank;
-
-    std::array<std::unique_ptr<Sim_Button>, 9> buttons;
-
+    // UI
     Ui::Sim_ControllerWidget* ui = nullptr;
 
+    // Visual widgets
     Sim_LcdWidget* lcdWidget = nullptr;
     Sim_BankWidget* bankWidget = nullptr;
 
     std::array<Sim_ButtonWidget*, 9> buttonWidgets{};
 
-    static BankConfig createDemoBankConfig(
-        const IDManager& idManager
-        );
-
-    void createButtons();
-
+    // Component management
     void setupComponents();
 
 public:
     explicit Sim_ControllerWidget(
+        Sim_Controller& controller,
         const IDManager& idManager,
         QWidget* parent = nullptr
         );
 
     ~Sim_ControllerWidget();
 
-    uint16_t getLcdID() const;
+    // Visualisation management
+    void clearVisualisation();
+    void refreshFromController();
 
+    // Getters
+    uint16_t getLcdID() const;
     uint16_t getBankID() const;
 };
 

@@ -83,6 +83,36 @@ ConfigurationEditor::ConfigurationEditor(
     setupBankCountSelection();
 }
 
+// ============================================================
+// REFRESH CONFIGURATION EDITOR
+// ============================================================
+
+void ConfigurationEditor::refreshFromConfiguration()
+{
+    // Get the current bank count from the central configuration.
+    int bankCount = config.getBankCount();
+
+    // Update the bank count selection without triggering
+    // the bank count selection callback.
+    {
+        QSignalBlocker blocker(bankCountCombo);
+
+        bankCountCombo->setCurrentIndex(
+            bankCountCombo->findData(bankCount)
+            );
+    }
+
+    // Rebuild bank and encoder configuration tabs.
+    createBanks(bankCount);
+
+    // Refresh button configuration.
+    // createBanks() already does this when banks exist.
+    // When there are no banks, it returns before loading buttons.
+    if (bankCount == 0)
+    {
+        loadButtonConfiguration();
+    }
+}
 
 // ============================================================
 // SETUP BANK CONFIGURATION

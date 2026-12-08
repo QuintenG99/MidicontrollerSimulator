@@ -1,120 +1,147 @@
 #include "sim_controllerwidget.h"
 #include "ui_sim_controllerwidget.h"
 
-#include <QGridLayout>
-#include <QVBoxLayout>
-
 #include "sim_lcdwidget.h"
 #include "sim_buttonwidget.h"
 #include "sim_bankwidget.h"
 
+#include <QGridLayout>
+#include <QVBoxLayout>
+
+
+// ============================================================
+// CONSTRUCTOR
+// ============================================================
 
 Sim_ControllerWidget::Sim_ControllerWidget(
+    Sim_Controller& controller,
     const IDManager& idManager,
     QWidget* parent
     )
-    : QWidget(parent),
-    idManager(idManager),
-    lcd(idManager.getID(ElementType::LCD, 1)),
-    bank(
-        idManager.getID(ElementType::BANK, 1),
-        1,
-        createDemoBankConfig(idManager)
-        ),
-    ui(new Ui::Sim_ControllerWidget)
+    : QWidget(parent)
+    , controller(controller)
+    , idManager(idManager)
+    , ui(new Ui::Sim_ControllerWidget)
 {
     ui->setupUi(this);
 
-    createButtons();
-
-    setupComponents();
+    refreshFromController();
 }
 
 
+// ============================================================
+// DESTRUCTOR
+// ============================================================
+
 Sim_ControllerWidget::~Sim_ControllerWidget()
 {
+    clearVisualisation();
+
     delete ui;
 }
 
 
-BankConfig Sim_ControllerWidget::createDemoBankConfig(
-    const IDManager& idManager
-    )
+// ============================================================
+// CLEAR VISUALISATION
+// ============================================================
+
+void Sim_ControllerWidget::clearVisualisation()
 {
-    BankConfig configuration;
+    // Remove LCD widget
+    delete lcdWidget;
+    lcdWidget = nullptr;
 
-    configuration.id = idManager.getID(
-        ElementType::BANK,
-        1
-        );
+    // Remove bank widget
+    delete bankWidget;
+    bankWidget = nullptr;
 
-    for (uint8_t position = 0; position < 8; ++position)
+    // Remove button widgets
+    for (Sim_ButtonWidget*& buttonWidget : buttonWidgets)
     {
-        configuration.activeEncoders[position] = true;
-
-        configuration.encoders[position].id =
-            idManager.getID(
-                ElementType::ENCODER,
-                position + 1
-                );
-    }
-
-    return configuration;
-}
-
-
-void Sim_ControllerWidget::createButtons()
-{
-    for (uint8_t i = 0; i < buttons.size(); ++i)
-    {
-        buttons[i] = std::make_unique<Sim_Button>(
-            idManager.getID(
-                ElementType::BUTTON,
-                65 + i
-                )
-            );
+        delete buttonWidget;
+        buttonWidget = nullptr;
     }
 }
 
+
+// ============================================================
+// REFRESH VISUALISATION
+// ============================================================
+
+void Sim_ControllerWidget::refreshFromController()
+{
+    // Remove existing visual widgets
+    clearVisualisation();
+
+    // Rebuild visual widgets from the central controller
+    setupComponents();
+}
+
+
+// ============================================================
+// SETUP COMPONENTS
+// ============================================================
 
 void Sim_ControllerWidget::setupComponents()
 {
+    // ========================================================
     // LCD
+    // ========================================================
 
-    lcdWidget = new Sim_LcdWidget(
-        lcd,
-        ui->lcdContainer
-        );
+    Sim_Lcd* lcd = controller.getLcd();
 
-    ui->lcdLayout->addWidget(lcdWidget);
+    if (lcd != nullptr)
+    {
+        lcdWidget = new Sim_LcdWidget(
+            *lcd,
+            ui->lcdContainer
+            );
+
+        ui->lcdLayout->addWidget(lcdWidget);
+    }
 
 
+    // ========================================================
     // BUTTONS
+    // ========================================================
 
     // Multifunction button
 
-    buttonWidgets[0] = new Sim_ButtonWidget(
-        *buttons[0],
-        ui->buttonContainer,
-        Sim_ButtonWidget::VisualStyle::Multifunction
-        );
+    Sim_Button* multifunctionButton =
+        controller.getButton(1);
 
-    ui->buttonLayout->addWidget(
-        buttonWidgets[0],
-        0,
-        0,
-        1,
-        4,
-        Qt::AlignCenter
-        );
+    if (multifunctionButton != nullptr)
+    {
+        buttonWidgets[0] = new Sim_ButtonWidget(
+            *multifunctionButton,
+            ui->buttonContainer,
+            Sim_ButtonWidget::VisualStyle::Multifunction
+            );
+
+        ui->buttonLayout->addWidget(
+            buttonWidgets[0],
+            0,
+            0,
+            1,
+            4,
+            Qt::AlignCenter
+            );
+    }
 
 
     // Eight metallic buttons
 
-    for (uint8_t i = 1; i < buttons.size(); ++i)
+    for (uint8_t i = 1; i < buttonWidgets.size(); ++i)
     {
+        Sim_Button* button = controller.getButton(i + 1);
+
+        if (button == nullptr)
+        {
+            continue;
+        }
+
         buttonWidgets[i] = new Sim_ButtonWidget(
-            *buttons[i],
+            *button,
             ui->buttonContainer,
             Sim_ButtonWidget::VisualStyle::Metallic
             );
@@ -133,17 +160,28 @@ void Sim_ControllerWidget::setupComponents()
     }
 
 
+    // ========================================================
     // ENCODERS
+    // ========================================================
 
-    bankWidget = new Sim_BankWidget(
-        bank,
-        idManager,
-        ui->encoderContainer
-        );
+    Sim_Bank* bank = controller.getBank(1);
 
-    ui->encoderLayout->addWidget(bankWidget);
+    if (bank != nullptr)
+    {
+        bankWidget = new Sim_BankWidget(
+            *bank,
+            idManager,
+            ui->encoderContainer
+            );
+
+        ui->encoderLayout->addWidget(bankWidget);
+    }
 }
 
+
+// ============================================================
+// GETTERS
+// ============================================================
 
 uint16_t Sim_ControllerWidget::getLcdID() const
 {
@@ -156,5 +194,12 @@ uint16_t Sim_ControllerWidget::getLcdID() const
 
 uint16_t Sim_ControllerWidget::getBankID() const
 {
-    return bank.getID();
+    const Sim_Bank* bank = controller.getBank(1);
+
+    if (bank == nullptr)
+    {
+        return 0;
+    }
+
+    return bank->getID();
 }

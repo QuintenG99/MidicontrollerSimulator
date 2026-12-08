@@ -1,12 +1,38 @@
 #include "sim_controller.h"
 
-// Constructor
+
+// ============================================================
+// CONSTRUCTOR
+// ============================================================
+
 Sim_Controller::Sim_Controller(const IDManager& idManager)
     : configuration(idManager)
 {
+    // Create LCD
+    lcd.emplace(
+        idManager.getID(
+            ElementType::LCD,
+            1
+            )
+        );
+
+    // Create nine general buttons
+    for (uint8_t i = 0; i < buttons.size(); ++i)
+    {
+        buttons[i] = std::make_unique<Sim_Button>(
+            idManager.getID(
+                ElementType::BUTTON,
+                65 + i
+                )
+            );
+    }
 }
 
-// Configuration
+
+// ============================================================
+// CONFIGURATION
+// ============================================================
+
 void Sim_Controller::loadConfiguration(
     const Config& newConfiguration,
     uint16_t lcdID
@@ -15,9 +41,32 @@ void Sim_Controller::loadConfiguration(
     // Load configuration
     configuration = newConfiguration;
 
-    // Create LCD using the ID from the preset
+    // Update LCD
     lcd.emplace(lcdID);
 
+    // Rebuild simulation model
+    rebuildBanks();
+}
+
+
+Config& Sim_Controller::getConfiguration()
+{
+    return configuration;
+}
+
+
+const Config& Sim_Controller::getConfiguration() const
+{
+    return configuration;
+}
+
+
+// ============================================================
+// BANK MANAGEMENT
+// ============================================================
+
+void Sim_Controller::rebuildBanks()
+{
     // Remove existing banks
     banks.clear();
 
@@ -45,37 +94,12 @@ void Sim_Controller::loadConfiguration(
     }
 }
 
-const Config& Sim_Controller::getConfiguration() const
-{
-    return configuration;
-}
 
-// LCD management
-Sim_Lcd* Sim_Controller::getLcd()
-{
-    if (!lcd.has_value())
-    {
-        return nullptr;
-    }
-
-    return &lcd.value();
-}
-
-const Sim_Lcd* Sim_Controller::getLcd() const
-{
-    if (!lcd.has_value())
-    {
-        return nullptr;
-    }
-
-    return &lcd.value();
-}
-
-// Bank management
 uint8_t Sim_Controller::getBankCount() const
 {
     return static_cast<uint8_t>(banks.size());
 }
+
 
 Sim_Bank* Sim_Controller::getBank(uint8_t bankNumber)
 {
@@ -87,6 +111,7 @@ Sim_Bank* Sim_Controller::getBank(uint8_t bankNumber)
     return banks[bankNumber - 1].get();
 }
 
+
 const Sim_Bank* Sim_Controller::getBank(uint8_t bankNumber) const
 {
     if (bankNumber < 1 || bankNumber > banks.size())
@@ -95,4 +120,56 @@ const Sim_Bank* Sim_Controller::getBank(uint8_t bankNumber) const
     }
 
     return banks[bankNumber - 1].get();
+}
+
+
+// ============================================================
+// LCD MANAGEMENT
+// ============================================================
+
+Sim_Lcd* Sim_Controller::getLcd()
+{
+    if (!lcd.has_value())
+    {
+        return nullptr;
+    }
+
+    return &lcd.value();
+}
+
+
+const Sim_Lcd* Sim_Controller::getLcd() const
+{
+    if (!lcd.has_value())
+    {
+        return nullptr;
+    }
+
+    return &lcd.value();
+}
+
+
+// ============================================================
+// BUTTON MANAGEMENT
+// ============================================================
+
+Sim_Button* Sim_Controller::getButton(uint8_t buttonNumber)
+{
+    if (buttonNumber < 1 || buttonNumber > buttons.size())
+    {
+        return nullptr;
+    }
+
+    return buttons[buttonNumber - 1].get();
+}
+
+
+const Sim_Button* Sim_Controller::getButton(uint8_t buttonNumber) const
+{
+    if (buttonNumber < 1 || buttonNumber > buttons.size())
+    {
+        return nullptr;
+    }
+
+    return buttons[buttonNumber - 1].get();
 }

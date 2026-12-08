@@ -3,7 +3,6 @@
 
 #include <QMainWindow>
 
-#include "config.h"
 #include "idmanager.h"
 #include "presetmanager.h"
 #include "sim_controller.h"
@@ -34,21 +33,10 @@ public:
 private:
 
     // ========================================================
-    // CONFIGURATION
+    // ID MANAGEMENT
     // ========================================================
 
     IDManager idManager;
-
-    Config config;
-
-
-    // ========================================================
-    // PRESET MANAGEMENT
-    // ========================================================
-
-    PresetManager presetManager;
-
-    PresetManagerWidget *presetManagerWidget = nullptr;
 
 
     // ========================================================
@@ -57,9 +45,18 @@ private:
 
     Sim_Controller simController;
 
+    Sim_ControllerWidget *simControllerWidget = nullptr;
+
+
+    // ========================================================
+    // PRESET MANAGEMENT
+    // ========================================================
+
+    PresetManager presetManager;
+
     Sim_PresetReceiver simPresetReceiver;
 
-    Sim_ControllerWidget *simControllerWidget = nullptr;
+    PresetManagerWidget *presetManagerWidget = nullptr;
 
 
     // ========================================================
