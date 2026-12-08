@@ -9,7 +9,7 @@
 #include "configuration.h"
 #include "idmanager.h"
 
-
+// Vereiste 2: Correcte abstractie - Config beheert de volledige configuratie van de MIDI-controller.
 class Config
 {
 private:

@@ -1,5 +1,6 @@
 #include "mainwindow.h"
 #include "ui_mainwindow.h"
+#include "command.h"
 
 #include "configurationeditor.h"
 #include "debugconfigurationviewer.h"
@@ -273,7 +274,12 @@ void MainWindow::savePreset()
         );
 
 
-    if (!command.execute())
+    // Vereiste 5: Polymorfie - SavePresetCommand wordt
+    // uitgevoerd via een referentie van het basistype Command.
+
+    Command& commandReference = command;
+
+    if (!commandReference.execute())
     {
         emit presetSavedStatusChanged(false);
         emit jsonCreatedStatusChanged(false);

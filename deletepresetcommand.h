@@ -6,6 +6,7 @@
 #include "command.h"
 #include "presetmanager.h"
 
+// Vereiste 4: Overerving - SavePresetCommand erft de gemeenschappelijke interface van Command.
 class DeletePresetCommand : public Command
 {
 private:

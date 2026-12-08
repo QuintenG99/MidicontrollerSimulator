@@ -8,6 +8,8 @@
 #include "sim_encoder.h"
 #include "configuration.h"
 
+// Vereiste 6: Objectcompositie - Sim_Bank bevat en beheert
+// maximaal acht Sim_Encoder objecten.
 class Sim_Bank
 {
 private:

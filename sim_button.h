@@ -4,6 +4,8 @@
 #include <cstdint>
 #include "sim_buttonstate.h"
 
+// Vereiste 3: Encapsulatie - De interne toestand van de knop
+// wordt beschermd en uitsluitend via publieke functies aangepast.
 class Sim_Button
 {
 private:

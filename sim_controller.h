@@ -13,6 +13,8 @@
 #include "sim_bank.h"
 #include "sim_button.h"
 
+// Vereiste 2: Correcte abstractie - Sim_Controller beheert de gesimuleerde hardwareonderdelen.
+// Vereiste 6: Objectcompositie - Sim_Controller bevat en beheert: Config, Sim_Lcd, Sim_Bank en Sim_Button objecten.
 class Sim_Controller
 {
 private:

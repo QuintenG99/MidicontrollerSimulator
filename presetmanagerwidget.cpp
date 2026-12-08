@@ -1,6 +1,7 @@
 #include "presetmanagerwidget.h"
 #include "ui_presetmanagerwidget.h"
 
+#include "command.h"
 #include "renamepresetcommand.h"
 #include "deletepresetcommand.h"
 #include "uploadpresetcommand.h"
@@ -204,7 +205,13 @@ void PresetManagerWidget::renameSelectedPreset()
         newName.trimmed()
         );
 
-    bool success = command.execute();
+
+    // Vereiste 5: Polymorfie - RenamePresetCommand wordt
+    // uitgevoerd via een referentie van het basistype Command.
+
+    Command& commandReference = command;
+
+    bool success = commandReference.execute();
 
 
     // ========================================================
@@ -270,7 +277,13 @@ void PresetManagerWidget::deleteSelectedPreset()
         *selectedID
         );
 
-    bool success = command.execute();
+
+    // Vereiste 5: Polymorfie - DeletePresetCommand wordt
+    // uitgevoerd via een referentie van het basistype Command.
+
+    Command& commandReference = command;
+
+    bool success = commandReference.execute();
 
 
     // ========================================================
@@ -321,7 +334,13 @@ void PresetManagerWidget::uploadSelectedPreset()
         uploadHandler
         );
 
-    bool success = command.execute();
+
+    // Vereiste 5: Polymorfie - UploadPresetCommand wordt
+    // uitgevoerd via een referentie van het basistype Command.
+
+    Command& commandReference = command;
+
+    bool success = commandReference.execute();
 
 
     // ========================================================
