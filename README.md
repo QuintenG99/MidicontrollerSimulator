@@ -1,4 +1,4 @@
-# # ABOUT
+# ABOUT
 
 De MIDI Controller Simulator is een C++-applicatie ontwikkeld met Qt 6. Het project simuleert een fysieke MIDI-controller en biedt een grafische interface waarmee de gebruiker de controller kan configureren, bedienen en visualiseren.
 
@@ -11,8 +11,10 @@ Configuraties kunnen worden opgeslagen als JSON-presets en opnieuw worden ingela
 Het doel van dit project is een flexibele en uitbreidbare omgeving te ontwikkelen waarin de werking en configuratie van een MIDI-controller volledig gesimuleerd en beheerd kunnen worden.
 
 # UML
-Hieronder kan je de UML van mijn midicontroller simulator terug vinden. 
-![[UML.jpeg]]
+
+Hieronder vind je het UML-diagram van mijn MIDI Controller Simulator.
+
+![UML-diagram](UML.jpeg)
 
 # PROJECTSTATUS
 
@@ -21,13 +23,9 @@ De MIDI Controller Simulator is momenteel functioneel. De belangrijkste onderdel
 Op dit moment kan een gebruiker:
 
 - **Controller configureren:** Banken, encoders en knoppen instellen, waaronder namen, MIDI-instellingen, functies en LED-kleuren.
-    
 - **Hardware simuleren:** De virtuele MIDI-controller interactief bedienen. Encoders kunnen gedraaid worden en knoppen kunnen ingedrukt worden.
-    
 - **Configuratie beheren:** De configuratie wordt centraal bijgehouden en kan via de debugweergave opgevolgd worden.
-    
 - **Presets opslaan en beheren:** Configuraties opslaan als JSON-bestanden en bestaande presets hernoemen of verwijderen.
-    
 - **Presets uploaden:** Een opgeslagen preset via de voorziene uploadfunctionaliteit doorsturen naar een externe toepassing.
 
 # WORKING BUILD MANUAL
@@ -37,28 +35,18 @@ Op dit moment kan een gebruiker:
 Om het project lokaal te kunnen compileren en uitvoeren, zijn de volgende tools nodig:
 
 - **C++17-compatible compiler**
-    
 - **CMake 3.19 of hoger**
-    
 - **Qt 6.5 of hoger**
-    
 - **Qt Creator** (aanbevolen als ontwikkelomgeving)
-    
 - **Git** (om de repository te downloaden)
-    
 
 ## Build Instructions
 
 1. Clone de repository naar je lokale computer.
-    
 2. Open het project in Qt Creator door het `CMakeLists.txt`-bestand te selecteren.
-    
 3. Selecteer een geschikte Qt 6.5+ kit en configureer het CMake-project.
-    
 4. Laat Qt Creator het project compileren.
-    
 5. Start de applicatie via Qt Creator.
-    
 
 ## Running the Application
 
