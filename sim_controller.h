@@ -13,8 +13,13 @@
 #include "sim_bank.h"
 #include "sim_button.h"
 
-// Vereiste 2: Correcte abstractie - Sim_Controller beheert de gesimuleerde hardwareonderdelen.
-// Vereiste 6: Objectcompositie - Sim_Controller bevat en beheert: Config, Sim_Lcd, Sim_Bank en Sim_Button objecten.
+// Vereiste 2: Correcte abstractie - Sim_Controller vormt het centrale aanspreekpunt voor de gesimuleerde MIDI-controller.
+// Hierdoor hoeft de rest van de applicatie niet zelf bij te houden welke hardwareonderdelen aanwezig zijn
+// of hoe deze worden aangemaakt en beheerd.
+
+// Vereiste 6: Objectcompositie - Sim_Controller bevat en beheert de Config, Sim_Lcd, Sim_Bank en Sim_Button objecten.
+// Zo zitten alle onderdelen van de gesimuleerde controller samen op één plaats en kan ik de volledige controller
+// opnieuw opbouwen wanneer de configuratie verandert.
 class Sim_Controller
 {
 private:

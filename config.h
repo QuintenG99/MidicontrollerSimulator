@@ -9,7 +9,8 @@
 #include "configuration.h"
 #include "idmanager.h"
 
-// Vereiste 2: Correcte abstractie - Config beheert de volledige configuratie van de MIDI-controller.
+// Vereiste 2: Correcte abstractie - Config bundelt alle instellingen van de MIDI-controller op één centrale plaats.
+// Hierdoor hoeven andere onderdelen de configuratie niet afzonderlijk bij te houden en kunnen ze via Config dezelfde instellingen raadplegen of aanpassen.
 class Config
 {
 private:
