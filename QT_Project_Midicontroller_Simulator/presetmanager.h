@@ -61,6 +61,9 @@ public:
     // CONSTRUCTOR
     // ========================================================
 
+    // Vereiste 30: default values in function definition
+    // MainWindow geeft geen map mee en gebruikt zo automatisch de map "Presets".
+    // Wie een andere map nodig heeft, bijvoorbeeld om te testen, kan die als derde argument meegeven.
     PresetManager(
         Config& configuration,
         const IDManager& idManager,

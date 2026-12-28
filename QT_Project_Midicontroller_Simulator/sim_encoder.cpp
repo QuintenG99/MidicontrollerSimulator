@@ -3,6 +3,9 @@
 #include <algorithm>
 
 // Constructor
+// Vereiste 22: at least 2 parameterized constructors
+// De encoder krijgt zijn volledige configuratie mee, zodat hij meteen zijn naam, MIDI-kanaal, CC-nummer en bereik kent
+// en start op zijn minimumwaarde. Een encoder zonder instellingen kan zo niet bestaan.
 Sim_Encoder::Sim_Encoder(const EncoderConfig& configuration)
     : id(configuration.id),
     name(configuration.name),
@@ -50,6 +53,9 @@ uint8_t Sim_Encoder::getLitLedCount(uint8_t ledCount) const
 }
 
 // Encoder control
+// Vereiste 29: useful member function
+// rotate() past de waarde aan en houdt ze tussen het ingestelde minimum en maximum.
+// Het resultaat vertelt of de waarde veranderd is, zodat er op het maximum geen dubbele MIDI-berichten vertrekken.
 bool Sim_Encoder::rotate(int steps)
 {
     int newValue = std::clamp<int>(value + steps, minValue, maxValue);

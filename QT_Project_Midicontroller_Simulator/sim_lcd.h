@@ -27,6 +27,9 @@ public:
     const std::string& getLine(uint8_t row) const;
 
     // LCD control
+    // Vereiste 39: at least 4 useful const references for functions
+    // De tekst wordt alleen gelezen, dus de string hoeft niet gekopieerd te worden bij het doorgeven.
+    // Door const& mag je ook rechtstreeks een tijdelijke tekst meegeven.
     bool setLine(uint8_t row, const std::string& text);
     bool clearLine(uint8_t row);
     void clear();

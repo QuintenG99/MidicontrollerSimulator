@@ -1,6 +1,9 @@
 #include "sim_led.h"
 
 // Default constructor
+// Vereiste 21: at least 2 default constructors
+// Sim_LedManager bewaart zijn 12 leds in een std::array<Sim_Led, 12>. Die array maakt eerst 12 leds zonder argumenten aan,
+// en dat kan alleen met deze default constructor. Elke led start uit. Daarna krijgt elke led zijn echte ID.
 Sim_Led::Sim_Led()
     : id(0),
     active(false),

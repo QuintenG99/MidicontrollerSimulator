@@ -1,3 +1,7 @@
+// Vereiste 13: correct protections (for header files)
+// Deze include guard zorgt dat de inhoud maar één keer gelezen wordt. configuration.h komt via verschillende headers binnen
+// (bijvoorbeeld sim_encoder.h en sim_button.h). Zonder guard zou EncoderConfig dan twee keer gedefinieerd worden en compileert het niet.
+// Elke header in dit project heeft zo'n guard.
 #ifndef CONFIGURATION_H
 #define CONFIGURATION_H
 

@@ -8,6 +8,9 @@
 
 #include "sim_encoder.h"
 
+// Vereiste 51: useful Qt class (self made)
+// Qt heeft geen eindeloze draaiknop zoals op mijn controller. Deze eigen widget tekent de knop in paintEvent()
+// en zet een sleepbeweging van de muis om in stappen voor de Sim_Encoder.
 class Sim_EncoderWidget : public QWidget
 {
     Q_OBJECT

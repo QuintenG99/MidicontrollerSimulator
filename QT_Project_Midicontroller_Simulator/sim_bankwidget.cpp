@@ -123,6 +123,9 @@ Sim_BankWidget::Sim_BankWidget(
             encoderWidgets[position],
             &Sim_EncoderWidget::midiMessageCreated,
             this,
+            // Vereiste 49: useful usage of a lambda function
+            // Het signaal van de encoder bevat alleen het bericht. De lambda onthoudt via de capture welke positie erbij hoort
+            // en voegt zo de naam toe voor de monitor. Zonder lambda waren er 8 aparte functies nodig, één per encoder.
             [this, position](const MidiMessage& message)
             {
                 const Sim_Encoder* encoder = this->bank->getEncoder(position);

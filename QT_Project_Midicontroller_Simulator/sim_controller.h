@@ -13,11 +13,13 @@
 #include "sim_bank.h"
 #include "sim_button.h"
 
-// Vereiste 2: Correcte abstractie - Sim_Controller vormt het centrale aanspreekpunt voor de gesimuleerde MIDI-controller.
+// Vereiste 2: useful and correct abstraction (explain why)
+// Sim_Controller vormt het centrale aanspreekpunt voor de gesimuleerde MIDI-controller.
 // Hierdoor hoeft de rest van de applicatie niet zelf bij te houden welke hardwareonderdelen aanwezig zijn
 // of hoe deze worden aangemaakt en beheerd.
 
-// Vereiste 6: Objectcompositie - Sim_Controller bevat en beheert de Config, Sim_Lcd, Sim_Bank en Sim_Button objecten.
+// Vereiste 6: useful and correct object composition (explain why)
+// Sim_Controller bevat en beheert de Config, Sim_Lcd, Sim_Bank en Sim_Button objecten.
 // Zo zitten alle onderdelen van de gesimuleerde controller samen op één plaats en kan ik de volledige controller
 // opnieuw opbouwen wanneer de configuratie verandert.
 class Sim_Controller
@@ -30,6 +32,9 @@ private:
     std::optional<Sim_Lcd> lcd;
 
     // Bank management
+    // Vereiste 40: 2 useful and correct smart pointers
+    // Bij elke upload worden de oude banken gewist met banks.clear(). unique_ptr geeft dan automatisch hun geheugen vrij.
+    // De Sim_Bank zelf verhuist niet als de vector groeit, dus pointers van het scherm naar een bank blijven tot die upload geldig.
     std::vector<std::unique_ptr<Sim_Bank>> banks;
     uint8_t currentBankNumber = 1;
 

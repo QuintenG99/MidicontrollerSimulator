@@ -9,7 +9,8 @@
 #include "command.h"
 #include "presetmanager.h"
 
-// Vereiste 4: Overerving - SavePresetCommand erft de gemeenschappelijke interface van Command.
+// Vereiste 4: useful and correct inheritance (explain why)
+// UploadPresetCommand erft de gemeenschappelijke interface van Command.
 class UploadPresetCommand : public Command
 {
 private:

@@ -19,6 +19,9 @@ Sim_ControllerWidget::Sim_ControllerWidget(
     QWidget* parent
     )
     : QWidget(parent)
+    // Vereiste 25: member initialization in constructors (the stuff behind a colon)
+    // controller en idManager zijn referenties. Een referentie moet meteen bij het aanmaken naar een object verwijzen,
+    // dus ze moeten hier achter de dubbele punt staan. In de body van de constructor zou het niet compileren.
     , controller(controller)
     , idManager(idManager)
     , ui(new Ui::Sim_ControllerWidget)
@@ -33,6 +36,9 @@ Sim_ControllerWidget::Sim_ControllerWidget(
 // DESTRUCTOR
 // ============================================================
 
+// Vereiste 24: at least 2 destructors
+// De destructor verwijdert de getekende onderdelen (LCD, knoppen, encoders) en het ui-object.
+// ui is geen QWidget en heeft dus geen Qt-parent die het opruimt: zonder deze delete is er een geheugenlek.
 Sim_ControllerWidget::~Sim_ControllerWidget()
 {
     clearVisualisation();
@@ -47,6 +53,10 @@ Sim_ControllerWidget::~Sim_ControllerWidget()
 
 void Sim_ControllerWidget::clearVisualisation()
 {
+    // Vereiste 42: dynamic memory removing (delete or kill children)
+    // Voor elke upload worden de oude widgets verwijderd, anders komen de nieuwe erbij te staan en lekt er geheugen.
+    // Bij delete bankWidget verwijdert Qt ook al zijn children: de 8 encoders en ledringen.
+    // De pointers worden daarna nullptr, zodat een tweede delete geen kwaad kan.
     // Remove LCD widget
     delete lcdWidget;
     lcdWidget = nullptr;
@@ -92,6 +102,9 @@ void Sim_ControllerWidget::setupComponents()
 
     if (lcd != nullptr)
     {
+        // Vereiste 41: dynamic memory allocation (new)
+        // De widget moet blijven bestaan nadat setupComponents() klaar is, dus een lokale variabele is niet genoeg.
+        // Bij elke upload wordt hij verwijderd en opnieuw gemaakt. ui->lcdContainer is de parent en dus de eigenaar.
         lcdWidget = new Sim_LcdWidget(
             *lcd,
             ui->lcdContainer

@@ -15,6 +15,9 @@ class MidiMessage
 {
 private:
     MidiMessageType type;
+    // Vereiste 37: 2 useful unsigned chars or other better usage of memory efficient type
+    // Kanaal (1-16), nummer en waarde (0-127) passen elk in 1 byte, net zoals in een echt MIDI-bericht.
+    // Berichten worden bij elke stap van een encoder gemaakt en gekopieerd, dus klein houden is nuttig.
     uint8_t channel;
     uint8_t number;
     uint8_t value;

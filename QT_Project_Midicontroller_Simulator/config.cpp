@@ -92,6 +92,9 @@ bool Config::setBankCount(uint8_t count)
         return false;
 
     // Do not allow removing banks that are still referenced
+    // Vereiste 38: at least 4 useful const references for variables
+    // ButtonConfig bevat onder andere een string en een array. Met const& wordt niets gekopieerd,
+    // en de controle kan de knoppen niet per ongeluk aanpassen.
     for (const ButtonConfig& button : buttons)
     {
         if (button.targetBank.has_value() &&
@@ -507,6 +510,9 @@ bool Config::setButtonName(uint8_t buttonNumber,
 // GENERAL BUTTON MIDI CHANNEL
 // ============================================================
 
+// Vereiste 32: useful getters and setters for member variables
+// MIDI kent alleen kanaal 1 tot 16. De setter weigert elke andere waarde, zodat er via het scherm
+// of via een presetbestand nooit een ongeldig kanaal in de configuratie komt.
 bool Config::setButtonMidiChannel(uint8_t buttonNumber,
                                   uint8_t channel)
 {

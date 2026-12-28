@@ -42,6 +42,9 @@ public:
     // CONFIGURATION ACCESS
     // ========================================================
 
+    // Vereiste 39: at least 4 useful const references for functions
+    // Config bevat alle banken, encoders en knoppen. Bij een upload wordt ze hiermee gelezen zonder extra kopie,
+    // en de bewaarde preset kan niet van buitenaf gewijzigd worden.
     const Config& getConfiguration() const;
 
 

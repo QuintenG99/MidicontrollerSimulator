@@ -135,6 +135,9 @@ MainWindow::MainWindow(QWidget *parent)
 
     ui->midiMonitorLayout->addWidget(monitorTabs);
 
+    // Vereiste 52: useful usage of signals/slots
+    // De simulator, de MidiSender en de monitor kennen elkaar niet, enkel MainWindow verbindt ze.
+    // messageSent komt uit een andere thread. Qt merkt dat en voert addMessage() veilig uit in de thread van het scherm.
     // Simulator -> queue and worker thread -> monitor
 
     connect(
@@ -308,7 +311,8 @@ void MainWindow::savePreset()
         );
 
 
-    // Vereiste 5: Polymorfie - SavePresetCommand wordt
+    // Vereiste 5: useful and correct polymorphism (explain why)
+    // SavePresetCommand wordt
     // uitgevoerd via een referentie van het basistype Command.
 
     Command& commandReference = command;

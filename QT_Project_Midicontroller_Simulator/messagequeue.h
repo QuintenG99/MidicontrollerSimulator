@@ -5,6 +5,9 @@
 #include <mutex>
 #include <queue>
 
+// Vereiste 34: useful template function or class
+// De wachtrij werkt voor elk soort bericht. Nu bewaart ze MidiEvent-objecten (naam + MIDI-bericht) in MidiSender.
+// Voor een ander type, bijvoorbeeld berichten naar echte hardware, moet de code met mutex en wachten niet opnieuw geschreven worden.
 template <typename T>
 class MessageQueue
 {
@@ -15,6 +18,9 @@ private:
     bool closed = false;
 
 public:
+    // Vereiste 39: at least 4 useful const references for functions
+    // push() krijgt het bericht via const&. Zo is er maar één kopie nodig, die in de wachtrij zelf,
+    // en blijft het bericht van de afzender ongewijzigd.
     // Add a message at the back of the queue
     void push(const T& message)
     {
@@ -26,6 +32,9 @@ public:
         messageAvailable.notify_one();
     }
 
+    // Vereiste 43: 2 useful (modern) call-by-references
+    // De functie vult de variabele van de aanroeper in via T&. De return-waarde blijft zo vrij om te zeggen of er nog een bericht was.
+    // Zonder & zou alleen een kopie ingevuld worden en zou MidiSender altijd een leeg bericht versturen.
     // Wait for a message and store it in the given variable.
     // Returns false when the queue is closed and empty.
     bool waitAndPop(T& message)

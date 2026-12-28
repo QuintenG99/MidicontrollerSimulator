@@ -77,6 +77,9 @@ void Sim_Controller::rebuildBanks()
             continue;
         }
 
+        // Vereiste 45: useful container class
+        // Het aantal banken (0 tot 8) staat pas vast als er een preset geüpload wordt.
+        // Een std::vector groeit mee met push_back() en kent via size() altijd het juiste aantal, wat changeBank() gebruikt om een bank te controleren.
         // Create bank
         banks.push_back(
             std::make_unique<Sim_Bank>(

@@ -17,6 +17,9 @@ class Sim_LcdWidget;
 class Sim_ButtonWidget;
 class Sim_BankWidget;
 
+// Vereiste 56: meaningful usage of a GUI (not just a screen that shows some text and a textfield)
+// De interface is een bedienbare kopie van mijn echte controller: je draait aan encoders en drukt op knoppen met de muis.
+// De ledringen, de LCD en de MIDI-monitor tonen meteen het resultaat.
 class Sim_ControllerWidget : public QWidget
 {
     Q_OBJECT

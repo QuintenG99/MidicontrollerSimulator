@@ -53,6 +53,9 @@ bool PresetManager::initialize()
 
     for (qsizetype i = 0; i < files.size(); ++i)
     {
+        // Vereiste 38: at least 4 useful const references for variables
+        // fileName is een leesbare naam voor de bestandsnaam in de lijst, zonder kopie te maken.
+        // De naam wordt alleen gecontroleerd en mag niet veranderen, vandaar const.
         const QString& fileName = files.at(i);
 
         // Only accept filenames containing a numeric ID.

@@ -111,6 +111,9 @@ bool jsonToColor(const QJsonValue& value,
 // JSON VALUE VALIDATION
 // ============================================================
 
+// Vereiste 43: 2 useful (modern) call-by-references
+// Het getal komt via result bij de aanroeper terecht, de return-waarde zegt of de JSON geldig was.
+// Zo wordt een fout in een presetbestand ontdekt in plaats van stil als 0 gelezen.
 bool jsonToUint8(const QJsonValue& value, uint8_t& result)
 {
     if (!value.isDouble())
@@ -430,6 +433,9 @@ QJsonObject bankToJson(const BankConfig& bank)
 
     QJsonArray encoders;
 
+    // Vereiste 38: at least 4 useful const references for variables
+    // Bij het bewaren worden per bank 8 encoders gelezen, elk met naam, kleur en knopinstellingen.
+    // Met const& worden ze rechtstreeks gelezen in plaats van eerst gekopieerd.
     for (const EncoderConfig& encoder : bank.encoders)
         encoders.append(encoderToJson(encoder));
 
@@ -943,6 +949,9 @@ std::optional<Preset> Preset::fromJson(
 // SAVE TO FILE
 // ============================================================
 
+// Vereiste 47: useful usage of (modern) file-I/O
+// De preset wordt als JSON-bestand bewaard, zodat de instellingen er na het afsluiten nog zijn.
+// QFile sluit het bestand ook vanzelf als de functie vroeger stopt, en lukt openen niet, dan krijgt de aanroeper false.
 bool Preset::saveToFile(const QString& filePath,
                         uint16_t presetID,
                         const std::string& presetName) const

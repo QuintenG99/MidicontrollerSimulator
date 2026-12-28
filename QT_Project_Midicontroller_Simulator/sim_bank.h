@@ -10,7 +10,8 @@
 #include "sim_encoder.h"
 #include "configuration.h"
 
-// Vereiste 6: Objectcompositie - Sim_Bank bevat en beheert maximaal acht Sim_Encoder-objecten.
+// Vereiste 6: useful and correct object composition (explain why)
+// Sim_Bank bevat en beheert maximaal acht Sim_Encoder-objecten.
 // Elke encoder hoort bij een specifieke bank. Door ze in Sim_Bank te beheren, blijven de encoders en hun werking gekoppeld aan de juiste bank.
 class Sim_Bank
 {
@@ -22,6 +23,9 @@ private:
     std::optional<Color> ledColor;
 
     // Encoder management
+    // Vereiste 40: 2 useful and correct smart pointers
+    // Alleen actieve encoders worden aangemaakt, de andere plaatsen blijven nullptr.
+    // De bank is de enige eigenaar: verdwijnt de bank bij een nieuwe upload, dan worden haar encoders vanzelf verwijderd.
     std::array<std::unique_ptr<Sim_Encoder>, 8> encoders;
 
 public:

@@ -84,6 +84,9 @@ bool Sim_Button::isNoteOn() const
 // State management
 bool Sim_Button::setState(Sim_ButtonState state)
 {
+    // Vereiste 28: useful usage of "this" (if the code does not work without it)
+    // De parameter en de member variable heten allebei state. Zonder this-> wordt de parameter met zichzelf vergeleken:
+    // dat is altijd gelijk, dus de functie zou altijd false geven en de knop zou nooit ingedrukt raken.
     if (this->state == state)
     {
         return false;

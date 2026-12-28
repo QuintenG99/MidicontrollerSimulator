@@ -19,6 +19,9 @@ class Sim_BankWidget : public QWidget
 
 private:
 
+    // Vereiste 46: useful usage of nullptr
+    // Voor de eerste upload bestaat er nog geen bank, maar de 8 encoders moeten wel al getekend worden.
+    // nullptr betekent hier "geen bank": de widget controleert dat en laat dan alle leds uit.
     // nullptr when no bank is uploaded
     Sim_Bank* bank;
     const IDManager& idManager;

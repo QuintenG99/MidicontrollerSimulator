@@ -131,6 +131,9 @@ void PresetManagerWidget::refreshPresets()
 
     std::vector<PresetInfo> presets = presetManager.getPresets();
 
+    // Vereiste 38: at least 4 useful const references for variables
+    // Voor elke preset worden alleen de naam en het ID gelezen om de lijst te vullen.
+    // Met const& wordt PresetInfo, met zijn naam en bestandspad, niet telkens gekopieerd.
     for (const PresetInfo& preset : presets)
     {
         QListWidgetItem *item =
@@ -206,7 +209,8 @@ void PresetManagerWidget::renameSelectedPreset()
         );
 
 
-    // Vereiste 5: Polymorfie - RenamePresetCommand wordt
+    // Vereiste 5: useful and correct polymorphism (explain why)
+    // RenamePresetCommand wordt
     // uitgevoerd via een referentie van het basistype Command.
 
     Command& commandReference = command;
@@ -278,7 +282,8 @@ void PresetManagerWidget::deleteSelectedPreset()
         );
 
 
-    // Vereiste 5: Polymorfie - DeletePresetCommand wordt
+    // Vereiste 5: useful and correct polymorphism (explain why)
+    // DeletePresetCommand wordt
     // uitgevoerd via een referentie van het basistype Command.
 
     Command& commandReference = command;
@@ -335,7 +340,8 @@ void PresetManagerWidget::uploadSelectedPreset()
         );
 
 
-    // Vereiste 5: Polymorfie - UploadPresetCommand wordt
+    // Vereiste 5: useful and correct polymorphism (explain why)
+    // UploadPresetCommand wordt
     // uitgevoerd via een referentie van het basistype Command.
 
     Command& commandReference = command;

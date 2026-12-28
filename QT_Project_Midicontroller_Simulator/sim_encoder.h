@@ -19,8 +19,14 @@ private:
     std::optional<uint8_t> ccNumber;
 
     // MIDI CC range and current value (0 to 127)
+    // Vereiste 37: 2 useful unsigned chars or other better usage of memory efficient type
+    // MIDI-waarden liggen tussen 0 en 127 en passen in 1 byte. Drie uint8_t gebruiken samen 3 bytes, drie int's 12 bytes.
+    // Er zijn tot 64 encoders, en op een echte microcontroller is het geheugen beperkt.
     uint8_t minValue;
     uint8_t maxValue;
+    // Vereiste 31: useful member variabel
+    // value onthoudt de huidige stand van de encoder. Een draai geeft enkel het aantal stappen door,
+    // dus zonder deze variabele is de nieuwe CC-waarde niet te berekenen. Zo houdt elke bank ook zijn eigen standen bij.
     uint8_t value;
 
     // Empty when the encoder has no color of its own
@@ -32,8 +38,14 @@ public:
 
     // Getters
     uint16_t getID() const;
+    // Vereiste 39: at least 4 useful const references for functions
+    // De functie geeft de naam terug zonder de string te kopiëren. De naam wordt bij elk MIDI-bericht opgevraagd.
+    // Door const kan de ontvanger de naam van de encoder niet wijzigen.
     const std::string& getName() const;
 
+    // Vereiste 32: useful getters and setters for member variables
+    // De waarde is private en alleen te lezen via deze getter. Aanpassen kan enkel met rotate() en reset(),
+    // die het minimum en maximum bewaken. Daarom is er bewust geen setter.
     uint8_t getValue() const;
     const std::optional<Color>& getLedColor() const;
 

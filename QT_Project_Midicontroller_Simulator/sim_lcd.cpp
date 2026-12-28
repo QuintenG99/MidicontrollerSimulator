@@ -36,6 +36,9 @@ bool Sim_Lcd::setLine(uint8_t row, const std::string& text)
         return false;
     }
 
+    // Vereiste 44: useful string class usage (c++ functionality)
+    // Een LCD-regel heeft plaats voor 20 tekens. substr() knipt een langere tekst af, zoals een lange banknaam,
+    // en geeft een kortere tekst gewoon volledig terug. Met een char-array moest die lengtecontrole zelf geschreven worden.
     lines[row - 1] = text.substr(0, COLUMN_COUNT);
 
     return true;
