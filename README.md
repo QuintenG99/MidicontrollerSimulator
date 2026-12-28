@@ -28,6 +28,16 @@ Op dit moment kan een gebruiker:
 - **Presets opslaan en beheren:** Configuraties opslaan als JSON-bestanden en bestaande presets hernoemen of verwijderen.
 - **Presets uploaden:** Een opgeslagen preset via de voorziene uploadfunctionaliteit doorsturen naar een externe toepassing.
 
+# BUG TICKETS
+
+**Vereiste 54: solve bug ticket (with pull request or commit message issue link and issue branch)**
+
+Bij een encoder heette een veld "MIDI Note Number", maar een encoder stuurt Control Change en geen noten. De gebruiker vulde daar dus eigenlijk het CC-nummer in. Het veld heet nu "CC Number", zowel in de editor als in de debugweergave.
+
+- Bug ticket: [issue #1](https://github.com/QuintenG99/MidicontrollerSimulator/issues/1)
+- Branch: [issue-1-cc-nummer](https://github.com/QuintenG99/MidicontrollerSimulator/tree/issue-1-cc-nummer)
+- Oplossing: [pull request #2](https://github.com/QuintenG99/MidicontrollerSimulator/pull/2), met `Fixes #1` in de commit zodat het ticket automatisch gesloten werd
+
 # WORKING BUILD MANUAL
 
 ## Requirements
