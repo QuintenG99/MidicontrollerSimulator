@@ -3,6 +3,8 @@
 
 #include <array>
 #include <memory>
+#include <optional>
+#include <string>
 #include <cstdint>
 
 #include "sim_encoder.h"
@@ -16,6 +18,8 @@ private:
     // Bank identification
     uint16_t id;
     uint8_t bankNumber;
+    std::string name;
+    std::optional<Color> ledColor;
 
     // Encoder management
     std::array<std::unique_ptr<Sim_Encoder>, 8> encoders;
@@ -31,6 +35,10 @@ public:
     // Getters
     uint16_t getID() const;
     uint8_t getBankNumber() const;
+    const std::string& getName() const;
+
+    // The color of the encoder, or else of the bank, or else white
+    Color getEncoderColor(uint8_t position) const;
 
     Sim_Encoder* getEncoder(uint8_t position);
     const Sim_Encoder* getEncoder(uint8_t position) const;
@@ -38,9 +46,8 @@ public:
     // Encoder management
     bool hasEncoder(uint8_t position) const;
 
-    // Encoder control
-    void resetEncoder(uint8_t position);
-    void resetAllEncoders();
+    // Set the encoder to its lowest value, returns true when the value has changed
+    bool resetEncoder(uint8_t position);
 };
 
 #endif // SIM_BANK_H

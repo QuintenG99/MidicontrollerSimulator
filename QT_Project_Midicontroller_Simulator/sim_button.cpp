@@ -1,9 +1,20 @@
 #include "sim_button.h"
 
 // Constructor
-Sim_Button::Sim_Button(uint16_t id)
-    : id(id),
-    state(Sim_ButtonState::RELEASED)
+Sim_Button::Sim_Button(const ButtonConfig& configuration)
+    : id(configuration.id),
+    name(configuration.name),
+    state(Sim_ButtonState::RELEASED),
+    active(configuration.active),
+    channel(configuration.midiChannel),
+    note(configuration.midiNote),
+    function(configuration.function),
+    mode(configuration.mode),
+    targetBank(configuration.targetBank),
+    resetCurrentBank(configuration.resetCurrentBank),
+    resetAllBanks(configuration.resetAllBanks),
+    resetBanks(configuration.resetBanks),
+    noteOn(false)
 {
 }
 
@@ -11,6 +22,48 @@ Sim_Button::Sim_Button(uint16_t id)
 uint16_t Sim_Button::getID() const
 {
     return id;
+}
+
+const std::string& Sim_Button::getName() const
+{
+    return name;
+}
+
+ButtonMode Sim_Button::getMode() const
+{
+    return mode;
+}
+
+ButtonFunction Sim_Button::getFunction() const
+{
+    return function;
+}
+
+std::optional<uint8_t> Sim_Button::getTargetBank() const
+{
+    return targetBank;
+}
+
+bool Sim_Button::isActive() const
+{
+    return active;
+}
+
+bool Sim_Button::resetsBank(uint8_t bankNumber, uint8_t currentBankNumber) const
+{
+    if (resetAllBanks)
+    {
+        return true;
+    }
+
+    if (resetCurrentBank)
+    {
+        return bankNumber == currentBankNumber;
+    }
+
+    return bankNumber >= 1 &&
+           bankNumber <= resetBanks.size() &&
+           resetBanks[bankNumber - 1];
 }
 
 Sim_ButtonState Sim_Button::getState() const
@@ -21,6 +74,11 @@ Sim_ButtonState Sim_Button::getState() const
 bool Sim_Button::isPressed() const
 {
     return state == Sim_ButtonState::PRESSED;
+}
+
+bool Sim_Button::isNoteOn() const
+{
+    return noteOn;
 }
 
 // State management
@@ -35,12 +93,62 @@ bool Sim_Button::setState(Sim_ButtonState state)
     return true;
 }
 
-void Sim_Button::press()
+std::optional<MidiMessage> Sim_Button::press()
 {
-    setState(Sim_ButtonState::PRESSED);
+    if (!setState(Sim_ButtonState::PRESSED) || !sendsNotes())
+    {
+        return std::nullopt;
+    }
+
+    // An On/Off button switches at every press, a momentary button always turns on.
+    noteOn = (mode == ButtonMode::ON_OFF) ? !noteOn : true;
+
+    return createMessage();
 }
 
-void Sim_Button::release()
+std::optional<MidiMessage> Sim_Button::release()
 {
-    setState(Sim_ButtonState::RELEASED);
+    if (!setState(Sim_ButtonState::RELEASED) || !sendsNotes())
+    {
+        return std::nullopt;
+    }
+
+    // An On/Off button keeps its note until the next press.
+    if (mode == ButtonMode::ON_OFF)
+    {
+        return std::nullopt;
+    }
+
+    noteOn = false;
+
+    return createMessage();
+}
+
+std::optional<MidiMessage> Sim_Button::stopNote()
+{
+    if (!noteOn)
+    {
+        return std::nullopt;
+    }
+
+    noteOn = false;
+
+    return createMessage();
+}
+
+// MIDI
+bool Sim_Button::sendsNotes() const
+{
+    // A Bank Change or Bank Reset button with a note sends that note too.
+    return active && note.has_value();
+}
+
+MidiMessage Sim_Button::createMessage() const
+{
+    if (noteOn)
+    {
+        return MidiMessage(MidiMessageType::NoteOn, channel, *note, 127);
+    }
+
+    return MidiMessage(MidiMessageType::NoteOff, channel, *note, 0);
 }

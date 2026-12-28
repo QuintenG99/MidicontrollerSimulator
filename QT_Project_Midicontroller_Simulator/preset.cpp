@@ -530,6 +530,8 @@ QJsonObject buttonToJson(const ButtonConfig& button)
 
     object["active"] = button.active;
 
+    object["midiChannel"] = static_cast<int>(button.midiChannel);
+
     object["midiNote"] = optionalToJson(button.midiNote);
 
     object["function"] = static_cast<int>(button.function);
@@ -629,6 +631,18 @@ bool jsonToButton(const QJsonObject& object,
 
     if (!config.setButtonName(buttonNumber, name))
         return false;
+
+    // Older presets have no channel for buttons. They keep channel 1.
+    if (object.contains("midiChannel"))
+    {
+        uint8_t midiChannel;
+
+        if (!jsonToUint8(object["midiChannel"], midiChannel))
+            return false;
+
+        if (!config.setButtonMidiChannel(buttonNumber, midiChannel))
+            return false;
+    }
 
     if (!config.setButtonMidiNote(buttonNumber, midiNote))
         return false;

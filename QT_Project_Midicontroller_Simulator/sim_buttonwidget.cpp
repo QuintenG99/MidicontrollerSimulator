@@ -5,6 +5,8 @@
 #include <QPen>
 #include <QBrush>
 #include <QPaintEvent>
+#include <QConicalGradient>
+#include <QLineF>
 
 // Constructor
 Sim_ButtonWidget::Sim_ButtonWidget(
@@ -18,13 +20,11 @@ Sim_ButtonWidget::Sim_ButtonWidget(
 {
     if (visualStyle == VisualStyle::Multifunction)
     {
-        setMinimumSize(75, 75);
-        setMaximumSize(90, 90);
+        setMinimumSize(30, 30);
     }
     else
     {
-        setMinimumSize(55, 55);
-        setMaximumSize(75, 75);
+        setMinimumSize(40, 40);
     }
 
     setSizePolicy(
@@ -42,17 +42,39 @@ uint16_t Sim_ButtonWidget::getID() const
     return button.getID();
 }
 
+// The largest square in the middle of the widget
+QRectF Sim_ButtonWidget::buttonArea() const
+{
+    const qreal size = qMin(width(), height()) - 4;
+
+    return QRectF(
+        (width() - size) / 2.0,
+        (height() - size) / 2.0,
+        size,
+        size
+        );
+}
+
 // Mouse interaction
 void Sim_ButtonWidget::mousePressEvent(QMouseEvent* event)
 {
-    if (event->button() == Qt::LeftButton)
-    {
-        bool changed = button.setState(
-            Sim_ButtonState::PRESSED
-            );
+    // Only a click inside the circle presses the button
+    const qreal distance =
+        QLineF(buttonArea().center(), event->position()).length();
 
-        if (changed)
+    const bool insideButton = distance <= buttonArea().width() / 2.0;
+
+    if (event->button() == Qt::LeftButton && insideButton)
+    {
+        if (!button.isPressed())
         {
+            std::optional<MidiMessage> message = button.press();
+
+            if (message.has_value())
+            {
+                emit midiMessageCreated(*message);
+            }
+
             emit buttonStateChanged(
                 button.getID(),
                 button.getState()
@@ -72,12 +94,15 @@ void Sim_ButtonWidget::mouseReleaseEvent(QMouseEvent* event)
 {
     if (event->button() == Qt::LeftButton)
     {
-        bool changed = button.setState(
-            Sim_ButtonState::RELEASED
-            );
-
-        if (changed)
+        if (button.isPressed())
         {
+            std::optional<MidiMessage> message = button.release();
+
+            if (message.has_value())
+            {
+                emit midiMessageCreated(*message);
+            }
+
             emit buttonStateChanged(
                 button.getID(),
                 button.getState()
@@ -102,9 +127,7 @@ void Sim_ButtonWidget::paintEvent(QPaintEvent* event)
 
     painter.setRenderHint(QPainter::Antialiasing);
 
-    QRectF buttonRect = rect().adjusted(
-        7, 7, -7, -7
-        );
+    const QRectF buttonRect = buttonArea();
 
     QColor buttonColor;
     QColor borderColor;
@@ -157,24 +180,33 @@ void Sim_ButtonWidget::paintEvent(QPaintEvent* event)
     // Metallic highlight
     if (visualStyle == VisualStyle::Metallic)
     {
-        QRectF highlight = buttonRect.adjusted(
-            7, 7, -7, -7
-            );
+        // Brushed metal: light and dark parts turn around the center
+        QConicalGradient metal(buttonRect.center(), 30);
 
-        painter.setPen(Qt::NoPen);
+        const QColor light = buttonColor.lighter(118);
+        const QColor dark = buttonColor.darker(135);
 
-        painter.setBrush(
-            QColor(255, 255, 255, 45)
-            );
+        metal.setColorAt(0.00, light);
+        metal.setColorAt(0.25, dark);
+        metal.setColorAt(0.50, light);
+        metal.setColorAt(0.75, dark);
+        metal.setColorAt(1.00, light);
 
-        painter.drawEllipse(highlight);
+        const qreal edge = buttonRect.width() * 0.12;
+
+        painter.setPen(QPen(QColor(120, 118, 112), 1));
+        painter.setBrush(metal);
+
+        painter.drawEllipse(buttonRect.adjusted(edge, edge, -edge, -edge));
     }
 
     // Multifunction button highlight
     if (visualStyle == VisualStyle::Multifunction)
     {
+        const qreal edge = buttonRect.width() * 0.15;
+
         QRectF highlight = buttonRect.adjusted(
-            12, 12, -12, -12
+            edge, edge, -edge, -edge
             );
 
         painter.setPen(Qt::NoPen);

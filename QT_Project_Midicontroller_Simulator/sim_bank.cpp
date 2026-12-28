@@ -7,7 +7,9 @@ Sim_Bank::Sim_Bank(
     const BankConfig& configuration
     )
     : id(id),
-    bankNumber(bankNumber)
+    bankNumber(bankNumber),
+    name(configuration.name),
+    ledColor(configuration.ledColor)
 {
     // Create active encoders
     for (uint8_t position = 0; position < encoders.size(); ++position)
@@ -31,6 +33,23 @@ uint16_t Sim_Bank::getID() const
 uint8_t Sim_Bank::getBankNumber() const
 {
     return bankNumber;
+}
+
+const std::string& Sim_Bank::getName() const
+{
+    return name;
+}
+
+Color Sim_Bank::getEncoderColor(uint8_t position) const
+{
+    const Sim_Encoder* encoder = getEncoder(position);
+
+    if (encoder != nullptr && encoder->getLedColor().has_value())
+    {
+        return *encoder->getLedColor();
+    }
+
+    return ledColor.value_or(Color{255, 255, 255});
 }
 
 Sim_Encoder* Sim_Bank::getEncoder(uint8_t position)
@@ -65,22 +84,9 @@ bool Sim_Bank::hasEncoder(uint8_t position) const
 }
 
 // Encoder control
-void Sim_Bank::resetEncoder(uint8_t position)
+bool Sim_Bank::resetEncoder(uint8_t position)
 {
     Sim_Encoder* encoder = getEncoder(position);
 
-    if (encoder == nullptr)
-    {
-        return;
-    }
-
-    // Reset functionality will be implemented in Sim_Encoder.
-}
-
-void Sim_Bank::resetAllEncoders()
-{
-    for (uint8_t position = 0; position < encoders.size(); ++position)
-    {
-        resetEncoder(position);
-    }
+    return encoder != nullptr && encoder->reset();
 }

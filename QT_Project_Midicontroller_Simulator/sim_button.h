@@ -1,7 +1,13 @@
 #ifndef SIM_BUTTON_H
 #define SIM_BUTTON_H
 
+#include <array>
 #include <cstdint>
+#include <optional>
+#include <string>
+
+#include "configuration.h"
+#include "midimessage.h"
 #include "sim_buttonstate.h"
 
 // Vereiste 3: Encapsulatie - De interne toestand van de knop wordt beschermd en uitsluitend via publieke functies aangepast.
@@ -12,22 +18,56 @@ class Sim_Button
 {
 private:
     uint16_t id;
+    std::string name;
     Sim_ButtonState state;
+
+    // MIDI settings
+    bool active;
+    uint8_t channel;
+    std::optional<uint8_t> note;
+    ButtonFunction function;
+    ButtonMode mode;
+
+    // Bank settings
+    std::optional<uint8_t> targetBank;
+    bool resetCurrentBank;
+    bool resetAllBanks;
+    std::array<bool, 8> resetBanks;
+
+    // True while the note is playing
+    bool noteOn;
+
+    bool sendsNotes() const;
+    MidiMessage createMessage() const;
 
 public:
     // Constructor
-    explicit Sim_Button(uint16_t id);
+    explicit Sim_Button(const ButtonConfig& configuration);
 
     // Getters
     uint16_t getID() const;
+    const std::string& getName() const;
+    ButtonMode getMode() const;
+    ButtonFunction getFunction() const;
+    std::optional<uint8_t> getTargetBank() const;
+    bool isActive() const;
+
+    // True when this Bank Reset button must reset the given bank
+    bool resetsBank(uint8_t bankNumber, uint8_t currentBankNumber) const;
+
     Sim_ButtonState getState() const;
     bool isPressed() const;
+    bool isNoteOn() const;
 
     // State management
     bool setState(Sim_ButtonState state);
 
-    void press();
-    void release();
+    // Both return the message to send, or nothing
+    std::optional<MidiMessage> press();
+    std::optional<MidiMessage> release();
+
+    // Stop a note that is still playing
+    std::optional<MidiMessage> stopNote();
 };
 
 #endif // SIM_BUTTON_H

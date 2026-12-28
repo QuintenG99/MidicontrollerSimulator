@@ -19,7 +19,8 @@ class Sim_BankWidget : public QWidget
 
 private:
 
-    Sim_Bank& bank;
+    // nullptr when no bank is uploaded
+    Sim_Bank* bank;
     const IDManager& idManager;
 
     std::array<Sim_EncoderWidget*, 8> encoderWidgets{};
@@ -31,7 +32,7 @@ private:
 public:
 
     explicit Sim_BankWidget(
-        Sim_Bank& bank,
+        Sim_Bank* bank,
         const IDManager& idManager,
         QWidget* parent = nullptr
         );
@@ -40,6 +41,15 @@ public:
     uint8_t getBankNumber() const;
 
     Sim_EncoderWidget* getEncoderWidget(uint8_t position);
+
+    // Show another bank on the same eight knobs
+    void showBank(Sim_Bank* newBank);
+
+    // Light the LEDs according to the encoder values
+    void refreshLeds();
+
+    // The name of the encoder, or "Encoder 1" when it has no name
+    static QString getEncoderName(const Sim_Encoder& encoder, uint8_t position);
 
 signals:
 

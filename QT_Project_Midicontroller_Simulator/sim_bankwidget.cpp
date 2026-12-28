@@ -13,7 +13,7 @@ class Sim_EncoderUnitWidget : public QWidget
 public:
 
     Sim_EncoderUnitWidget(
-        Sim_Encoder& encoder,
+        Sim_Encoder* encoder,
         uint16_t ledRingID,
         uint8_t ledRingNumber,
         Sim_LedManager* ledManager,
@@ -23,9 +23,6 @@ public:
         )
         : QWidget(parent)
     {
-        setMinimumSize(125, 125);
-        setMaximumSize(170, 170);
-
         auto* layout = new QGridLayout(this);
 
         layout->setContentsMargins(0, 0, 0, 0);
@@ -37,17 +34,11 @@ public:
             this
             );
 
-        ledRingWidget->setMinimumSize(125, 125);
-        ledRingWidget->setMaximumSize(160, 160);
-
         // Encoder
         encoderWidget = new Sim_EncoderWidget(
             encoder,
             this
             );
-
-        encoderWidget->setMinimumSize(100, 100);
-        encoderWidget->setMaximumSize(140, 140);
 
         encoderWidget->setAttribute(
             Qt::WA_TranslucentBackground
@@ -59,15 +50,13 @@ public:
         layout->addWidget(
             ledRingWidget,
             0,
-            0,
-            Qt::AlignCenter
+            0
             );
 
         layout->addWidget(
             encoderWidget,
             0,
-            0,
-            Qt::AlignCenter
+            0
             );
     }
 };
@@ -75,7 +64,7 @@ public:
 
 // Constructor
 Sim_BankWidget::Sim_BankWidget(
-    Sim_Bank& bank,
+    Sim_Bank* bank,
     const IDManager& idManager,
     QWidget* parent
     )
@@ -85,17 +74,14 @@ Sim_BankWidget::Sim_BankWidget(
 {
     auto* layout = new QGridLayout(this);
 
-    layout->setSpacing(8);
-    layout->setContentsMargins(5, 5, 5, 5);
+    layout->setSpacing(2);
+    layout->setContentsMargins(0, 0, 0, 0);
 
     for (uint8_t position = 0; position < encoderWidgets.size(); ++position)
     {
-        Sim_Encoder* encoder = bank.getEncoder(position);
-
-        if (encoder == nullptr)
-        {
-            continue;
-        }
+        // An encoder that is not active is drawn too, but sends nothing.
+        Sim_Encoder* encoder =
+            bank != nullptr ? bank->getEncoder(position) : nullptr;
 
         // Create LED manager
         ledManagers[position] =
@@ -105,7 +91,7 @@ Sim_BankWidget::Sim_BankWidget(
 
         // Create encoder and LED ring assembly
         auto* encoderUnit = new Sim_EncoderUnitWidget(
-            *encoder,
+            encoder,
             idManager.getID(
                 ElementType::LEDRING,
                 position + 1
@@ -125,21 +111,23 @@ Sim_BankWidget::Sim_BankWidget(
             &Sim_BankWidget::encoderRotated
             );
 
+        connect(
+            encoderWidgets[position],
+            &Sim_EncoderWidget::encoderRotated,
+            this,
+            &Sim_BankWidget::refreshLeds
+            );
+
         // Forward MIDI messages together with the encoder name
         connect(
             encoderWidgets[position],
             &Sim_EncoderWidget::midiMessageCreated,
             this,
-            [this, encoder, position](const MidiMessage& message)
+            [this, position](const MidiMessage& message)
             {
-                QString sourceName = QString::fromStdString(encoder->getName());
+                const Sim_Encoder* encoder = this->bank->getEncoder(position);
 
-                if (sourceName.isEmpty())
-                {
-                    sourceName = QString("Encoder %1").arg(position + 1);
-                }
-
-                emit midiMessageCreated(sourceName, message);
+                emit midiMessageCreated(getEncoderName(*encoder, position), message);
             }
             );
 
@@ -150,21 +138,78 @@ Sim_BankWidget::Sim_BankWidget(
         layout->addWidget(
             encoderUnit,
             row,
-            column,
-            Qt::AlignCenter
+            column
             );
+    }
+
+    refreshLeds();
+}
+
+// Bank management
+void Sim_BankWidget::showBank(Sim_Bank* newBank)
+{
+    bank = newBank;
+
+    for (uint8_t position = 0; position < encoderWidgets.size(); ++position)
+    {
+        encoderWidgets[position]->setEncoder(
+            bank != nullptr ? bank->getEncoder(position) : nullptr
+            );
+    }
+
+    refreshLeds();
+}
+
+// LED control
+void Sim_BankWidget::refreshLeds()
+{
+    for (uint8_t position = 0; position < ledManagers.size(); ++position)
+    {
+        Sim_LedManager& leds = *ledManagers[position];
+
+        const Sim_Encoder* encoder =
+            bank != nullptr ? bank->getEncoder(position) : nullptr;
+
+        leds.turnOffAll();
+
+        if (encoder != nullptr)
+        {
+            leds.setAllColor(bank->getEncoderColor(position));
+
+            const uint8_t litLeds = encoder->getLitLedCount(leds.getLedCount());
+
+            for (uint8_t ledNumber = 1; ledNumber <= litLeds; ++ledNumber)
+            {
+                leds.getLed(ledNumber)->turnOn();
+            }
+        }
+
+        ledRingWidgets[position]->refresh();
     }
 }
 
 // Getters
 uint16_t Sim_BankWidget::getID() const
 {
-    return bank.getID();
+    return bank != nullptr ? bank->getID() : 0;
 }
 
 uint8_t Sim_BankWidget::getBankNumber() const
 {
-    return bank.getBankNumber();
+    return bank != nullptr ? bank->getBankNumber() : 0;
+}
+
+QString Sim_BankWidget::getEncoderName(
+    const Sim_Encoder& encoder,
+    uint8_t position
+    )
+{
+    if (encoder.getName().empty())
+    {
+        return QString("Encoder %1").arg(position + 1);
+    }
+
+    return QString::fromStdString(encoder.getName());
 }
 
 Sim_EncoderWidget* Sim_BankWidget::getEncoderWidget(

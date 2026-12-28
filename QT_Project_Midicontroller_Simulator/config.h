@@ -149,6 +149,9 @@ public:
     bool setButtonName(uint8_t buttonNumber,
                        const std::string& name);
 
+    bool setButtonMidiChannel(uint8_t buttonNumber,
+                              uint8_t channel);
+
     bool setButtonMidiNote(uint8_t buttonNumber,
                            std::optional<uint8_t> note);
 

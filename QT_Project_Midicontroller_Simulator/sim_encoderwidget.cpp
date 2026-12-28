@@ -9,7 +9,7 @@
 
 // Constructor
 Sim_EncoderWidget::Sim_EncoderWidget(
-    Sim_Encoder& encoder,
+    Sim_Encoder* encoder,
     QWidget* parent
     )
     : QWidget(parent),
@@ -19,8 +19,7 @@ Sim_EncoderWidget::Sim_EncoderWidget(
     accumulatedMovement(0),
     rotationAngle(0.0)
 {
-    setMinimumSize(100, 100);
-    setMaximumSize(160, 160);
+    setMinimumSize(60, 60);
 
     setSizePolicy(
         QSizePolicy::Preferred,
@@ -34,7 +33,12 @@ Sim_EncoderWidget::Sim_EncoderWidget(
 // Getter
 uint16_t Sim_EncoderWidget::getID() const
 {
-    return encoder.getID();
+    return encoder != nullptr ? encoder->getID() : 0;
+}
+
+void Sim_EncoderWidget::setEncoder(Sim_Encoder* newEncoder)
+{
+    encoder = newEncoder;
 }
 
 // Mouse interaction
@@ -79,9 +83,9 @@ void Sim_EncoderWidget::mouseMoveEvent(QMouseEvent* event)
         accumulatedMovement -= steps * PIXELS_PER_STEP;
 
         // Update the simulated encoder
-        if (encoder.rotate(steps))
+        if (encoder != nullptr && encoder->rotate(steps))
         {
-            std::optional<MidiMessage> message = encoder.createMessage();
+            std::optional<MidiMessage> message = encoder->createMessage();
 
             if (message.has_value())
             {
@@ -103,10 +107,13 @@ void Sim_EncoderWidget::mouseMoveEvent(QMouseEvent* event)
         }
 
         // Notify Controller
-        emit encoderRotated(
-            encoder.getID(),
-            steps
-            );
+        if (encoder != nullptr)
+        {
+            emit encoderRotated(
+                encoder->getID(),
+                steps
+                );
+        }
 
         update();
     }
@@ -143,50 +150,45 @@ void Sim_EncoderWidget::paintEvent(QPaintEvent* event)
         height() / 2.0
         );
 
-    qreal radius = qMin(width(), height()) * 0.38;
+    qreal radius = qMin(width(), height()) * 0.21;
 
-    // Draw encoder body
-    painter.setPen(
-        QPen(QColor(35, 35, 35), 2)
-        );
+    // Draw the wide bottom of the knob
+    painter.setPen(QPen(QColor(8, 8, 8), 1));
+    painter.setBrush(QColor(38, 39, 43));
+    painter.drawEllipse(center, radius, radius);
 
-    painter.setBrush(
-        QColor(65, 65, 65)
-        );
-
-    painter.drawEllipse(
-        center,
-        radius,
-        radius
-        );
-
-    // Draw encoder indicator
     painter.save();
 
     painter.translate(center);
     painter.rotate(rotationAngle);
 
+    // Draw the grip lines
+    painter.setPen(QPen(QColor(20, 20, 22), radius * 0.07));
+
+    for (int i = 0; i < 18; ++i)
+    {
+        painter.drawLine(
+            QPointF(0, -radius * 0.80),
+            QPointF(0, -radius * 0.96)
+            );
+
+        painter.rotate(20);
+    }
+
+    // Draw the top of the knob
+    painter.setPen(Qt::NoPen);
+    painter.setBrush(QColor(56, 58, 64));
+    painter.drawEllipse(QPointF(0, 0), radius * 0.76, radius * 0.76);
+
+    // Draw the white indicator
     painter.setPen(
-        QPen(QColor(230, 230, 230), 4)
+        QPen(QColor(235, 230, 215), radius * 0.16, Qt::SolidLine, Qt::RoundCap)
         );
 
     painter.drawLine(
-        QPointF(0, -radius * 0.65),
-        QPointF(0, -radius * 0.95)
+        QPointF(0, -radius * 0.30),
+        QPointF(0, -radius * 0.86)
         );
 
     painter.restore();
-
-    // Draw center
-    painter.setPen(Qt::NoPen);
-
-    painter.setBrush(
-        QColor(45, 45, 45)
-        );
-
-    painter.drawEllipse(
-        center,
-        radius * 0.15,
-        radius * 0.15
-        );
 }

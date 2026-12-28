@@ -82,6 +82,7 @@ struct ButtonConfig
 
     bool active = false;
 
+    uint8_t midiChannel = 1;
     std::optional<uint8_t> midiNote = std::nullopt;
 
     ButtonFunction function = ButtonFunction::NOTE;

@@ -17,15 +17,7 @@ Sim_Controller::Sim_Controller(const IDManager& idManager)
         );
 
     // Create nine general buttons
-    for (uint8_t i = 0; i < buttons.size(); ++i)
-    {
-        buttons[i] = std::make_unique<Sim_Button>(
-            idManager.getID(
-                ElementType::BUTTON,
-                65 + i
-                )
-            );
-    }
+    rebuildButtons();
 }
 
 
@@ -46,6 +38,7 @@ void Sim_Controller::loadConfiguration(
 
     // Rebuild simulation model
     rebuildBanks();
+    rebuildButtons();
 }
 
 
@@ -69,6 +62,7 @@ void Sim_Controller::rebuildBanks()
 {
     // Remove existing banks
     banks.clear();
+    currentBankNumber = 1;
 
     // Create configured banks
     for (uint8_t bankNumber = 1;
@@ -98,6 +92,25 @@ void Sim_Controller::rebuildBanks()
 uint8_t Sim_Controller::getBankCount() const
 {
     return static_cast<uint8_t>(banks.size());
+}
+
+
+uint8_t Sim_Controller::getCurrentBankNumber() const
+{
+    return currentBankNumber;
+}
+
+
+bool Sim_Controller::changeBank(uint8_t bankNumber)
+{
+    if (getBank(bankNumber) == nullptr)
+    {
+        return false;
+    }
+
+    currentBankNumber = bankNumber;
+
+    return true;
 }
 
 
@@ -152,6 +165,24 @@ const Sim_Lcd* Sim_Controller::getLcd() const
 // ============================================================
 // BUTTON MANAGEMENT
 // ============================================================
+
+void Sim_Controller::rebuildButtons()
+{
+    for (uint8_t i = 0; i < buttons.size(); ++i)
+    {
+        const ButtonConfig* buttonConfig =
+            configuration.getButton(65 + i);
+
+        if (buttonConfig == nullptr)
+        {
+            continue;
+        }
+
+        buttons[i] = std::make_unique<Sim_Button>(*buttonConfig);
+    }
+}
+
+
 
 Sim_Button* Sim_Controller::getButton(uint8_t buttonNumber)
 {

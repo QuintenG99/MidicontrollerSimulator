@@ -88,8 +88,11 @@ MainWindow::MainWindow(QWidget *parent)
 
     // Add simulator below the Hardware Simulation label.
 
+    // The simulator takes all remaining height.
+
     ui->simulationLayout->addWidget(
-        simControllerWidget
+        simControllerWidget,
+        1
         );
 
 
@@ -178,6 +181,9 @@ MainWindow::MainWindow(QWidget *parent)
         // Upload handler.
         [this](const QJsonObject& json)
         {
+            // Notes that are still playing must stop before the buttons are replaced.
+            simControllerWidget->stopNotes();
+
             // Load preset into the central controller.
             bool success = simPresetReceiver.receivePreset(json);
 

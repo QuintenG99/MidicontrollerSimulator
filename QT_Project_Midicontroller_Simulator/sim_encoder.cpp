@@ -10,7 +10,8 @@ Sim_Encoder::Sim_Encoder(const EncoderConfig& configuration)
     ccNumber(configuration.midiNote),
     minValue(configuration.minMidiCCValue),
     maxValue(configuration.maxMidiCCValue),
-    value(configuration.minMidiCCValue)
+    value(configuration.minMidiCCValue),
+    ledColor(configuration.ledColor)
 {
 }
 
@@ -30,6 +31,24 @@ uint8_t Sim_Encoder::getValue() const
     return value;
 }
 
+const std::optional<Color>& Sim_Encoder::getLedColor() const
+{
+    return ledColor;
+}
+
+uint8_t Sim_Encoder::getLitLedCount(uint8_t ledCount) const
+{
+    const int range = maxValue - minValue;
+
+    if (range <= 0)
+    {
+        return 0;
+    }
+
+    // Adding half the range rounds to the nearest LED.
+    return static_cast<uint8_t>(((value - minValue) * ledCount + range / 2) / range);
+}
+
 // Encoder control
 bool Sim_Encoder::rotate(int steps)
 {
@@ -41,6 +60,17 @@ bool Sim_Encoder::rotate(int steps)
     }
 
     value = static_cast<uint8_t>(newValue);
+    return true;
+}
+
+bool Sim_Encoder::reset()
+{
+    if (value == minValue)
+    {
+        return false;
+    }
+
+    value = minValue;
     return true;
 }
 

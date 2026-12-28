@@ -891,6 +891,11 @@ void ConfigurationEditor::connectButtonConfiguration()
 
             // MIDI NOTE IS OPTIONAL
 
+            config.setButtonMidiChannel(
+                objectNumber,
+                button.midiChannel
+                );
+
             config.setButtonMidiNote(
                 objectNumber,
                 button.midiNote
@@ -946,6 +951,11 @@ void ConfigurationEditor::connectButtonConfiguration()
                 );
 
             // MIDI NOTE IS OPTIONAL
+
+            config.setButtonMidiChannel(
+                multifunctionalButtonNumber,
+                button.midiChannel
+                );
 
             config.setButtonMidiNote(
                 multifunctionalButtonNumber,
@@ -1171,6 +1181,9 @@ void ConfigurationEditor::loadButtonConfiguration()
 
         ButtonWidget::ButtonConfiguration buttonConfig;
 
+        buttonConfig.midiChannel =
+            button->midiChannel;
+
         buttonConfig.name =
             QString::fromStdString(button->name);
 
@@ -1206,6 +1219,9 @@ void ConfigurationEditor::loadButtonConfiguration()
     }
 
     ButtonWidget::ButtonConfiguration buttonConfig;
+
+    buttonConfig.midiChannel =
+        button->midiChannel;
 
     buttonConfig.name =
         QString::fromStdString(button->name);

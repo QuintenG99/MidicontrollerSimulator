@@ -38,6 +38,15 @@ private:
 
     // Component management
     void setupComponents();
+    void connectButton(Sim_ButtonWidget* buttonWidget, const Sim_Button& button, const QString& defaultName);
+    void showButtonStatus(const Sim_Button& button, const QString& name);
+
+    // Bank functions of the buttons
+    void runBankFunction(const Sim_Button& button);
+    void resetBank(Sim_Bank& bank);
+    void showBankName();
+
+    static QString getButtonName(const Sim_Button& button, const QString& defaultName);
 
 public:
     explicit Sim_ControllerWidget(
@@ -52,9 +61,16 @@ public:
     void clearVisualisation();
     void refreshFromController();
 
+    // Send a Note Off for every button that is still on
+    void stopNotes();
+
     // Getters
     uint16_t getLcdID() const;
     uint16_t getBankID() const;
+
+protected:
+    // Keep the proportions of the real controller
+    void resizeEvent(QResizeEvent* event) override;
 
 signals:
     void midiMessageCreated(const QString& sourceName, const MidiMessage& message);

@@ -25,7 +25,7 @@ Sim_Ledring::Sim_Ledring(
             );
     }
 
-    setMinimumSize(180, 180);
+    setMinimumSize(60, 60);
     setSizePolicy(QSizePolicy::Preferred, QSizePolicy::Preferred);
 }
 
@@ -67,8 +67,27 @@ void Sim_Ledring::paintEvent(QPaintEvent* event)
         height() / 2.0
         );
 
-    const qreal radius = qMin(width(), height()) * 0.35;
-    const qreal ledRadius = qMin(width(), height()) * 0.045;
+    const qreal size = qMin(width(), height());
+    const qreal radius = size * 0.41;
+    const qreal ledSize = size * 0.085;
+
+    // Draw the four screws of the LED ring
+    painter.setPen(QPen(QColor(70, 70, 70), 1));
+    painter.setBrush(QColor(165, 165, 165));
+
+    for (int i = 0; i < 4; ++i)
+    {
+        const qreal angle = qDegreesToRadians(45.0 + 90.0 * i);
+
+        painter.drawEllipse(
+            QPointF(
+                center.x() + size * 0.46 * qCos(angle),
+                center.y() + size * 0.46 * qSin(angle)
+                ),
+            size * 0.022,
+            size * 0.022
+            );
+    }
 
     for (int i = 0; i < ledCount; i++)
     {
@@ -80,8 +99,8 @@ void Sim_Ledring::paintEvent(QPaintEvent* event)
         }
 
         // Calculate LED position
-        const qreal angle =
-            qDegreesToRadians(-90.0 + (360.0 / ledCount) * i);
+        const qreal degrees = -90.0 + (360.0 / ledCount) * i;
+        const qreal angle = qDegreesToRadians(degrees);
 
         const QPointF position(
             center.x() + radius * qCos(angle),
@@ -103,17 +122,32 @@ void Sim_Ledring::paintEvent(QPaintEvent* event)
         }
         else
         {
-            ledColor = QColor(45, 45, 45);
+            ledColor = QColor(120, 112, 100);
         }
 
-        // Draw LED
-        painter.setPen(Qt::NoPen);
-        painter.setBrush(ledColor);
+        // Draw LED: a white square housing with the light inside
+        painter.save();
 
-        painter.drawEllipse(
-            position,
-            ledRadius,
-            ledRadius
-            );
+        painter.translate(position);
+        painter.rotate(degrees);
+
+        painter.setPen(Qt::NoPen);
+
+        if (led->isActive())
+        {
+            QColor glow = ledColor;
+            glow.setAlpha(70);
+
+            painter.setBrush(glow);
+            painter.drawEllipse(QPointF(0, 0), ledSize, ledSize);
+        }
+
+        painter.setBrush(led->isActive() ? ledColor : QColor(205, 198, 186));
+        painter.drawRect(QRectF(-ledSize / 2, -ledSize / 2, ledSize, ledSize));
+
+        painter.setBrush(led->isActive() ? ledColor.lighter(150) : ledColor);
+        painter.drawEllipse(QPointF(0, 0), ledSize * 0.36, ledSize * 0.36);
+
+        painter.restore();
     }
 }

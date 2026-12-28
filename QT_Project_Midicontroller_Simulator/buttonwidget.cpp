@@ -14,6 +14,7 @@
 #include <QGroupBox>
 #include <QVBoxLayout>
 #include <QGridLayout>
+#include <QFormLayout>
 #include <QWidget>
 #include <QLayoutItem>
 
@@ -85,6 +86,8 @@ ButtonWidget::ButtonWidget(QWidget *parent)
     // INITIALIZATION
     // ========================================================
 
+    setupMidiChannels();
+
     setupButtonSelection();
 
     setupButtonNames();
@@ -110,6 +113,52 @@ ButtonWidget::ButtonWidget(QWidget *parent)
 ButtonWidget::~ButtonWidget()
 {
     delete ui;
+}
+
+
+// ============================================================
+// MIDI CHANNELS
+// ============================================================
+
+void ButtonWidget::setupMidiChannels()
+{
+    for (int i = 0; i < 9; i++) {
+
+        bool multifunctional = (i == 8);
+
+        QFormLayout *form =
+            multifunctional
+                ? ui->formMultifunctional
+                : findChild<QFormLayout*>(
+                      QString("formButton%1").arg(i + 1)
+                      );
+
+        if (!form) {
+            continue;
+        }
+
+        QSpinBox *channelSpin = new QSpinBox(this);
+
+        channelSpin->setRange(1, 16);
+
+        // Place the channel between the name and the MIDI note.
+
+        form->insertRow(1, "MIDI Channel", channelSpin);
+
+        connect(channelSpin,
+                qOverload<int>(&QSpinBox::valueChanged),
+                this,
+                [this, i, multifunctional]()
+                {
+                    if (multifunctional) {
+                        emit multifunctionalConfigurationChanged();
+                    } else {
+                        emit buttonConfigurationChanged(i + 1);
+                    }
+                });
+
+        midiChannelSpins[i] = channelSpin;
+    }
 }
 
 
@@ -855,6 +904,11 @@ void ButtonWidget::setButtonConfiguration(
     nameEdit->setText(config.name);
 
 
+    // MIDI CHANNEL
+
+    midiChannelSpins[buttonNumber - 1]->setValue(config.midiChannel);
+
+
     // MIDI NOTE
 
     midiNoteSpin->setValue(
@@ -917,6 +971,11 @@ void ButtonWidget::setMultifunctionalButtonConfiguration(
     // NAME
 
     ui->lineEditButtonNameMulti->setText(config.name);
+
+
+    // MIDI CHANNEL
+
+    midiChannelSpins[8]->setValue(config.midiChannel);
 
 
     // MIDI NOTE
@@ -1036,6 +1095,9 @@ ButtonWidget::getButtonConfiguration(int buttonNumber) const
 
     config.active = activeCheckbox->isChecked();
 
+    config.midiChannel =
+        static_cast<uint8_t>(midiChannelSpins[buttonNumber - 1]->value());
+
     config.midiNote = midiNoteFromSpinBox(midiNoteSpin);
 
     if (functionCombo->currentIndex() == 1) {
@@ -1072,6 +1134,9 @@ ButtonWidget::getMultifunctionalConfiguration() const
 
     config.active =
         ui->checkMultifunctional->isChecked();
+
+    config.midiChannel =
+        static_cast<uint8_t>(midiChannelSpins[8]->value());
 
     config.midiNote =
         midiNoteFromSpinBox(ui->spinMidiNoteMulti);

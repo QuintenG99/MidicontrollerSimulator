@@ -504,6 +504,27 @@ bool Config::setButtonName(uint8_t buttonNumber,
 
 
 // ============================================================
+// GENERAL BUTTON MIDI CHANNEL
+// ============================================================
+
+bool Config::setButtonMidiChannel(uint8_t buttonNumber,
+                                  uint8_t channel)
+{
+    ButtonConfig* button = getMutableButton(buttonNumber);
+
+    if (button == nullptr)
+        return false;
+
+    if (channel < 1 || channel > 16)
+        return false;
+
+    button->midiChannel = channel;
+
+    return true;
+}
+
+
+// ============================================================
 // GENERAL BUTTON MIDI NOTE
 // ============================================================
 

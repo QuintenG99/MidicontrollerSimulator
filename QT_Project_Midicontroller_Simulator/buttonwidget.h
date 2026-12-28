@@ -6,6 +6,7 @@
 #include <QStringList>
 #include <QList>
 
+#include <array>
 #include <optional>
 #include <cstdint>
 
@@ -13,6 +14,7 @@
 #include "buttonmode.h"
 
 class QCheckBox;
+class QSpinBox;
 
 namespace Ui {
 class ButtonWidget;
@@ -36,6 +38,7 @@ public:
     {
         QString name;
 
+        uint8_t midiChannel = 1;
         std::optional<uint8_t> midiNote = std::nullopt;
 
         ButtonFunction function = ButtonFunction::NOTE;
@@ -124,6 +127,7 @@ private:
     // BUTTON SELECTION
     // ========================================================
 
+    void setupMidiChannels();
     void setupButtonSelection();
 
     void updateButtonTabs();
@@ -186,6 +190,14 @@ private:
     QCheckBox *checkResetAllBanks = nullptr;
 
     QList<QCheckBox*> bankResetCheckboxes;
+
+
+    // ========================================================
+    // MIDI CHANNELS
+    // ========================================================
+
+    // Index 0 to 7: regular buttons, index 8: multifunctional button
+    std::array<QSpinBox*, 9> midiChannelSpins{};
 
 
     // ========================================================

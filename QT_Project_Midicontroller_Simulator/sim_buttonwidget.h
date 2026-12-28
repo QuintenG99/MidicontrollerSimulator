@@ -41,10 +41,15 @@ signals:
         Sim_ButtonState state
         );
 
+    void midiMessageCreated(const MidiMessage& message);
+
 private:
 
     Sim_Button& button;
     VisualStyle visualStyle;
+
+    // The square around the round button
+    QRectF buttonArea() const;
 };
 
 #endif // SIM_BUTTONWIDGET_H

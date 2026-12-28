@@ -4,8 +4,8 @@
  <widget class="QWidget" name="Sim_ControllerWidget">
   <property name="minimumSize">
    <size>
-    <width>600</width>
-    <height>400</height>
+    <width>640</width>
+    <height>270</height>
    </size>
   </property>
   <property name="styleSheet">
@@ -16,40 +16,35 @@ QWidget#Sim_ControllerWidget {
 }
 
 QFrame#controllerFrame {
-    background-color: #171717;
-    border: 2px solid #303030;
-    border-radius: 12px;
+    background-color: #0d0d0d;
+    border: 2px solid #3a3a3a;
+    border-radius: 4px;
 }
    </string>
   </property>
-  <layout class="QHBoxLayout" name="mainLayout">
-   <property name="spacing">
-    <number>24</number>
-   </property>
-   <property name="leftMargin">
-    <number>18</number>
-   </property>
-   <property name="topMargin">
-    <number>18</number>
-   </property>
-   <property name="rightMargin">
-    <number>18</number>
-   </property>
-   <property name="bottomMargin">
-    <number>18</number>
-   </property>
-   <item>
     <widget class="QFrame" name="controllerFrame">
-     <layout class="QHBoxLayout" name="controllerLayout">
+     <layout class="QHBoxLayout" name="controllerLayout" stretch="9,16">
       <item>
        <widget class="QWidget" name="leftPanel" native="true">
-        <layout class="QVBoxLayout" name="leftLayout">
+        <layout class="QVBoxLayout" name="leftLayout" stretch="9,14">
+        <property name="leftMargin">
+         <number>0</number>
+        </property>
+        <property name="topMargin">
+         <number>0</number>
+        </property>
+        <property name="rightMargin">
+         <number>0</number>
+        </property>
+        <property name="bottomMargin">
+         <number>0</number>
+        </property>
          <item>
           <widget class="QWidget" name="lcdContainer" native="true">
            <property name="minimumSize">
             <size>
-             <width>250</width>
-             <height>110</height>
+             <width>200</width>
+             <height>80</height>
             </size>
            </property>
            <layout class="QVBoxLayout" name="lcdLayout">
@@ -73,12 +68,12 @@ QFrame#controllerFrame {
          </item>
          <item>
           <widget class="QWidget" name="buttonContainer" native="true">
-           <layout class="QGridLayout" name="buttonLayout">
+           <layout class="QGridLayout" name="buttonLayout" rowstretch="3,4,4">
             <property name="horizontalSpacing">
-             <number>12</number>
+             <number>4</number>
             </property>
             <property name="verticalSpacing">
-             <number>12</number>
+             <number>4</number>
             </property>
             <property name="leftMargin">
              <number>0</number>
@@ -95,25 +90,24 @@ QFrame#controllerFrame {
            </layout>
           </widget>
          </item>
-         <item>
-          <spacer name="leftSpacer">
-           <property name="orientation">
-            <enum>Qt::Vertical</enum>
-           </property>
-           <property name="sizeHint" stdset="0">
-            <size>
-             <width>20</width>
-             <height>40</height>
-            </size>
-           </property>
-          </spacer>
-         </item>
         </layout>
        </widget>
       </item>
       <item>
        <widget class="QWidget" name="rightPanel" native="true">
         <layout class="QVBoxLayout" name="rightLayout">
+        <property name="leftMargin">
+         <number>0</number>
+        </property>
+        <property name="topMargin">
+         <number>0</number>
+        </property>
+        <property name="rightMargin">
+         <number>0</number>
+        </property>
+        <property name="bottomMargin">
+         <number>0</number>
+        </property>
          <item>
           <widget class="QWidget" name="encoderContainer" native="true">
            <layout class="QVBoxLayout" name="encoderLayout">
@@ -140,8 +134,6 @@ QFrame#controllerFrame {
       </item>
      </layout>
     </widget>
-   </item>
-  </layout>
  </widget>
  <resources/>
  <connections/>

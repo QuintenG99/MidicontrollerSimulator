@@ -31,6 +31,7 @@ private:
 
     // Bank management
     std::vector<std::unique_ptr<Sim_Bank>> banks;
+    uint8_t currentBankNumber = 1;
 
     // Button management
     std::array<std::unique_ptr<Sim_Button>, 9> buttons;
@@ -52,6 +53,10 @@ public:
     void rebuildBanks();
 
     uint8_t getBankCount() const;
+    uint8_t getCurrentBankNumber() const;
+
+    // Returns false when the bank does not exist
+    bool changeBank(uint8_t bankNumber);
 
     Sim_Bank* getBank(uint8_t bankNumber);
     const Sim_Bank* getBank(uint8_t bankNumber) const;
@@ -61,6 +66,8 @@ public:
     const Sim_Lcd* getLcd() const;
 
     // Button management
+    void rebuildButtons();
+
     Sim_Button* getButton(uint8_t buttonNumber);
     const Sim_Button* getButton(uint8_t buttonNumber) const;
 };

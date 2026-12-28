@@ -796,6 +796,12 @@ void DebugConfigurationViewer::displayButton(uint8_t buttonNumber)
 
     addProperty(
         buttonItem,
+        "MIDI Channel",
+        QString::number(button->midiChannel)
+        );
+
+    addProperty(
+        buttonItem,
         "Name",
         QString::fromStdString(button->name)
         );

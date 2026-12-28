@@ -15,12 +15,15 @@ class Sim_EncoderWidget : public QWidget
 public:
     // Constructor
     explicit Sim_EncoderWidget(
-        Sim_Encoder& encoder,
+        Sim_Encoder* encoder,
         QWidget* parent = nullptr
         );
 
     // Getter
     uint16_t getID() const;
+
+    // Connect the knob to an encoder of another bank
+    void setEncoder(Sim_Encoder* newEncoder);
 
 signals:
     // Encoder rotation notification
@@ -37,7 +40,8 @@ protected:
     void paintEvent(QPaintEvent* event) override;
 
 private:
-    Sim_Encoder& encoder;
+    // nullptr when this encoder is not active in the bank
+    Sim_Encoder* encoder;
 
     bool dragging;
     int lastMouseY;
