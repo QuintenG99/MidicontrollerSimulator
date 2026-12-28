@@ -12,7 +12,9 @@ Het doel van dit project is een flexibele en uitbreidbare omgeving te ontwikkele
 
 # UML
 
-Hieronder vind je het UML-diagram van mijn MIDI Controller Simulator.
+**Vereiste 1: UML diagram of the entire planned project**
+
+Dit klassendiagram toont alle klassen van de simulator, per namespace in een eigen kleur. `MainWindow` maakt de onderdelen en verbindt ze. `Config` bewaart de instellingen, `Sim_Controller` bouwt daarmee de nagebouwde controller en `MidiSender` stuurt de MIDI-berichten naar elke `MidiOutput`. Klik op het diagram om het groter te bekijken.
 
 ![UML-diagram](UML.jpeg)
 
