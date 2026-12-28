@@ -5,6 +5,7 @@
 #include <QPen>
 #include <QBrush>
 #include <QtMath>
+#include <QDebug>
 
 // Constructor
 Sim_EncoderWidget::Sim_EncoderWidget(
@@ -76,6 +77,12 @@ void Sim_EncoderWidget::mouseMoveEvent(QMouseEvent* event)
     if (steps != 0)
     {
         accumulatedMovement -= steps * PIXELS_PER_STEP;
+
+        // Update the simulated encoder
+        if (encoder.rotate(steps))
+        {
+            qDebug() << "Encoder" << encoder.getID() << "value" << encoder.getValue();
+        }
 
         // Update visual rotation
         rotationAngle += steps * 12.0;
