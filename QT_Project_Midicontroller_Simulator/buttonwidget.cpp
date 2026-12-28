@@ -694,6 +694,17 @@ void ButtonWidget::updateBankResetSelection()
         checkResetAllBanks->isChecked();
 
     for (QCheckBox *checkbox : bankResetCheckboxes) {
+
+        // "Current Bank" and "All Banks" replace the individual selection.
+        // A disabled checkbox that stays checked would still be saved.
+
+        if (specialSelection) {
+
+            QSignalBlocker blocker(checkbox);
+
+            checkbox->setChecked(false);
+        }
+
         checkbox->setEnabled(!specialSelection);
     }
 }
