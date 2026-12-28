@@ -44,6 +44,7 @@ public:
 signals:
 
     void encoderRotated(uint16_t id, int steps);
+    void midiMessageCreated(const QString& sourceName, const MidiMessage& message);
 };
 
 #endif // SIM_BANKWIDGET_H

@@ -5,6 +5,7 @@
 // Constructor
 Sim_Encoder::Sim_Encoder(const EncoderConfig& configuration)
     : id(configuration.id),
+    name(configuration.name),
     channel(configuration.midiChannel),
     ccNumber(configuration.midiNote),
     minValue(configuration.minMidiCCValue),
@@ -17,6 +18,11 @@ Sim_Encoder::Sim_Encoder(const EncoderConfig& configuration)
 uint16_t Sim_Encoder::getID() const
 {
     return id;
+}
+
+const std::string& Sim_Encoder::getName() const
+{
+    return name;
 }
 
 uint8_t Sim_Encoder::getValue() const

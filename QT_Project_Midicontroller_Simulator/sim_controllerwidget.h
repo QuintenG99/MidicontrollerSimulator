@@ -55,6 +55,9 @@ public:
     // Getters
     uint16_t getLcdID() const;
     uint16_t getBankID() const;
+
+signals:
+    void midiMessageCreated(const QString& sourceName, const MidiMessage& message);
 };
 
 #endif // SIM_CONTROLLERWIDGET_H

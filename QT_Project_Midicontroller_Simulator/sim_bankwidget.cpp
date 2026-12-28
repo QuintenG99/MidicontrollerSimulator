@@ -125,6 +125,24 @@ Sim_BankWidget::Sim_BankWidget(
             &Sim_BankWidget::encoderRotated
             );
 
+        // Forward MIDI messages together with the encoder name
+        connect(
+            encoderWidgets[position],
+            &Sim_EncoderWidget::midiMessageCreated,
+            this,
+            [this, encoder, position](const MidiMessage& message)
+            {
+                QString sourceName = QString::fromStdString(encoder->getName());
+
+                if (sourceName.isEmpty())
+                {
+                    sourceName = QString("Encoder %1").arg(position + 1);
+                }
+
+                emit midiMessageCreated(sourceName, message);
+            }
+            );
+
         // 2 × 4 grid
         int row = position / 4;
         int column = position % 4;

@@ -25,6 +25,7 @@ public:
 signals:
     // Encoder rotation notification
     void encoderRotated(uint16_t id, int steps);
+    void midiMessageCreated(const MidiMessage& message);
 
 protected:
     // Mouse interaction

@@ -5,7 +5,7 @@
 #include <QPen>
 #include <QBrush>
 #include <QtMath>
-#include <QDebug>
+
 
 // Constructor
 Sim_EncoderWidget::Sim_EncoderWidget(
@@ -85,9 +85,7 @@ void Sim_EncoderWidget::mouseMoveEvent(QMouseEvent* event)
 
             if (message.has_value())
             {
-                qDebug()    << "CC | channel"   << message->getChannel()
-                            << "| nr"           << message->getNumber()
-                            << "| value"           << message->getValue();
+                emit midiMessageCreated(*message);
             }
         }
 

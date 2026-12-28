@@ -132,6 +132,11 @@ MainWindow::MainWindow(QWidget *parent)
 
     ui->midiMonitorLayout->addWidget(monitorTabs);
 
+    connect(
+        simControllerWidget,
+        &Sim_ControllerWidget::midiMessageCreated,
+        midiMonitorWidget,
+        &MidiMonitorWidget::addMessage);
 
     // ========================================================
     // CONNECT MAINWINDOW DEBUG SIGNALS

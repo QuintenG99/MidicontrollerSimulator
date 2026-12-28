@@ -179,6 +179,12 @@ void Sim_ControllerWidget::setupComponents()
             );
 
         ui->encoderLayout->addWidget(bankWidget);
+
+        connect(
+            bankWidget,
+            &Sim_BankWidget::midiMessageCreated,
+            this,
+            &Sim_ControllerWidget::midiMessageCreated);
     }
 }
 
