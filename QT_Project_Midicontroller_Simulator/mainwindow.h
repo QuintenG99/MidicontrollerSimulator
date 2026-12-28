@@ -4,6 +4,7 @@
 #include <QMainWindow>
 
 #include "idmanager.h"
+#include "midisender.h"
 #include "presetmanager.h"
 #include "sim_controller.h"
 #include "sim_presetreceiver.h"
@@ -86,6 +87,9 @@ private:
     // ========================================================
 
     MidiMonitorWidget *midiMonitorWidget = nullptr;
+
+    // Sends the MIDI messages from its own thread
+    MidiSender midiSender;
 
 
     // ========================================================
