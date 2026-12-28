@@ -81,7 +81,14 @@ void Sim_EncoderWidget::mouseMoveEvent(QMouseEvent* event)
         // Update the simulated encoder
         if (encoder.rotate(steps))
         {
-            qDebug() << "Encoder" << encoder.getID() << "value" << encoder.getValue();
+            std::optional<MidiMessage> message = encoder.createMessage();
+
+            if (message.has_value())
+            {
+                qDebug()    << "CC | channel"   << message->getChannel()
+                            << "| nr"           << message->getNumber()
+                            << "| value"           << message->getValue();
+            }
         }
 
         // Update visual rotation

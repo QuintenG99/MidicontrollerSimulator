@@ -2,11 +2,19 @@
 #define SIM_ENCODER_H
 
 #include <cstdint>
+#include <optional>
+
+#include "configuration.h"
+#include "midimessage.h"
 
 class Sim_Encoder
 {
 private:
     uint16_t id;
+
+    //MIDI settings, empty when not configured
+    std::optional<uint8_t> channel;
+    std::optional<uint8_t> ccNumber;
 
     // MIDI CC range and current value (0 to 127)
     uint8_t minValue;
@@ -15,7 +23,7 @@ private:
 
 public:
     // Constructor
-    Sim_Encoder(uint16_t id, uint8_t minValue, uint8_t maxValue);
+    explicit Sim_Encoder(const EncoderConfig& configuration);
 
     // Getters
     uint16_t getID() const;
@@ -23,6 +31,7 @@ public:
 
     // Encoder control
     bool rotate(int steps);
+    std::optional<MidiMessage> createMessage() const;
 };
 
 #endif // SIM_ENCODER_H

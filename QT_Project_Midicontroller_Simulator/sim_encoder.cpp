@@ -3,11 +3,13 @@
 #include <algorithm>
 
 // Constructor
-Sim_Encoder::Sim_Encoder(uint16_t id, uint8_t minValue, uint8_t maxValue)
-    : id(id),
-    minValue(minValue),
-    maxValue(maxValue),
-    value(minValue)
+Sim_Encoder::Sim_Encoder(const EncoderConfig& configuration)
+    : id(configuration.id),
+    channel(configuration.midiChannel),
+    ccNumber(configuration.midiNote),
+    minValue(configuration.minMidiCCValue),
+    maxValue(configuration.maxMidiCCValue),
+    value(configuration.minMidiCCValue)
 {
 }
 
@@ -34,4 +36,14 @@ bool Sim_Encoder::rotate(int steps)
 
     value = static_cast<uint8_t>(newValue);
     return true;
+}
+
+std::optional<MidiMessage> Sim_Encoder::createMessage() const
+{
+    if(!channel.has_value() || !ccNumber.has_value())
+    {
+        return std::nullopt;
+    }
+
+    return MidiMessage(MidiMessageType::ControlChange, *channel, *ccNumber, value);
 }

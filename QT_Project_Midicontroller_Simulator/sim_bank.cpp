@@ -16,9 +16,7 @@ Sim_Bank::Sim_Bank(
         {
             encoders[position] =
                 std::make_unique<Sim_Encoder>(
-                    configuration.encoders[position].id,
-                    configuration.encoders[position].minMidiCCValue,
-                    configuration.encoders[position].maxMidiCCValue
+                    configuration.encoders[position]
                     );
         }
     }
