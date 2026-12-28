@@ -1,4 +1,5 @@
 #include "midimessage.h"
+#include "midilimits.h"
 #include <stdexcept>
 
 //Default constructor
@@ -24,11 +25,11 @@ MidiMessage::MidiMessage(MidiMessageType type, uint8_t channel, uint8_t number, 
     value(value)
 
 {
-    if (channel < 1 || channel > 16)
+    if (!isValidMidiChannel(channel))
     {
         throw std::invalid_argument("Midi channel must be between 1 and 16");
     }
-    if (number >127 || value > 127)
+    if (!isValidMidiValue(number) || !isValidMidiValue(value))
     {
         throw std::invalid_argument("Midi number and value must be between 0 and 127");
     }

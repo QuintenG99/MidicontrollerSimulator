@@ -1,4 +1,5 @@
 #include "config.h"
+#include "midilimits.h"
 
 
 // ============================================================
@@ -249,7 +250,7 @@ bool Config::setEncoderMidiChannel(uint8_t bankNumber,
     if (encoder == nullptr)
         return false;
 
-    if (channel.has_value() && (*channel < 1 || *channel > 16))
+    if (channel.has_value() && !isValidMidiChannel(*channel))
         return false;
 
     encoder->midiChannel = channel;
@@ -271,7 +272,7 @@ bool Config::setEncoderMidiNote(uint8_t bankNumber,
     if (encoder == nullptr)
         return false;
 
-    if (note.has_value() && *note > 127)
+    if (note.has_value() && !isValidMidiValue(*note))
         return false;
 
     encoder->midiNote = note;
@@ -294,7 +295,7 @@ bool Config::setEncoderMidiCCRange(uint8_t bankNumber,
     if (encoder == nullptr)
         return false;
 
-    if (minValue > 127 || maxValue > 127 || minValue > maxValue)
+    if (!isValidMidiValue(minValue) || !isValidMidiValue(maxValue) || minValue > maxValue)
         return false;
 
     encoder->minMidiCCValue = minValue;
@@ -402,7 +403,7 @@ bool Config::setEncoderButtonMidiNote(uint8_t bankNumber,
     if (button == nullptr)
         return false;
 
-    if (note.has_value() && *note > 127)
+    if (note.has_value() && !isValidMidiValue(*note))
         return false;
 
     button->midiNote = note;
@@ -521,7 +522,7 @@ bool Config::setButtonMidiChannel(uint8_t buttonNumber,
     if (button == nullptr)
         return false;
 
-    if (channel < 1 || channel > 16)
+    if (!isValidMidiChannel(channel))
         return false;
 
     button->midiChannel = channel;
@@ -542,7 +543,7 @@ bool Config::setButtonMidiNote(uint8_t buttonNumber,
     if (button == nullptr)
         return false;
 
-    if (note.has_value() && *note > 127)
+    if (note.has_value() && !isValidMidiValue(*note))
         return false;
 
     button->midiNote = note;
