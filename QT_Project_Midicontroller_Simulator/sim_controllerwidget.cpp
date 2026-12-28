@@ -106,9 +106,13 @@ void Sim_ControllerWidget::setupComponents()
     // ========================================================
 
     // Multifunction button
+    // Buttons 1 to 8 are the regular buttons (65 to 72 in Config).
+    // Button 9 is the multifunction button (73 in Config).
+
+    constexpr uint8_t multifunctionButtonNumber = 9;
 
     Sim_Button* multifunctionButton =
-        controller.getButton(1);
+        controller.getButton(multifunctionButtonNumber);
 
     if (multifunctionButton != nullptr)
     {
@@ -133,7 +137,7 @@ void Sim_ControllerWidget::setupComponents()
 
     for (uint8_t i = 1; i < buttonWidgets.size(); ++i)
     {
-        Sim_Button* button = controller.getButton(i + 1);
+        Sim_Button* button = controller.getButton(i);
 
         if (button == nullptr)
         {
