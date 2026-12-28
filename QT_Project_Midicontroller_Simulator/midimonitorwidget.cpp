@@ -1,24 +1,5 @@
 #include "midimonitorwidget.h"
-
-namespace
-{
-QString typeToString(MidiMessageType type)
-{
-    switch (type)
-    {
-    case MidiMessageType::ControlChange:
-        return "CC";
-
-    case MidiMessageType::NoteOn:
-        return "Note On";
-
-    case MidiMessageType::NoteOff:
-        return "Note Off";
-    }
-
-    return "Unknown";
-}
-}
+#include "miditext.h"
 
 // Constructor
 MidiMonitorWidget::MidiMonitorWidget(QWidget* parent)
@@ -38,13 +19,5 @@ MidiMonitorWidget::MidiMonitorWidget(QWidget* parent)
 // Add one message at the bottom of the monitor
 void MidiMonitorWidget::addMessage(const QString& sourceName, const MidiMessage& message)
 {
-    QString line = sourceName;
-
-    line += QString(" | %1 | kanaal %2 | nr %3 | waarde %4")
-                .arg(typeToString(message.getType()))
-                .arg(message.getChannel())
-                .arg(message.getNumber())
-                .arg(message.getValue());
-
-    appendPlainText(line);
+    appendPlainText(midiToText(sourceName, message));
 }

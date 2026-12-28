@@ -1,4 +1,6 @@
 #include "mainwindow.h"
+#include "logoutput.h"
+#include "monitoroutput.h"
 #include "ui_mainwindow.h"
 #include "command.h"
 
@@ -15,7 +17,10 @@
 #include <QPushButton>
 #include <QInputDialog>
 #include <QMessageBox>
+#include <QFileDialog>
 #include <QFileInfo>
+#include <QStandardPaths>
+#include <QTimer>
 #include <QLineEdit>
 
 
@@ -137,7 +142,7 @@ MainWindow::MainWindow(QWidget *parent)
 
     // Vereiste 52: useful usage of signals/slots
     // De simulator, de MidiSender en de monitor kennen elkaar niet, enkel MainWindow verbindt ze.
-    // messageSent komt uit een andere thread. Qt merkt dat en voert addMessage() veilig uit in de thread van het scherm.
+    // Het signaal messageSent komt uit een andere thread. Qt merkt dat en voert addMessage() veilig uit in de thread van het scherm.
     // Simulator -> queue and worker thread -> monitor
 
     connect(
@@ -147,12 +152,38 @@ MainWindow::MainWindow(QWidget *parent)
         &MidiSender::send
         );
 
+    auto monitorOutput = std::make_unique<MonitorOutput>();
+    auto logOutput = std::make_unique<LogOutput>();
+
     connect(
-        &midiSender,
-        &MidiSender::messageSent,
+        monitorOutput.get(),
+        &MonitorOutput::messageSent,
         midiMonitorWidget,
         &MidiMonitorWidget::addMessage
         );
+
+    // Button to save all messages in a file
+
+    QPushButton *saveLogButton = new QPushButton("Save Log", monitorTabs);
+
+    saveLogButton->setObjectName("btnSaveLog");
+
+    monitorTabs->setCornerWidget(saveLogButton);
+
+    connect(
+        saveLogButton,
+        &QPushButton::clicked,
+        this,
+        [this, log = logOutput.get()]()
+        {
+            saveLog(*log);
+        }
+        );
+
+    // The sender owns the outputs from here on.
+
+    midiSender.addOutput(std::move(monitorOutput));
+    midiSender.addOutput(std::move(logOutput));
 
 
     // ========================================================
@@ -188,18 +219,13 @@ MainWindow::MainWindow(QWidget *parent)
             simControllerWidget->stopNotes();
 
             // Load preset into the central controller.
-            bool success = simPresetReceiver.receivePreset(json);
+            simPresetReceiver.receivePreset(json);
 
-            if (success)
-            {
-                // Refresh configuration editor.
-                configurationEditor->refreshFromConfiguration();
+            // Refresh configuration editor.
+            configurationEditor->refreshFromConfiguration();
 
-                // Refresh hardware simulation.
-                simControllerWidget->refreshFromController();
-            }
-
-            return success;
+            // Refresh hardware simulation.
+            simControllerWidget->refreshFromController();
         },
 
         ui->presetwindow
@@ -258,6 +284,56 @@ MainWindow::MainWindow(QWidget *parent)
         &MainWindow::savePreset
         );
 
+
+    // ========================================================
+    // DAMAGED PRESETS
+    // ========================================================
+
+    // Shown after the window has opened.
+
+    if (!presetManager.getLoadErrors().isEmpty())
+    {
+        QTimer::singleShot(0, this, [this]()
+        {
+            QMessageBox::warning(
+                this,
+                "Damaged presets",
+                "These presets could not be loaded:\n\n" +
+                    presetManager.getLoadErrors().join("\n")
+                );
+        });
+    }
+}
+
+
+// ============================================================
+// SAVE LOG
+// ============================================================
+
+void MainWindow::saveLog(const LogOutput& log)
+{
+    const QString directory = QStandardPaths::writableLocation(
+        QStandardPaths::DownloadLocation
+        );
+
+    const QString filePath = QFileDialog::getSaveFileName(
+        this,
+        "Save MIDI log",
+        directory + "/midi-log.txt",
+        "Text files (*.txt)"
+        );
+
+    if (filePath.isEmpty())
+        return;
+
+    if (!log.saveToFile(filePath))
+    {
+        QMessageBox::critical(
+            this,
+            "Save failed",
+            "Could not save the MIDI log."
+            );
+    }
 }
 
 
@@ -311,22 +387,16 @@ void MainWindow::savePreset()
         );
 
 
-    // Vereiste 5: useful and correct polymorphism (explain why)
-    // SavePresetCommand wordt
-    // uitgevoerd via een referentie van het basistype Command.
+    bool success = presetManagerWidget->runCommand(
+        command,
+        "Save failed",
+        "Could not save the preset."
+        );
 
-    Command& commandReference = command;
-
-    if (!commandReference.execute())
+    if (!success)
     {
         emit presetSavedStatusChanged(false);
         emit jsonCreatedStatusChanged(false);
-
-        QMessageBox::critical(
-            this,
-            "Save failed",
-            "Could not save the preset."
-            );
 
         return;
     }

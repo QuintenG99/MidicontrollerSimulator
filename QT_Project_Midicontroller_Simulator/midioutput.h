@@ -1,0 +1,21 @@
+#ifndef MIDIOUTPUT_H
+#define MIDIOUTPUT_H
+
+#include <QString>
+
+#include "midimessage.h"
+
+// Vereiste 27: useful proven (dynamic) polymorphism
+// MidiSender bewaart een lijst van MidiOutput-pointers en stuurt elk bericht naar allemaal, zonder te weten welke het zijn.
+// Tijdens het draaien beslist het echte object wat send() doet: MonitorOutput toont het bericht, LogOutput bewaart het.
+// Een nieuwe uitgang, zoals echte hardware, vraagt dus geen enkele wijziging in MidiSender.
+class MidiOutput
+{
+public:
+    virtual ~MidiOutput() = default;
+
+    // Called from the worker thread of MidiSender
+    virtual void send(const QString& sourceName, const MidiMessage& message) = 0;
+};
+
+#endif // MIDIOUTPUT_H

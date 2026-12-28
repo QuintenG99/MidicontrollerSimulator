@@ -4,12 +4,16 @@
 #include <QObject>
 #include <QString>
 
+#include <memory>
+#include <mutex>
 #include <thread>
+#include <vector>
 
 #include "messagequeue.h"
 #include "midimessage.h"
+#include "midioutput.h"
 
-// A MIDI message together with the name of the encoder that created it
+// A MIDI message together with the name of the encoder or button that created it
 struct MidiEvent
 {
     QString sourceName;
@@ -24,6 +28,10 @@ private:
     MessageQueue<MidiEvent> queue;
     std::thread worker;
 
+    // Every message goes to all outputs
+    std::vector<std::unique_ptr<MidiOutput>> outputs;
+    std::mutex outputsMutex;
+
     // Runs in the worker thread
     void processQueue();
 
@@ -31,11 +39,11 @@ public:
     explicit MidiSender(QObject* parent = nullptr);
     ~MidiSender() override;
 
+    // The sender becomes the owner of the output
+    void addOutput(std::unique_ptr<MidiOutput> output);
+
 public slots:
     void send(const QString& sourceName, const MidiMessage& message);
-
-signals:
-    void messageSent(const QString& sourceName, const MidiMessage& message);
 };
 
 #endif // MIDISENDER_H

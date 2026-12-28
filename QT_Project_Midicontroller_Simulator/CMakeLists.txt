@@ -130,6 +130,15 @@ qt_add_executable(MidicontrollerSimulator
     messagequeue.h
     midisender.h
     midisender.cpp
+    midilimits.h
+    miditext.h
+    miditext.cpp
+    midioutput.h
+    monitoroutput.h
+    monitoroutput.cpp
+    logoutput.h
+    logoutput.cpp
+    presetexception.h
     midimonitorwidget.h
     midimonitorwidget.cpp
 )

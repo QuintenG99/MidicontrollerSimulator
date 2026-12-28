@@ -17,6 +17,7 @@ QT_END_NAMESPACE
 
 class ConfigurationEditor;
 class DebugConfigurationViewer;
+class LogOutput;
 class MidiMonitorWidget;
 class PresetManagerWidget;
 class Sim_ControllerWidget;
@@ -97,6 +98,8 @@ private:
     // ========================================================
 
     void savePreset();
+
+    void saveLog(const LogOutput& log);
 
 
 signals:

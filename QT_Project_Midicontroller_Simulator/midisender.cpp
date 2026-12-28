@@ -21,6 +21,12 @@ MidiSender::~MidiSender()
     worker.join();
 }
 
+void MidiSender::addOutput(std::unique_ptr<MidiOutput> output)
+{
+    std::lock_guard<std::mutex> lock(outputsMutex);
+    outputs.push_back(std::move(output));
+}
+
 // Add a message to the queue, so the screen never has to wait
 void MidiSender::send(const QString& sourceName, const MidiMessage& message)
 {
@@ -34,6 +40,11 @@ void MidiSender::processQueue()
 
     while (queue.waitAndPop(event))
     {
-        emit messageSent(event.sourceName, event.message);
+        std::lock_guard<std::mutex> lock(outputsMutex);
+
+        for (const std::unique_ptr<MidiOutput>& output : outputs)
+        {
+            output->send(event.sourceName, event.message);
+        }
     }
 }
