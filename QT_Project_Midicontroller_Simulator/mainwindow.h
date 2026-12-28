@@ -16,6 +16,7 @@ QT_END_NAMESPACE
 
 class ConfigurationEditor;
 class DebugConfigurationViewer;
+class MidiMonitorWidget;
 class PresetManagerWidget;
 class Sim_ControllerWidget;
 
@@ -78,6 +79,13 @@ private:
     // ========================================================
 
     DebugConfigurationViewer *debugConfigurationViewer = nullptr;
+
+
+    // ========================================================
+    // MIDI MONITOR
+    // ========================================================
+
+    MidiMonitorWidget *midiMonitorWidget = nullptr;
 
 
     // ========================================================

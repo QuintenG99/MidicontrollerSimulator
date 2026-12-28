@@ -4,12 +4,14 @@
 
 #include "configurationeditor.h"
 #include "debugconfigurationviewer.h"
+#include "midimonitorwidget.h"
 #include "presetmanagerwidget.h"
 #include "sim_controllerwidget.h"
 
 #include "savepresetcommand.h"
 
 #include <QSplitter>
+#include <QTabWidget>
 #include <QPushButton>
 #include <QInputDialog>
 #include <QMessageBox>
@@ -116,9 +118,19 @@ MainWindow::MainWindow(QWidget *parent)
         ui->midimonitor
         );
 
-    ui->midiMonitorLayout->addWidget(
-        debugConfigurationViewer
-        );
+
+    // ========================================================
+    // MIDI MONITOR AND DEBUG TABS
+    // ========================================================
+
+    midiMonitorWidget = new MidiMonitorWidget(ui->midimonitor);
+
+    QTabWidget *monitorTabs = new QTabWidget(ui->midimonitor);
+
+    monitorTabs->addTab(midiMonitorWidget, "Monitor");
+    monitorTabs->addTab(debugConfigurationViewer, "Debug");
+
+    ui->midiMonitorLayout->addWidget(monitorTabs);
 
 
     // ========================================================

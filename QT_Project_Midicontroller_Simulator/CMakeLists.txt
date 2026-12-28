@@ -127,6 +127,8 @@ qt_add_executable(MidicontrollerSimulator
     presetmanagerwidget.ui
     midimessage.h
     midimessage.cpp
+    midimonitorwidget.h
+    midimonitorwidget.cpp
 )
 
 qt_add_translations(
