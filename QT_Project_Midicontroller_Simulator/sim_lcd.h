@@ -5,6 +5,8 @@
 #include <string>
 #include <array>
 
+namespace Simulation
+{
 class Sim_Lcd
 {
 private:
@@ -34,5 +36,6 @@ public:
     bool clearLine(uint8_t row);
     void clear();
 };
+} // namespace Simulation
 
 #endif // SIM_LCD_H

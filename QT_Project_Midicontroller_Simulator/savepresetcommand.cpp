@@ -1,6 +1,7 @@
 #include "savepresetcommand.h"
 
-
+namespace Presets
+{
 // ============================================================
 // CONSTRUCTOR
 // ============================================================
@@ -23,3 +24,4 @@ bool SavePresetCommand::execute()
 {
     return presetManager.savePreset(presetName);
 }
+} // namespace Presets

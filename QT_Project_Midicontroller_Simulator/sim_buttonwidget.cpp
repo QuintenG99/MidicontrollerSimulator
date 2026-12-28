@@ -8,6 +8,10 @@
 #include <QConicalGradient>
 #include <QLineF>
 
+namespace Simulation
+{
+using namespace Midi;
+
 // Constructor
 Sim_ButtonWidget::Sim_ButtonWidget(
     Sim_Button& button,
@@ -218,3 +222,4 @@ void Sim_ButtonWidget::paintEvent(QPaintEvent* event)
         painter.drawEllipse(highlight);
     }
 }
+} // namespace Simulation

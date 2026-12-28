@@ -1,6 +1,8 @@
 #pragma once
 #include <cstdint>
 
+namespace Configuration
+{
 enum class ElementType : uint8_t
 {
     LCD     = 0b000,
@@ -9,3 +11,4 @@ enum class ElementType : uint8_t
     ENCODER = 0b011,
     BUTTON  = 0b100
 };
+} // namespace Configuration

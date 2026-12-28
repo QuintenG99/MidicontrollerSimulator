@@ -3,6 +3,11 @@
 #include "sim_controller.h"
 #include "preset.h"
 
+namespace Simulation
+{
+using namespace Configuration;
+using namespace Presets;
+
 // Constructor
 Sim_PresetReceiver::Sim_PresetReceiver(
     Sim_Controller& controller,
@@ -23,3 +28,4 @@ void Sim_PresetReceiver::receivePreset(const QJsonObject& json)
         preset.getLcdID()
         );
 }
+} // namespace Simulation

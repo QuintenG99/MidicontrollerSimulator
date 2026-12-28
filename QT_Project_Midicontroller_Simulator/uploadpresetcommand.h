@@ -9,6 +9,8 @@
 #include "command.h"
 #include "presetmanager.h"
 
+namespace Presets
+{
 // Vereiste 4: useful and correct inheritance (explain why)
 // UploadPresetCommand erft de gemeenschappelijke interface van Command.
 class UploadPresetCommand : public Command
@@ -35,5 +37,6 @@ public:
     // Execute command
     bool execute() override;
 };
+} // namespace Presets
 
 #endif // UPLOADPRESETCOMMAND_H

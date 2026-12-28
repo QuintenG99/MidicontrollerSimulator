@@ -6,6 +6,8 @@
 
 #include "midimessage.h"
 
+namespace Gui
+{
 class MidiMonitorWidget : public QPlainTextEdit
 {
     Q_OBJECT
@@ -17,7 +19,8 @@ public:
     explicit MidiMonitorWidget(QWidget* parent = nullptr);
 
 public slots:
-    void addMessage(const QString& sourceName, const MidiMessage& message);
+    void addMessage(const QString& sourceName, const Midi::MidiMessage& message);
 };
+} // namespace Gui
 
 #endif // MIDIMONITORWIDGET_H

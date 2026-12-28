@@ -11,6 +11,10 @@
 
 #include <limits>
 
+namespace Presets
+{
+using namespace Configuration;
+using namespace Midi;
 
 namespace
 {
@@ -1063,3 +1067,4 @@ Preset Preset::loadFromFile(
         presetName
         );
 }
+} // namespace Presets

@@ -8,6 +8,10 @@
 
 #include <stdexcept>
 
+namespace Simulation
+{
+using namespace Configuration;
+
 // Constructor
 Sim_Ledring::Sim_Ledring(
     uint16_t id,
@@ -151,3 +155,4 @@ void Sim_Ledring::paintEvent(QPaintEvent* event)
         painter.restore();
     }
 }
+} // namespace Simulation

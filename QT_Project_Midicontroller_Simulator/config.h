@@ -9,6 +9,8 @@
 #include "configuration.h"
 #include "idmanager.h"
 
+namespace Configuration
+{
 // Vereiste 2: useful and correct abstraction (explain why)
 // Config bundelt alle instellingen van de MIDI-controller op één centrale plaats.
 // Hierdoor hoeven andere onderdelen de configuratie niet afzonderlijk bij te houden en kunnen ze via Config dezelfde instellingen raadplegen of aanpassen.
@@ -176,5 +178,6 @@ public:
 
     bool setButtonResetBanks(const std::array<bool, 8>& resetBanks);
 };
+} // namespace Configuration
 
 #endif // CONFIG_H

@@ -17,6 +17,9 @@
 #include <array>
 #include <optional>
 
+namespace Gui
+{
+using namespace Configuration;
 
 // ============================================================
 // CONSTRUCTOR
@@ -1274,3 +1277,4 @@ void ConfigurationEditor::updateAvailableBankNames()
 
     buttonWidget->setAvailableBanks(bankNames);
 }
+} // namespace Gui

@@ -1,5 +1,9 @@
 #include "sim_bank.h"
 
+namespace Simulation
+{
+using namespace Configuration;
+
 // Constructor
 Sim_Bank::Sim_Bank(
     uint16_t id,
@@ -109,3 +113,4 @@ bool Sim_Bank::resetEncoder(uint8_t position)
 
     return encoder != nullptr && encoder->reset();
 }
+} // namespace Simulation

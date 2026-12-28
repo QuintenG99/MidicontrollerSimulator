@@ -23,6 +23,11 @@
 #include <QTimer>
 #include <QLineEdit>
 
+namespace Gui
+{
+using namespace Midi;
+using namespace Presets;
+using namespace Simulation;
 
 // ============================================================
 // CONSTRUCTOR
@@ -457,3 +462,4 @@ MainWindow::~MainWindow()
 {
     delete ui;
 }
+} // namespace Gui

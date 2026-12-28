@@ -7,7 +7,8 @@
 #include <QLineEdit>
 #include <QSignalBlocker>
 
-
+namespace Gui
+{
 BankWidget::BankWidget(QWidget *parent)
     : QWidget(parent)
     , ui(new Ui::BankWidget)
@@ -226,3 +227,4 @@ void BankWidget::chooseLedColor()
         emit bankLedColorChanged(currentColor);
     }
 }
+} // namespace Gui

@@ -2,6 +2,11 @@
 
 #include <algorithm>
 
+namespace Simulation
+{
+using namespace Configuration;
+using namespace Midi;
+
 namespace
 {
 // The button of an encoder works like a general button on the channel of the encoder
@@ -136,3 +141,4 @@ std::optional<MidiMessage> Sim_Encoder::createMessage() const
 
     return MidiMessage(MidiMessageType::ControlChange, *channel, *ccNumber, value);
 }
+} // namespace Simulation

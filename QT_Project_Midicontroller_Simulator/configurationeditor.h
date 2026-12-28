@@ -11,6 +11,8 @@ class QTabWidget;
 class QVBoxLayout;
 class QLabel;
 
+namespace Gui
+{
 class BankWidget;
 class EncoderWidget;
 class ButtonWidget;
@@ -20,7 +22,7 @@ class ConfigurationEditor : public QObject
 public:
 
     explicit ConfigurationEditor(
-        Config &config,
+        Configuration::Config &config,
         QComboBox *bankCountCombo,
         QTabWidget *bankTabs,
         QVBoxLayout *encoderLayout,
@@ -38,7 +40,7 @@ private:
     // CONFIGURATION
     // ========================================================
 
-    Config &config;
+    Configuration::Config &config;
 
 
     // ========================================================
@@ -117,5 +119,6 @@ private:
     QStringList buttonsUsingRemovedBanks(int newBankCount) const;
 
 };
+} // namespace Gui
 
 #endif // CONFIGURATIONEDITOR_H

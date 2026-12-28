@@ -4,6 +4,8 @@
 #include <cstdint>
 #include "elementtype.h"
 
+namespace Configuration
+{
 class IDManager
 {
 private:
@@ -33,9 +35,9 @@ public:
     // Geeft de encoder terug die aan een button gekoppeld is.
     uint8_t getEncoderForButton(uint8_t buttonNumber) const;
 };
+} // namespace Configuration
 
 #endif
-
 
 
 /*
@@ -45,25 +47,6 @@ public:
     IDManager combineert de categorie en het objectnummer.
     IDManager retourneert de ID.
     EncoderConfig bewaart de ID.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 // # FUNCTIONALITEIT
@@ -138,7 +121,7 @@ Bijvoorbeeld:
 - Is deze ID al toegekend?
 - Valt deze ID binnen de beschikbare capaciteit?
 
-De `Preset` kan bijvoorbeeld controleren of een configuratie alleen bestaande hardware-elementen gebruikt.
+De `Presets::Preset` kan bijvoorbeeld controleren of een configuratie alleen bestaande hardware-elementen gebruikt.
 
 ### D. Hardwaremapping
 
@@ -203,12 +186,12 @@ Bijvoorbeeld:
                   |
        ┌──────────┼──────────┐
        |          |          |
-     Preset    Controller  BankConfig
+     Presets::Preset    Controller  BankConfig
        |          |          |
        └──── raadpleegt ─────┘
 ```
 
-De `Preset` vraagt bijvoorbeeld aan `IDManager` of encoder-ID `385` geldig is.
+De `Presets::Preset` vraagt bijvoorbeeld aan `IDManager` of encoder-ID `385` geldig is.
 
 De `Controller` kan de inventaris raadplegen om te bepalen welke fysieke elementen beschikbaar zijn.
 

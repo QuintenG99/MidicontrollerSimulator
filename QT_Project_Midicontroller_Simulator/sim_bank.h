@@ -10,6 +10,8 @@
 #include "sim_encoder.h"
 #include "configuration.h"
 
+namespace Simulation
+{
 // Vereiste 6: useful and correct object composition (explain why)
 // Sim_Bank bevat en beheert maximaal acht Sim_Encoder-objecten.
 // Elke encoder hoort bij een specifieke bank. Door ze in Sim_Bank te beheren, blijven de encoders en hun werking gekoppeld aan de juiste bank.
@@ -20,7 +22,7 @@ private:
     uint16_t id;
     uint8_t bankNumber;
     std::string name;
-    std::optional<Color> ledColor;
+    std::optional<Configuration::Color> ledColor;
 
     // Encoder management
     // Vereiste 40: 2 useful and correct smart pointers
@@ -33,7 +35,7 @@ public:
     Sim_Bank(
         uint16_t id,
         uint8_t bankNumber,
-        const BankConfig& configuration
+        const Configuration::BankConfig& configuration
         );
 
     // Copy constructor, also copies the encoders
@@ -45,7 +47,7 @@ public:
     const std::string& getName() const;
 
     // The color of the encoder, or else of the bank, or else white
-    Color getEncoderColor(uint8_t position) const;
+    Configuration::Color getEncoderColor(uint8_t position) const;
 
     Sim_Encoder* getEncoder(uint8_t position);
     const Sim_Encoder* getEncoder(uint8_t position) const;
@@ -56,5 +58,6 @@ public:
     // Set the encoder to its lowest value, returns true when the value has changed
     bool resetEncoder(uint8_t position);
 };
+} // namespace Simulation
 
 #endif // SIM_BANK_H

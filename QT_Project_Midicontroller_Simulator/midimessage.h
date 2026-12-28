@@ -3,6 +3,8 @@
 
 #include <cstdint>
 
+namespace Midi
+{
 enum class MidiMessageType : uint8_t
 {
     ControlChange,
@@ -33,5 +35,6 @@ public:
     uint8_t getNumber() const;
     uint8_t getValue() const;
 };
+} // namespace Midi
 
 #endif // MIDIMESSAGE_H

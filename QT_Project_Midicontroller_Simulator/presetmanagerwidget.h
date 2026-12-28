@@ -13,8 +13,13 @@ namespace Ui {
 class PresetManagerWidget;
 }
 
+namespace Presets
+{
 class Command;
+}
 
+namespace Gui
+{
 class PresetManagerWidget : public QWidget
 {
     Q_OBJECT
@@ -27,7 +32,7 @@ private:
 
     Ui::PresetManagerWidget *ui;
 
-    PresetManager& presetManager;
+    Presets::PresetManager& presetManager;
 
     std::function<void(const QJsonObject&)> uploadHandler;
 
@@ -59,7 +64,7 @@ public:
     // ========================================================
 
     explicit PresetManagerWidget(
-        PresetManager& presetManager,
+        Presets::PresetManager& presetManager,
         std::function<void(const QJsonObject&)> uploadHandler,
         QWidget *parent = nullptr
         );
@@ -80,7 +85,7 @@ public:
 
     // Executes the command and shows a message when it fails
     bool runCommand(
-        Command& command,
+        Presets::Command& command,
         const QString& errorTitle,
         const QString& errorText
         );
@@ -99,5 +104,6 @@ signals:
     void presetReceived(bool success);
 
 };
+} // namespace Gui
 
 #endif // PRESETMANAGERWIDGET_H

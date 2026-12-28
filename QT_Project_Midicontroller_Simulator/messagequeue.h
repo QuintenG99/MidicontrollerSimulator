@@ -5,6 +5,8 @@
 #include <mutex>
 #include <queue>
 
+namespace Midi
+{
 // Vereiste 34: useful template function or class
 // De wachtrij werkt voor elk soort bericht. Nu bewaart ze MidiEvent-objecten (naam + MIDI-bericht) in MidiSender.
 // Voor een ander type, bijvoorbeeld berichten naar echte hardware, moet de code met mutex en wachten niet opnieuw geschreven worden.
@@ -64,5 +66,6 @@ public:
         messageAvailable.notify_all();
     }
 };
+} // namespace Midi
 
 #endif // MESSAGEQUEUE_H

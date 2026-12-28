@@ -6,6 +6,9 @@
 #include <QFileInfo>
 #include <QRegularExpression>
 
+namespace Presets
+{
+using namespace Configuration;
 
 // ============================================================
 // CONSTRUCTOR
@@ -329,3 +332,4 @@ QString PresetManager::getPresetDirectory() const
 {
     return presetDirectory;
 }
+} // namespace Presets

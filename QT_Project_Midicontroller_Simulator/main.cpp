@@ -17,7 +17,7 @@ int main(int argc, char *argv[])
             break;
         }
     }
-    MainWindow w;
+    Gui::MainWindow w;
     w.show();
     return QApplication::exec();
 }

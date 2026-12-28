@@ -1,5 +1,7 @@
 #include "sim_lcd.h"
 
+namespace Simulation
+{
 // Constructor
 Sim_Lcd::Sim_Lcd(uint16_t id)
     : id(id)
@@ -63,3 +65,4 @@ void Sim_Lcd::clear()
         line.clear();
     }
 }
+} // namespace Simulation

@@ -11,6 +11,8 @@
 #include "sim_ledmanager.h"
 #include "idmanager.h"
 
+namespace Simulation
+{
 class Sim_Ledring;
 
 class Sim_BankWidget : public QWidget
@@ -24,7 +26,7 @@ private:
     // nullptr betekent hier "geen bank": de widget controleert dat en laat dan alle leds uit.
     // nullptr when no bank is uploaded
     Sim_Bank* bank;
-    const IDManager& idManager;
+    const Configuration::IDManager& idManager;
 
     std::array<Sim_EncoderWidget*, 8> encoderWidgets{};
 
@@ -38,7 +40,7 @@ public:
 
     explicit Sim_BankWidget(
         Sim_Bank* bank,
-        const IDManager& idManager,
+        const Configuration::IDManager& idManager,
         QWidget* parent = nullptr
         );
 
@@ -63,7 +65,8 @@ signals:
 
     void encoderRotated(uint16_t id, int steps);
     void encoderButtonPressed(const Sim_Button& button, const QString& name);
-    void midiMessageCreated(const QString& sourceName, const MidiMessage& message);
+    void midiMessageCreated(const QString& sourceName, const Midi::MidiMessage& message);
 };
+} // namespace Simulation
 
 #endif // SIM_BANKWIDGET_H

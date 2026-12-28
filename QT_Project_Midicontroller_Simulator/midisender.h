@@ -13,6 +13,8 @@
 #include "midimessage.h"
 #include "midioutput.h"
 
+namespace Midi
+{
 // A MIDI message together with the name of the encoder or button that created it
 struct MidiEvent
 {
@@ -45,5 +47,6 @@ public:
 public slots:
     void send(const QString& sourceName, const MidiMessage& message);
 };
+} // namespace Midi
 
 #endif // MIDISENDER_H

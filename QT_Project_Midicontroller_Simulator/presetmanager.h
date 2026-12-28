@@ -13,7 +13,8 @@
 #include "config.h"
 #include "idmanager.h"
 
-
+namespace Presets
+{
 // ============================================================
 // PRESET INFORMATION
 // ============================================================
@@ -38,9 +39,9 @@ private:
     // ATTRIBUTES
     // ========================================================
 
-    Config& configuration;
+    Configuration::Config& configuration;
 
-    IDManager idManager;
+    Configuration::IDManager idManager;
 
     QString presetDirectory;
 
@@ -69,8 +70,8 @@ public:
     // MainWindow geeft geen map mee en gebruikt zo automatisch de map "Presets".
     // Wie een andere map nodig heeft, bijvoorbeeld om te testen, kan die als derde argument meegeven.
     PresetManager(
-        Config& configuration,
-        const IDManager& idManager,
+        Configuration::Config& configuration,
+        const Configuration::IDManager& idManager,
         const QString& presetDirectory = "Presets"
         );
 
@@ -123,5 +124,6 @@ public:
     QString getPresetDirectory() const;
 
 };
+} // namespace Presets
 
 #endif // PRESETMANAGER_H

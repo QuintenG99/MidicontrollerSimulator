@@ -1,6 +1,9 @@
 #include "config.h"
 #include "midilimits.h"
 
+namespace Configuration
+{
+using namespace Midi;
 
 // ============================================================
 // CONSTRUCTOR
@@ -711,3 +714,4 @@ bool Config::setButtonResetBanks(const std::array<bool, 8>& resetBanks)
 
     return true;
 }
+} // namespace Configuration

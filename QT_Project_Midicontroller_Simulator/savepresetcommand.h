@@ -6,6 +6,8 @@
 #include "command.h"
 #include "presetmanager.h"
 
+namespace Presets
+{
 // Vereiste 4: useful and correct inheritance (explain why)
 // SavePresetCommand erft de gemeenschappelijke interface van Command.
 class SavePresetCommand : public Command
@@ -29,5 +31,6 @@ public:
     // Execute command
     bool execute() override;
 };
+} // namespace Presets
 
 #endif // SAVEPRESETCOMMAND_H

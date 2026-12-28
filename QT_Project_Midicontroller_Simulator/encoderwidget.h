@@ -15,6 +15,8 @@ namespace Ui {
 class EncoderWidget;
 }
 
+namespace Gui
+{
 class EncoderWidget : public QWidget
 {
     Q_OBJECT
@@ -56,8 +58,8 @@ public:
         bool active = false;
         QString name;
         std::optional<uint8_t> midiNote = std::nullopt;
-        ButtonFunction function = ButtonFunction::ENCODER_RESET;
-        ButtonMode mode = ButtonMode::MOMENTARY;
+        Configuration::ButtonFunction function = Configuration::ButtonFunction::ENCODER_RESET;
+        Configuration::ButtonMode mode = Configuration::ButtonMode::MOMENTARY;
     };
 
     void setButtonConfiguration(const ButtonConfiguration &config);
@@ -81,5 +83,6 @@ private:
     void chooseLedColor();
     void updateButtonState();
 };
+} // namespace Gui
 
 #endif // ENCODERWIDGET_H

@@ -10,6 +10,8 @@
 #include "midimessage.h"
 #include "sim_button.h"
 
+namespace Simulation
+{
 class Sim_Encoder
 {
 private:
@@ -32,7 +34,7 @@ private:
     uint8_t value;
 
     // Empty when the encoder has no color of its own
-    std::optional<Color> ledColor;
+    std::optional<Configuration::Color> ledColor;
 
     // The push button inside the encoder, nullptr when it is not active
     std::unique_ptr<Sim_Button> button;
@@ -47,7 +49,7 @@ private:
 
 public:
     // Constructor
-    explicit Sim_Encoder(const EncoderConfig& configuration);
+    explicit Sim_Encoder(const Configuration::EncoderConfig& configuration);
 
     // Copy constructor, also copies the button
     Sim_Encoder(const Sim_Encoder& other);
@@ -63,7 +65,7 @@ public:
     // De waarde is private en alleen te lezen via deze getter. Aanpassen kan enkel met rotate() en reset(),
     // die het minimum en maximum bewaken. Daarom is er bewust geen setter.
     uint8_t getValue() const;
-    const std::optional<Color>& getLedColor() const;
+    const std::optional<Configuration::Color>& getLedColor() const;
     Sim_Button* getButton();
 
     // How many of the LEDs show the current value
@@ -73,7 +75,8 @@ public:
     // Returns true when the value has changed
     bool rotate(int steps);
 
-    std::optional<MidiMessage> createMessage() const;
+    std::optional<Midi::MidiMessage> createMessage() const;
 };
+} // namespace Simulation
 
 #endif // SIM_ENCODER_H

@@ -7,6 +7,8 @@
 #include "command.h"
 #include "presetmanager.h"
 
+namespace Presets
+{
 // Vereiste 4: useful and correct inheritance (explain why)
 // RenamePresetCommand erft de gemeenschappelijke interface van Command.
 class RenamePresetCommand : public Command
@@ -33,5 +35,6 @@ public:
     // Execute command
     bool execute() override;
 };
+} // namespace Presets
 
 #endif // RENAMEPRESETCOMMAND_H

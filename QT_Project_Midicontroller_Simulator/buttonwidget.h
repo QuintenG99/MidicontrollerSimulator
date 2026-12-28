@@ -20,6 +20,8 @@ namespace Ui {
 class ButtonWidget;
 }
 
+namespace Gui
+{
 class ButtonWidget : public QWidget
 {
     Q_OBJECT
@@ -41,9 +43,9 @@ public:
         uint8_t midiChannel = 1;
         std::optional<uint8_t> midiNote = std::nullopt;
 
-        ButtonFunction function = ButtonFunction::NOTE;
+        Configuration::ButtonFunction function = Configuration::ButtonFunction::NOTE;
 
-        ButtonMode mode = ButtonMode::MOMENTARY;
+        Configuration::ButtonMode mode = Configuration::ButtonMode::MOMENTARY;
 
         int targetBank = 1;
 
@@ -209,5 +211,6 @@ private:
     ButtonConfiguration getMultifunctionalConfiguration() const;
 
 };
+} // namespace Gui
 
 #endif // BUTTONWIDGET_H

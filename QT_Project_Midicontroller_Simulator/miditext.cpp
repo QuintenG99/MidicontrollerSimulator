@@ -1,5 +1,7 @@
 #include "miditext.h"
 
+namespace Midi
+{
 namespace
 {
 QString typeToString(MidiMessageType type)
@@ -28,3 +30,4 @@ QString midiToText(const QString& sourceName, const MidiMessage& message)
                             .arg(message.getNumber())
                             .arg(message.getValue());
 }
+} // namespace Midi

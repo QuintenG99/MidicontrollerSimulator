@@ -3,6 +3,8 @@
 
 #include <cstdint>
 
+namespace Simulation
+{
 enum class Sim_ElementType : uint8_t
 {
     ENCODER = 0,
@@ -10,5 +12,6 @@ enum class Sim_ElementType : uint8_t
     LEDRING,
     LCD
 };
+} // namespace Simulation
 
 #endif

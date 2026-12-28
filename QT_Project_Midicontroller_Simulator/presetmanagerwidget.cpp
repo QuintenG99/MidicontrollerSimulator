@@ -11,6 +11,9 @@
 #include <QMessageBox>
 #include <QListWidgetItem>
 
+namespace Gui
+{
+using namespace Presets;
 
 // ============================================================
 // CONSTRUCTOR
@@ -381,3 +384,4 @@ void PresetManagerWidget::uploadSelectedPreset()
         "The preset was successfully uploaded."
         );
 }
+} // namespace Gui

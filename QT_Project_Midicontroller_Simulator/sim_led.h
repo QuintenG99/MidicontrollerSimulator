@@ -4,12 +4,14 @@
 #include <cstdint>
 #include "color.h"
 
+namespace Simulation
+{
 class Sim_Led
 {
 private:
     uint16_t id;
     bool active;
-    Color color;
+    Configuration::Color color;
 
 public:
     // Constructors
@@ -19,15 +21,16 @@ public:
     // Getters
     uint16_t getID() const;
     bool isActive() const;
-    Color getColor() const;
+    Configuration::Color getColor() const;
 
     // Setters
     void setActive(bool active);
-    void setColor(const Color& color);
+    void setColor(const Configuration::Color& color);
 
     // LED control
     void turnOn();
     void turnOff();
 };
+} // namespace Simulation
 
 #endif // SIM_LED_H

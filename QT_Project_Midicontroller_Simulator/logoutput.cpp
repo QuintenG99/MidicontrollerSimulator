@@ -5,6 +5,8 @@
 #include <QTextStream>
 #include <QTime>
 
+namespace Midi
+{
 void LogOutput::send(const QString& sourceName, const MidiMessage& message)
 {
     const QString line =
@@ -50,3 +52,4 @@ bool LogOutput::saveToFile(const QString& filePath) const
 
     return stream.status() == QTextStream::Ok;
 }
+} // namespace Midi

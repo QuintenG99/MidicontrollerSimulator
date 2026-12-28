@@ -10,6 +10,8 @@ namespace Ui {
 class BankWidget;
 }
 
+namespace Gui
+{
 class BankWidget : public QWidget
 {
     Q_OBJECT
@@ -80,5 +82,6 @@ private:
     void updateActiveEncoders();
     void chooseLedColor();
 };
+} // namespace Gui
 
 #endif // BANKWIDGET_H

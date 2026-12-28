@@ -7,6 +7,8 @@
 #include <QColor>
 #include <QSizePolicy>
 
+namespace Simulation
+{
 Sim_LcdWidget::Sim_LcdWidget(Sim_Lcd& lcd, QWidget* parent)
     : QWidget(parent), lcd(lcd)
 {
@@ -108,3 +110,4 @@ void Sim_LcdWidget::paintEvent(QPaintEvent* event)
             );
     }
 }
+} // namespace Simulation

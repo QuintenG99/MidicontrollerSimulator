@@ -18,6 +18,10 @@
 #include <QWidget>
 #include <QLayoutItem>
 
+namespace Gui
+{
+using namespace Configuration;
+
 // ============================================================
 // OPTIONAL MIDI NOTE CONVERSION
 // ============================================================
@@ -1301,3 +1305,4 @@ void ButtonWidget::setAvailableBanks(const QStringList &bankNames)
 
     emit multifunctionalConfigurationChanged();
 }
+} // namespace Gui

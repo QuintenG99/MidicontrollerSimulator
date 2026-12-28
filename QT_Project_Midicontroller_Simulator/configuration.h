@@ -14,7 +14,8 @@
 #include "buttonfunction.h"
 #include "buttonmode.h"
 
-
+namespace Configuration
+{
 // ============================================================
 // ENCODER BUTTON CONFIGURATION
 // ============================================================
@@ -99,5 +100,6 @@ struct ButtonConfig
 
     std::array<bool, 8> resetBanks{};
 };
+} // namespace Configuration
 
 #endif // CONFIGURATION_H

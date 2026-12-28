@@ -11,6 +11,9 @@
 #include <QSignalBlocker>
 #include <QSizePolicy>
 
+namespace Gui
+{
+using namespace Configuration;
 
 EncoderWidget::EncoderWidget(QWidget *parent)
     : QWidget(parent)
@@ -601,3 +604,4 @@ EncoderWidget::buttonConfiguration() const
 
     return config;
 }
+} // namespace Gui

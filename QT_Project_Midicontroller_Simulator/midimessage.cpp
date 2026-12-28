@@ -2,6 +2,8 @@
 #include "midilimits.h"
 #include <stdexcept>
 
+namespace Midi
+{
 //Default constructor
 // Vereiste 21: at least 2 default constructors
 // MidiSender::processQueue() maakt eerst een leeg MidiEvent (met een MidiMessage erin) en laat dat daarna invullen door de wachtrij.
@@ -55,3 +57,4 @@ uint8_t MidiMessage::getValue() const
 {
     return value;
 }
+} // namespace Midi

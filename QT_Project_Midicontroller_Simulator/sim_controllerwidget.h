@@ -13,6 +13,8 @@ class Sim_ControllerWidget;
 }
 QT_END_NAMESPACE
 
+namespace Simulation
+{
 class Sim_LcdWidget;
 class Sim_ButtonWidget;
 class Sim_BankWidget;
@@ -28,7 +30,7 @@ private:
     // Central simulation model
     Sim_Controller& controller;
 
-    const IDManager& idManager;
+    const Configuration::IDManager& idManager;
 
     // UI
     Ui::Sim_ControllerWidget* ui = nullptr;
@@ -67,7 +69,7 @@ private:
 public:
     explicit Sim_ControllerWidget(
         Sim_Controller& controller,
-        const IDManager& idManager,
+        const Configuration::IDManager& idManager,
         QWidget* parent = nullptr
         );
 
@@ -89,7 +91,8 @@ protected:
     void resizeEvent(QResizeEvent* event) override;
 
 signals:
-    void midiMessageCreated(const QString& sourceName, const MidiMessage& message);
+    void midiMessageCreated(const QString& sourceName, const Midi::MidiMessage& message);
 };
+} // namespace Simulation
 
 #endif // SIM_CONTROLLERWIDGET_H

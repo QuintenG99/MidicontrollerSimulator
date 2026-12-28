@@ -1,5 +1,8 @@
 #include "sim_controller.h"
 
+namespace Simulation
+{
+using namespace Configuration;
 
 // ============================================================
 // CONSTRUCTOR
@@ -239,3 +242,4 @@ const Sim_Button* Sim_Controller::getButton(uint8_t buttonNumber) const
 
     return buttons[buttonNumber - 1].get();
 }
+} // namespace Simulation

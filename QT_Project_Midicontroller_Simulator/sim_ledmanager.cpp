@@ -2,6 +2,10 @@
 
 #include <stdexcept>
 
+namespace Simulation
+{
+using namespace Configuration;
+
 // Constructor
 Sim_LedManager::Sim_LedManager(uint8_t ledRingNumber)
     : ledRingNumber(ledRingNumber)
@@ -75,3 +79,4 @@ void Sim_LedManager::setAllColor(const Color& color)
         led.setColor(color);
     }
 }
+} // namespace Simulation

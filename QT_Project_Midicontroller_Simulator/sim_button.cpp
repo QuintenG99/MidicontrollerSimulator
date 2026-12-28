@@ -1,5 +1,10 @@
 #include "sim_button.h"
 
+namespace Simulation
+{
+using namespace Configuration;
+using namespace Midi;
+
 // Constructor
 Sim_Button::Sim_Button(const ButtonConfig& configuration)
     : id(configuration.id),
@@ -155,3 +160,4 @@ MidiMessage Sim_Button::createMessage() const
 
     return MidiMessage(MidiMessageType::NoteOff, channel, *note, 0);
 }
+} // namespace Simulation

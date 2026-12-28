@@ -1,6 +1,7 @@
 #include "deletepresetcommand.h"
 
-
+namespace Presets
+{
 // ============================================================
 // CONSTRUCTOR
 // ============================================================
@@ -23,3 +24,4 @@ bool DeletePresetCommand::execute()
 {
     return presetManager.deletePreset(presetID);
 }
+} // namespace Presets

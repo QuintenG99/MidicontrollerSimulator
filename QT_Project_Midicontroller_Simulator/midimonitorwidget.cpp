@@ -1,6 +1,10 @@
 #include "midimonitorwidget.h"
 #include "miditext.h"
 
+namespace Gui
+{
+using namespace Midi;
+
 // Constructor
 MidiMonitorWidget::MidiMonitorWidget(QWidget* parent)
     : QPlainTextEdit(parent)
@@ -21,3 +25,4 @@ void MidiMonitorWidget::addMessage(const QString& sourceName, const MidiMessage&
 {
     appendPlainText(midiToText(sourceName, message));
 }
+} // namespace Gui

@@ -1,5 +1,7 @@
 #include "midisender.h"
 
+namespace Midi
+{
 // Constructor
 MidiSender::MidiSender(QObject* parent)
     : QObject(parent)
@@ -48,3 +50,4 @@ void MidiSender::processQueue()
         }
     }
 }
+} // namespace Midi

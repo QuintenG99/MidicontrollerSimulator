@@ -1,6 +1,8 @@
 #include "idmanager.h"
 #include "elementtype.h"
 
+namespace Configuration
+{
 uint8_t IDManager::getMaxCapacity(ElementType type) const
 {
     switch (type)
@@ -62,3 +64,4 @@ uint8_t IDManager::getEncoderForButton(uint8_t buttonNumber) const
 }
 
 IDManager::IDManager() = default;
+} // namespace Configuration

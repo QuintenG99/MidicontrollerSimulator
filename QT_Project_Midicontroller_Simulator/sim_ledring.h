@@ -6,6 +6,8 @@
 
 #include "sim_ledmanager.h"
 
+namespace Simulation
+{
 class Sim_Ledring : public QWidget
 {
 public:
@@ -30,5 +32,6 @@ private:
     uint16_t id;
     Sim_LedManager* ledManager;
 };
+} // namespace Simulation
 
 #endif // SIM_LEDRING_H

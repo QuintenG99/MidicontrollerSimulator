@@ -7,6 +7,8 @@
 
 #include "midioutput.h"
 
+namespace Midi
+{
 // Remembers the messages, so the user can save them in a file
 class LogOutput : public MidiOutput
 {
@@ -23,5 +25,6 @@ public:
 
     bool saveToFile(const QString& filePath) const;
 };
+} // namespace Midi
 
 #endif // LOGOUTPUT_H

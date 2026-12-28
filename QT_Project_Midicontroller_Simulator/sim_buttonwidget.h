@@ -7,6 +7,8 @@
 
 #include "sim_button.h"
 
+namespace Simulation
+{
 class Sim_ButtonWidget : public QWidget
 {
     Q_OBJECT
@@ -41,7 +43,7 @@ signals:
         Sim_ButtonState state
         );
 
-    void midiMessageCreated(const MidiMessage& message);
+    void midiMessageCreated(const Midi::MidiMessage& message);
 
 private:
 
@@ -51,5 +53,6 @@ private:
     // The square around the round button
     QRectF buttonArea() const;
 };
+} // namespace Simulation
 
 #endif // SIM_BUTTONWIDGET_H

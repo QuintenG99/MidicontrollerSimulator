@@ -5,6 +5,8 @@
 
 #include "midioutput.h"
 
+namespace Midi
+{
 // Passes the messages to the screen with a signal
 class MonitorOutput : public QObject, public MidiOutput
 {
@@ -16,5 +18,6 @@ public:
 signals:
     void messageSent(const QString& sourceName, const MidiMessage& message);
 };
+} // namespace Midi
 
 #endif // MONITOROUTPUT_H

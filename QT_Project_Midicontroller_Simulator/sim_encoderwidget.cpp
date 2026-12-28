@@ -7,6 +7,9 @@
 #include <QLineF>
 #include <QtMath>
 
+namespace Simulation
+{
+using namespace Midi;
 
 // Constructor
 Sim_EncoderWidget::Sim_EncoderWidget(
@@ -212,3 +215,4 @@ void Sim_EncoderWidget::paintEvent(QPaintEvent* event)
 
     painter.restore();
 }
+} // namespace Simulation

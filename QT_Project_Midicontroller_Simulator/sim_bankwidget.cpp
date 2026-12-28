@@ -6,6 +6,11 @@
 
 #include "sim_ledring.h"
 
+namespace Simulation
+{
+using namespace Configuration;
+using namespace Midi;
+
 namespace
 {
 class Sim_EncoderUnitWidget : public QWidget
@@ -292,3 +297,4 @@ Sim_EncoderWidget* Sim_BankWidget::getEncoderWidget(
 
     return encoderWidgets[position];
 }
+} // namespace Simulation

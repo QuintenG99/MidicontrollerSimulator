@@ -11,6 +11,8 @@
 #include "config.h"
 #include "idmanager.h"
 
+namespace Presets
+{
 class Preset
 {
 private:
@@ -19,7 +21,7 @@ private:
     // CONFIGURATION SNAPSHOT
     // ========================================================
 
-    Config configuration;
+    Configuration::Config configuration;
 
     // ========================================================
     // LCD IDENTIFICATION
@@ -34,8 +36,8 @@ public:
     // CONSTRUCTOR
     // ========================================================
 
-    Preset(const Config& config,
-           const IDManager& idManager);
+    Preset(const Configuration::Config& config,
+           const Configuration::IDManager& idManager);
 
 
     // ========================================================
@@ -45,7 +47,7 @@ public:
     // Vereiste 39: at least 4 useful const references for functions
     // Config bevat alle banken, encoders en knoppen. Bij een upload wordt ze hiermee gelezen zonder extra kopie,
     // en de bewaarde preset kan niet van buitenaf gewijzigd worden.
-    const Config& getConfiguration() const;
+    const Configuration::Config& getConfiguration() const;
 
 
     // ========================================================
@@ -70,7 +72,7 @@ public:
     // Throws a PresetException when the JSON is not a valid preset
     static Preset fromJson(
         const QJsonObject& json,
-        const IDManager& idManager,
+        const Configuration::IDManager& idManager,
         uint16_t* presetID = nullptr,
         std::string* presetName = nullptr
         );
@@ -87,10 +89,11 @@ public:
     // Throws a PresetException when the file cannot be read
     static Preset loadFromFile(
         const QString& filePath,
-        const IDManager& idManager,
+        const Configuration::IDManager& idManager,
         uint16_t* presetID = nullptr,
         std::string* presetName = nullptr
         );
 };
+} // namespace Presets
 
 #endif // PRESET_H

@@ -1,6 +1,7 @@
 #include "uploadpresetcommand.h"
 
-
+namespace Presets
+{
 // ============================================================
 // CONSTRUCTOR
 // ============================================================
@@ -54,3 +55,4 @@ bool UploadPresetCommand::execute()
 
     return true;
 }
+} // namespace Presets

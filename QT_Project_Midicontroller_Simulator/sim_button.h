@@ -10,6 +10,8 @@
 #include "midimessage.h"
 #include "sim_buttonstate.h"
 
+namespace Simulation
+{
 // Vereiste 3: useful and correct encapsulation (explain why)
 // De interne toestand van de knop wordt beschermd en uitsluitend via publieke functies aangepast.
 // Zo blijft Sim_Button zelf verantwoordelijk voor de toestand van de knop.
@@ -26,8 +28,8 @@ private:
     bool active;
     uint8_t channel;
     std::optional<uint8_t> note;
-    ButtonFunction function;
-    ButtonMode mode;
+    Configuration::ButtonFunction function;
+    Configuration::ButtonMode mode;
 
     // Bank settings
     std::optional<uint8_t> targetBank;
@@ -39,17 +41,17 @@ private:
     bool noteOn;
 
     bool sendsNotes() const;
-    MidiMessage createMessage() const;
+    Midi::MidiMessage createMessage() const;
 
 public:
     // Constructor
-    explicit Sim_Button(const ButtonConfig& configuration);
+    explicit Sim_Button(const Configuration::ButtonConfig& configuration);
 
     // Getters
     uint16_t getID() const;
     const std::string& getName() const;
-    ButtonMode getMode() const;
-    ButtonFunction getFunction() const;
+    Configuration::ButtonMode getMode() const;
+    Configuration::ButtonFunction getFunction() const;
     std::optional<uint8_t> getTargetBank() const;
     bool isActive() const;
 
@@ -64,11 +66,12 @@ public:
     bool setState(Sim_ButtonState state);
 
     // Both return the message to send, or nothing
-    std::optional<MidiMessage> press();
-    std::optional<MidiMessage> release();
+    std::optional<Midi::MidiMessage> press();
+    std::optional<Midi::MidiMessage> release();
 
     // Stop a note that is still playing
-    std::optional<MidiMessage> stopNote();
+    std::optional<Midi::MidiMessage> stopNote();
 };
+} // namespace Simulation
 
 #endif // SIM_BUTTON_H

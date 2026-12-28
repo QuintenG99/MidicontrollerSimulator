@@ -1,6 +1,7 @@
 #include "renamepresetcommand.h"
 
-
+namespace Presets
+{
 // ============================================================
 // CONSTRUCTOR
 // ============================================================
@@ -25,3 +26,4 @@ bool RenamePresetCommand::execute()
 {
     return presetManager.renamePreset(presetID, newName);
 }
+} // namespace Presets

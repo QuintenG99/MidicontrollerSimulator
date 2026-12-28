@@ -15,12 +15,26 @@ class MainWindow;
 }
 QT_END_NAMESPACE
 
+namespace Midi
+{
+class LogOutput;
+}
+
+namespace Simulation
+{
+class Sim_ControllerWidget;
+}
+
+// Vereiste 36: everything in one or more self-made useful namespace(s)
+// Alle code zit in vijf groepen: Midi (berichten en versturen), Configuration (instellingen), Simulation (de nagebouwde controller),
+// Presets (bewaren en laden) en Gui (de schermen). In de headers zie je zo meteen waar een type vandaan komt,
+// zoals Simulation::Sim_Controller hieronder, en namen als Color of Config kunnen niet botsen met die van een andere library.
+namespace Gui
+{
 class ConfigurationEditor;
 class DebugConfigurationViewer;
-class LogOutput;
 class MidiMonitorWidget;
 class PresetManagerWidget;
-class Sim_ControllerWidget;
 
 class MainWindow : public QMainWindow
 {
@@ -39,25 +53,25 @@ private:
     // ID MANAGEMENT
     // ========================================================
 
-    IDManager idManager;
+    Configuration::IDManager idManager;
 
 
     // ========================================================
     // DIGITAL CLONE
     // ========================================================
 
-    Sim_Controller simController;
+    Simulation::Sim_Controller simController;
 
-    Sim_ControllerWidget *simControllerWidget = nullptr;
+    Simulation::Sim_ControllerWidget *simControllerWidget = nullptr;
 
 
     // ========================================================
     // PRESET MANAGEMENT
     // ========================================================
 
-    PresetManager presetManager;
+    Presets::PresetManager presetManager;
 
-    Sim_PresetReceiver simPresetReceiver;
+    Simulation::Sim_PresetReceiver simPresetReceiver;
 
     PresetManagerWidget *presetManagerWidget = nullptr;
 
@@ -90,7 +104,7 @@ private:
     MidiMonitorWidget *midiMonitorWidget = nullptr;
 
     // Sends the MIDI messages from its own thread
-    MidiSender midiSender;
+    Midi::MidiSender midiSender;
 
 
     // ========================================================
@@ -99,7 +113,7 @@ private:
 
     void savePreset();
 
-    void saveLog(const LogOutput& log);
+    void saveLog(const Midi::LogOutput& log);
 
 
 signals:
@@ -113,5 +127,6 @@ signals:
     void jsonCreatedStatusChanged(bool success);
 
 };
+} // namespace Gui
 
 #endif // MAINWINDOW_H

@@ -5,6 +5,8 @@
 
 #include "sim_lcd.h"
 
+namespace Simulation
+{
 class Sim_LcdWidget : public QWidget
 {
 public:
@@ -22,5 +24,6 @@ protected:
 private:
     Sim_Lcd& lcd;
 };
+} // namespace Simulation
 
 #endif // SIM_LCDWIDGET_H

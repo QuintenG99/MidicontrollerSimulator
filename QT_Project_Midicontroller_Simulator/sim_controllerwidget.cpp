@@ -8,6 +8,10 @@
 #include <QGridLayout>
 #include <QVBoxLayout>
 
+namespace Simulation
+{
+using namespace Configuration;
+using namespace Midi;
 
 // ============================================================
 // CONSTRUCTOR
@@ -576,3 +580,4 @@ uint16_t Sim_ControllerWidget::getBankID() const
 
     return bank->getID();
 }
+} // namespace Simulation

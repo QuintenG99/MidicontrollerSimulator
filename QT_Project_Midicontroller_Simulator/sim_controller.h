@@ -13,6 +13,8 @@
 #include "sim_bank.h"
 #include "sim_button.h"
 
+namespace Simulation
+{
 // Vereiste 2: useful and correct abstraction (explain why)
 // Sim_Controller vormt het centrale aanspreekpunt voor de gesimuleerde MIDI-controller.
 // Hierdoor hoeft de rest van de applicatie niet zelf bij te houden welke hardwareonderdelen aanwezig zijn
@@ -26,7 +28,7 @@ class Sim_Controller
 {
 private:
     // Configuration
-    Config configuration;
+    Configuration::Config configuration;
 
     // LCD
     std::optional<Sim_Lcd> lcd;
@@ -46,16 +48,16 @@ private:
 
 public:
     // Constructor
-    explicit Sim_Controller(const IDManager& idManager);
+    explicit Sim_Controller(const Configuration::IDManager& idManager);
 
     // Configuration
     void loadConfiguration(
-        const Config& newConfiguration,
+        const Configuration::Config& newConfiguration,
         uint16_t lcdID
         );
 
-    Config& getConfiguration();
-    const Config& getConfiguration() const;
+    Configuration::Config& getConfiguration();
+    const Configuration::Config& getConfiguration() const;
 
     // Bank management
     void rebuildBanks();
@@ -84,5 +86,6 @@ public:
     Sim_Button* getButton(uint8_t buttonNumber);
     const Sim_Button* getButton(uint8_t buttonNumber) const;
 };
+} // namespace Simulation
 
 #endif // SIM_CONTROLLER_H

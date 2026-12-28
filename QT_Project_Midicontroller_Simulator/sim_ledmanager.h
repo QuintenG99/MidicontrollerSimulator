@@ -5,6 +5,8 @@
 #include <cstdint>
 #include "sim_led.h"
 
+namespace Simulation
+{
 class Sim_LedManager
 {
 private:
@@ -27,7 +29,8 @@ public:
     // LED control
     void turnOnAll();
     void turnOffAll();
-    void setAllColor(const Color& color);
+    void setAllColor(const Configuration::Color& color);
 };
+} // namespace Simulation
 
 #endif // SIM_LEDMANAGER_H

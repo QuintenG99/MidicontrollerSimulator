@@ -8,6 +8,8 @@
 
 #include "sim_encoder.h"
 
+namespace Simulation
+{
 // Vereiste 51: useful Qt class (self made)
 // Qt heeft geen eindeloze draaiknop zoals op mijn controller. Deze eigen widget tekent de knop in paintEvent()
 // en zet een sleepbeweging van de muis om in stappen voor de Sim_Encoder.
@@ -31,7 +33,7 @@ public:
 signals:
     // Encoder rotation notification
     void encoderRotated(uint16_t id, int steps);
-    void midiMessageCreated(const MidiMessage& message);
+    void midiMessageCreated(const Midi::MidiMessage& message);
 
     // The knob was pressed without turning it
     void knobClicked();
@@ -62,5 +64,6 @@ private:
 
     static constexpr int PIXELS_PER_STEP = 8;
 };
+} // namespace Simulation
 
 #endif // SIM_ENCODERWIDGET_H

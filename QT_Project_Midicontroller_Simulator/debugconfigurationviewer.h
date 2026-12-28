@@ -6,14 +6,16 @@
 
 #include "config.h"
 
+class QTreeWidgetItem;
+
 QT_BEGIN_NAMESPACE
 namespace Ui {
 class DebugConfigurationViewer;
 }
 QT_END_NAMESPACE
 
-class QTreeWidgetItem;
-
+namespace Gui
+{
 class DebugConfigurationViewer : public QWidget
 {
     Q_OBJECT
@@ -21,7 +23,7 @@ class DebugConfigurationViewer : public QWidget
 public:
 
     explicit DebugConfigurationViewer(
-        Config& config,
+        Configuration::Config& config,
         QWidget *parent = nullptr
         );
 
@@ -59,7 +61,7 @@ private:
     // CONFIGURATION
     // ========================================================
 
-    Config& config;
+    Configuration::Config& config;
 
     Ui::DebugConfigurationViewer *ui;
 
@@ -116,5 +118,6 @@ private:
 
     QTreeWidgetItem *statusPresetReceived = nullptr;
 };
+} // namespace Gui
 
 #endif // DEBUGCONFIGURATIONVIEWER_H

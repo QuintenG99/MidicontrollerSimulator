@@ -12,6 +12,9 @@
 
 #include <functional>
 
+namespace Gui
+{
+using namespace Configuration;
 
 // ============================================================
 // HELPER FUNCTIONS
@@ -1040,3 +1043,4 @@ void DebugConfigurationViewer::setPresetReceivedStatus(bool success)
         success
         );
 }
+} // namespace Gui

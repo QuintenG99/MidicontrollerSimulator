@@ -1,5 +1,9 @@
 #include "sim_led.h"
 
+namespace Simulation
+{
+using namespace Configuration;
+
 // Default constructor
 // Vereiste 21: at least 2 default constructors
 // Sim_LedManager bewaart zijn 12 leds in een std::array<Sim_Led, 12>. Die array maakt eerst 12 leds zonder argumenten aan,
@@ -56,3 +60,4 @@ void Sim_Led::turnOff()
 {
     active = false;
 }
+} // namespace Simulation

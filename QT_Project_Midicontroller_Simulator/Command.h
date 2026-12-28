@@ -1,6 +1,8 @@
 #ifndef COMMAND_H
 #define COMMAND_H
 
+namespace Presets
+{
 // Vereiste 4: useful and correct inheritance (explain why)
 // Command is de gemeenschappelijke basisklasse voor alle presetcommando's.
 // In mijn project zijn er verschillende presetacties: opslaan, verwijderen, hernoemen en uploaden.
@@ -35,5 +37,6 @@ public:
     // Abstract execution function
     virtual bool execute() = 0;
 };
+} // namespace Presets
 
 #endif // COMMAND_H
