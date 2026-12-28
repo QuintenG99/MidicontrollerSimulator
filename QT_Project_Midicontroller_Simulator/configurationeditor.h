@@ -2,6 +2,7 @@
 #define CONFIGURATIONEDITOR_H
 
 #include <QObject>
+#include <QStringList>
 
 #include "config.h"
 
@@ -112,6 +113,8 @@ private:
     // ========================================================
 
     void updateAvailableBankNames();
+
+    QStringList buttonsUsingRemovedBanks(int newBankCount) const;
 
 };
 

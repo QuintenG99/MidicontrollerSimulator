@@ -78,19 +78,26 @@ EncoderWidget::EncoderWidget(QWidget *parent)
                 emit encoderMidiConfigurationChanged();
             });
 
+    // The minimum can never be higher than the maximum.
+    // Each spin box therefore limits the range of the other one.
+
     connect(ui->spinMinimum,
             qOverload<int>(&QSpinBox::valueChanged),
             this,
-            [this]()
+            [this](int minValue)
             {
+                ui->spinMaximum->setMinimum(minValue);
+
                 emit encoderMidiConfigurationChanged();
             });
 
     connect(ui->spinMaximum,
             qOverload<int>(&QSpinBox::valueChanged),
             this,
-            [this]()
+            [this](int maxValue)
             {
+                ui->spinMinimum->setMaximum(maxValue);
+
                 emit encoderMidiConfigurationChanged();
             });
 
@@ -238,8 +245,18 @@ void EncoderWidget::setMidiCCRange(int minValue, int maxValue)
     QSignalBlocker blockerMinimum(ui->spinMinimum);
     QSignalBlocker blockerMaximum(ui->spinMaximum);
 
+    // Remove the old limits first, so every valid range can be loaded.
+
+    ui->spinMinimum->setRange(0, 127);
+    ui->spinMaximum->setRange(0, 127);
+
     ui->spinMinimum->setValue(minValue);
     ui->spinMaximum->setValue(maxValue);
+
+    // Apply the limits that belong to the new range.
+
+    ui->spinMinimum->setMaximum(maxValue);
+    ui->spinMaximum->setMinimum(minValue);
 }
 
 

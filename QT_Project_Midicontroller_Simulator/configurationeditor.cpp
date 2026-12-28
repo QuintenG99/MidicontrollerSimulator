@@ -11,6 +11,7 @@
 #include <QColor>
 #include <QVBoxLayout>
 #include <QLabel>
+#include <QMessageBox>
 #include <QSignalBlocker>
 
 #include <array>
@@ -208,6 +209,16 @@ void ConfigurationEditor::setupBankCountSelection()
                     bankCountCombo->findData(previousBankCount)
                     );
 
+                // EXPLAIN WHY THE BANK COUNT DID NOT CHANGE
+
+                QMessageBox::warning(
+                    bankCountCombo,
+                    "Bank still in use",
+                    "The number of banks cannot be lowered. "
+                    "These buttons still use a bank that would be removed:\n\n"
+                        + buttonsUsingRemovedBanks(newBankCount).join("\n")
+                    );
+
                 return;
             }
 
@@ -215,6 +226,57 @@ void ConfigurationEditor::setupBankCountSelection()
 
             createBanks(newBankCount);
         });
+}
+
+
+// ============================================================
+// BUTTONS USING REMOVED BANKS
+// ============================================================
+
+QStringList ConfigurationEditor::buttonsUsingRemovedBanks(
+    int newBankCount
+    ) const
+{
+    QStringList buttonNames;
+
+    // REGULAR BUTTONS: BANK CHANGE
+
+    for (int i = 1; i <= 8; i++) {
+
+        const ButtonConfig *button =
+            config.getButton(64 + i);
+
+        if (button &&
+            button->targetBank.has_value() &&
+            *button->targetBank > newBankCount) {
+
+            buttonNames.append(
+                QString("Button %1 (Bank Change)").arg(i)
+                );
+        }
+    }
+
+    // MULTIFUNCTIONAL BUTTON: BANK RESET
+
+    const ButtonConfig *multifunctionalButton =
+        config.getButton(73);
+
+    if (multifunctionalButton) {
+
+        for (int i = newBankCount; i < 8; i++) {
+
+            if (multifunctionalButton->resetBanks[i]) {
+
+                buttonNames.append(
+                    "Multifunctional button (Bank Reset)"
+                    );
+
+                break;
+            }
+        }
+    }
+
+    return buttonNames;
 }
 
 
@@ -1000,13 +1062,17 @@ void ConfigurationEditor::loadEncoderConfiguration(
         );
 
     // MIDI CHANNEL
+    // Older presets can contain no channel. The screen always shows one,
+    // so channel 1 is stored to keep the screen and Config equal.
 
-    if (encoderConfig->midiChannel.has_value()) {
+    if (!encoderConfig->midiChannel.has_value()) {
 
-        encoder->setMidiChannel(
-            encoderConfig->midiChannel.value()
-            );
+        config.setEncoderMidiChannel(bankNumber, encoderPosition, 1);
     }
+
+    encoder->setMidiChannel(
+        encoderConfig->midiChannel.value_or(1)
+        );
 
     // MIDI NOTE
 

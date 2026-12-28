@@ -40,7 +40,7 @@ struct EncoderConfig
 
     std::string name = "";
 
-    std::optional<uint8_t> midiChannel = std::nullopt;
+    std::optional<uint8_t> midiChannel = 1;
     std::optional<uint8_t> midiNote = std::nullopt;
 
     uint8_t minMidiCCValue = 0;
