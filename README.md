@@ -10,14 +10,6 @@ Configuraties kunnen worden opgeslagen als JSON-presets en opnieuw worden ingela
 
 Het doel van dit project is een flexibele en uitbreidbare omgeving te ontwikkelen waarin de werking en configuratie van een MIDI-controller volledig gesimuleerd en beheerd kunnen worden.
 
-# UML
-
-**Vereiste 1: UML diagram of the entire planned project**
-
-Dit klassendiagram toont alle klassen van de simulator, per namespace in een eigen kleur. `MainWindow` maakt de onderdelen en verbindt ze. `Config` bewaart de instellingen, `Sim_Controller` bouwt daarmee de nagebouwde controller en `MidiSender` stuurt de MIDI-berichten naar elke `MidiOutput`. Klik op het diagram om het groter te bekijken.
-
-![UML-diagram](UML.jpeg)
-
 # PROJECTSTATUS
 
 De MIDI Controller Simulator is momenteel functioneel. De belangrijkste onderdelen van de applicatie zijn geïmplementeerd.
