@@ -224,6 +224,12 @@ void ConfigurationEditor::setupBankCountSelection()
 
 void ConfigurationEditor::createBanks(int bankCount)
 {
+    // While the banks are being rebuilt, Config is the source of truth.
+    // Without this blocker, setAvailableBanks() makes the button widget
+    // write its old on-screen values over a freshly loaded preset.
+
+    QSignalBlocker blocker(buttonWidget);
+
     // REMOVE EXISTING BANK TABS
 
     while (bankTabs->count() > 0) {
@@ -1085,6 +1091,16 @@ void ConfigurationEditor::loadButtonConfiguration()
 
         if (!button) {
             continue;
+        }
+
+        // A bank change button without a target is shown as "Bank 1".
+        // Store that choice, so the screen and Config stay equal.
+
+        if (button->function == ButtonFunction::BANK_CHANGE &&
+            !button->targetBank.has_value() &&
+            config.getBankCount() > 0) {
+
+            config.setButtonTargetBank(objectNumber, 1);
         }
 
         ButtonWidget::ButtonConfiguration buttonConfig;
