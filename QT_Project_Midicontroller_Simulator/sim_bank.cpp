@@ -24,6 +24,25 @@ Sim_Bank::Sim_Bank(
     }
 }
 
+// Vereiste 23: at least 2 copy constructors
+// Voor een Bank Reset bewaart Sim_Controller een kopie van elke bank, zodat de reset ongedaan gemaakt kan worden.
+// De encoders zitten in unique_ptr's. Daarom krijgt de kopie eigen encoders: een reset van het origineel verandert de bewaarde waarden niet.
+Sim_Bank::Sim_Bank(const Sim_Bank& other)
+    : id(other.id),
+    bankNumber(other.bankNumber),
+    name(other.name),
+    ledColor(other.ledColor)
+{
+    for (uint8_t position = 0; position < encoders.size(); ++position)
+    {
+        if (other.encoders[position] != nullptr)
+        {
+            encoders[position] =
+                std::make_unique<Sim_Encoder>(*other.encoders[position]);
+        }
+    }
+}
+
 // Getters
 uint16_t Sim_Bank::getID() const
 {

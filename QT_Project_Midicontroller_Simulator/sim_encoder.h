@@ -2,11 +2,13 @@
 #define SIM_ENCODER_H
 
 #include <cstdint>
+#include <memory>
 #include <optional>
 #include <string>
 
 #include "configuration.h"
 #include "midimessage.h"
+#include "sim_button.h"
 
 class Sim_Encoder
 {
@@ -32,9 +34,23 @@ private:
     // Empty when the encoder has no color of its own
     std::optional<Color> ledColor;
 
+    // The push button inside the encoder, nullptr when it is not active
+    std::unique_ptr<Sim_Button> button;
+
+    // Vereiste 35: useful friend function or class
+    // reset() is private: alleen de bank mag een encoder resetten, want daarna moeten ook het MIDI-bericht en de leds volgen.
+    // Een widget kan reset() dus niet per ongeluk rechtstreeks oproepen. Zonder deze friend compileert Sim_Bank::resetEncoder() niet.
+    friend class Sim_Bank;
+
+    // Set the lowest value, returns true when the value has changed
+    bool reset();
+
 public:
     // Constructor
     explicit Sim_Encoder(const EncoderConfig& configuration);
+
+    // Copy constructor, also copies the button
+    Sim_Encoder(const Sim_Encoder& other);
 
     // Getters
     uint16_t getID() const;
@@ -48,14 +64,14 @@ public:
     // die het minimum en maximum bewaken. Daarom is er bewust geen setter.
     uint8_t getValue() const;
     const std::optional<Color>& getLedColor() const;
+    Sim_Button* getButton();
 
     // How many of the LEDs show the current value
     uint8_t getLitLedCount(uint8_t ledCount) const;
 
     // Encoder control
-    // Both return true when the value has changed
+    // Returns true when the value has changed
     bool rotate(int steps);
-    bool reset();
 
     std::optional<MidiMessage> createMessage() const;
 };

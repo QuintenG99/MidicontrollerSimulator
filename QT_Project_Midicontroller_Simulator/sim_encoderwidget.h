@@ -33,6 +33,9 @@ signals:
     void encoderRotated(uint16_t id, int steps);
     void midiMessageCreated(const MidiMessage& message);
 
+    // The knob was pressed without turning it
+    void knobClicked();
+
 protected:
     // Mouse interaction
     void mousePressEvent(QMouseEvent* event) override;
@@ -49,6 +52,11 @@ private:
     bool dragging;
     int lastMouseY;
     int accumulatedMovement;
+
+    // True while a press can still become a click
+    bool clickPossible;
+
+    qreal knobRadius() const;
 
     qreal rotationAngle;
 

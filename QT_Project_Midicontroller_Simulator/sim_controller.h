@@ -38,6 +38,9 @@ private:
     std::vector<std::unique_ptr<Sim_Bank>> banks;
     uint8_t currentBankNumber = 1;
 
+    // Copy of the banks from before the last Bank Reset, empty when there is nothing to undo
+    std::vector<std::unique_ptr<Sim_Bank>> savedBanks;
+
     // Button management
     std::array<std::unique_ptr<Sim_Button>, 9> buttons;
 
@@ -62,6 +65,11 @@ public:
 
     // Returns false when the bank does not exist
     bool changeBank(uint8_t bankNumber);
+
+    // Undo of a Bank Reset
+    void saveBanks();
+    void forgetSavedBanks();
+    bool restoreBanks();
 
     Sim_Bank* getBank(uint8_t bankNumber);
     const Sim_Bank* getBank(uint8_t bankNumber) const;

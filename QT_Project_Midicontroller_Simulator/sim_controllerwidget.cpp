@@ -199,6 +199,24 @@ void Sim_ControllerWidget::setupComponents()
         this,
         &Sim_ControllerWidget::midiMessageCreated);
 
+    connect(
+        bankWidget,
+        &Sim_BankWidget::encoderRotated,
+        this,
+        &Sim_ControllerWidget::endUndo
+        );
+
+    connect(
+        bankWidget,
+        &Sim_BankWidget::encoderButtonPressed,
+        this,
+        [this](const Sim_Button& button, const QString& name)
+        {
+            endUndo();
+            showButtonStatus(button, name);
+        }
+        );
+
     showBankName();
 }
 
@@ -275,30 +293,50 @@ QString Sim_ControllerWidget::getButtonName(
 }
 
 
+void Sim_ControllerWidget::sendNoteOff(Sim_Button& button, const QString& name)
+{
+    const std::optional<MidiMessage> message = button.stopNote();
+
+    if (message.has_value())
+    {
+        showButtonStatus(button, name);
+
+        emit midiMessageCreated(name, *message);
+    }
+}
+
+
 void Sim_ControllerWidget::stopNotes()
 {
+    // General buttons
     for (uint8_t number = 1; number <= buttonWidgets.size(); ++number)
     {
         Sim_Button* button = controller.getButton(number);
 
-        if (button == nullptr)
+        if (button != nullptr)
         {
-            continue;
-        }
-
-        std::optional<MidiMessage> message = button->stopNote();
-
-        if (message.has_value())
-        {
-            const QString name = getButtonName(
-                *button,
+            const QString defaultName =
                 number == 9 ? QString("Multifunctional")
-                            : QString("Button %1").arg(number)
-                );
+                            : QString("Button %1").arg(number);
 
-            showButtonStatus(*button, name);
+            sendNoteOff(*button, getButtonName(*button, defaultName));
+        }
+    }
 
-            emit midiMessageCreated(name, *message);
+    // Buttons inside the encoders
+    for (uint8_t number = 1; number <= controller.getBankCount(); ++number)
+    {
+        for (uint8_t position = 0; position < 8; ++position)
+        {
+            Sim_Encoder* encoder = controller.getBank(number)->getEncoder(position);
+
+            if (encoder != nullptr && encoder->getButton() != nullptr)
+            {
+                sendNoteOff(
+                    *encoder->getButton(),
+                    Sim_BankWidget::getButtonName(*encoder, position)
+                    );
+            }
         }
     }
 }
@@ -315,6 +353,14 @@ void Sim_ControllerWidget::runBankFunction(const Sim_Button& button)
         return;
     }
 
+    if (button.getFunction() == ButtonFunction::BANK_RESET)
+    {
+        resetBanks(button);
+        return;
+    }
+
+    endUndo();
+
     if (button.getFunction() == ButtonFunction::BANK_CHANGE)
     {
         const std::optional<uint8_t> targetBank = button.getTargetBank();
@@ -326,43 +372,133 @@ void Sim_ControllerWidget::runBankFunction(const Sim_Button& button)
             showBankName();
         }
     }
-    else if (button.getFunction() == ButtonFunction::BANK_RESET)
-    {
-        for (uint8_t number = 1; number <= controller.getBankCount(); ++number)
-        {
-            if (button.resetsBank(number, controller.getCurrentBankNumber()))
-            {
-                resetBank(*controller.getBank(number));
-            }
-        }
-
-        bankWidget->refreshLeds();
-    }
 }
 
 
-// Set all encoders of the bank to their lowest value and send the new values
-void Sim_ControllerWidget::resetBank(Sim_Bank& bank)
+// Set the encoders to their lowest value. A second press directly after it restores them.
+void Sim_ControllerWidget::resetBanks(const Sim_Button& button)
 {
-    for (uint8_t position = 0; position < 8; ++position)
+    const EncoderValues oldValues = getEncoderValues();
+
+    if (controller.restoreBanks())
     {
-        if (!bank.resetEncoder(position))
+        // The restored banks are new objects
+        bankWidget->showBank(
+            controller.getBank(controller.getCurrentBankNumber())
+            );
+
+        sendChangedValues(oldValues);
+        showResetText("Reset undone");
+        return;
+    }
+
+    controller.saveBanks();
+
+    for (uint8_t number = 1; number <= controller.getBankCount(); ++number)
+    {
+        if (!button.resetsBank(number, controller.getCurrentBankNumber()))
         {
             continue;
         }
 
-        const Sim_Encoder* encoder = bank.getEncoder(position);
-
-        const std::optional<MidiMessage> message = encoder->createMessage();
-
-        if (message.has_value())
+        for (uint8_t position = 0; position < 8; ++position)
         {
-            emit midiMessageCreated(
-                Sim_BankWidget::getEncoderName(*encoder, position),
-                *message
-                );
+            controller.getBank(number)->resetEncoder(position);
         }
     }
+
+    bankWidget->refreshLeds();
+
+    if (sendChangedValues(oldValues))
+    {
+        showResetText("Bank reset");
+    }
+    else
+    {
+        // Nothing has changed, so there is nothing to undo
+        endUndo();
+    }
+}
+
+
+void Sim_ControllerWidget::endUndo()
+{
+    controller.forgetSavedBanks();
+
+    showResetText("");
+}
+
+
+Sim_ControllerWidget::EncoderValues Sim_ControllerWidget::getEncoderValues() const
+{
+    EncoderValues values{};
+
+    for (uint8_t number = 1; number <= controller.getBankCount(); ++number)
+    {
+        for (uint8_t position = 0; position < 8; ++position)
+        {
+            const Sim_Encoder* encoder =
+                controller.getBank(number)->getEncoder(position);
+
+            if (encoder != nullptr)
+            {
+                values[number - 1][position] = encoder->getValue();
+            }
+        }
+    }
+
+    return values;
+}
+
+
+bool Sim_ControllerWidget::sendChangedValues(const EncoderValues& oldValues)
+{
+    bool changed = false;
+
+    for (uint8_t number = 1; number <= controller.getBankCount(); ++number)
+    {
+        for (uint8_t position = 0; position < 8; ++position)
+        {
+            const Sim_Encoder* encoder =
+                controller.getBank(number)->getEncoder(position);
+
+            if (encoder == nullptr ||
+                encoder->getValue() == oldValues[number - 1][position])
+            {
+                continue;
+            }
+
+            changed = true;
+
+            const std::optional<MidiMessage> message = encoder->createMessage();
+
+            if (message.has_value())
+            {
+                emit midiMessageCreated(
+                    Sim_BankWidget::getEncoderName(*encoder, position),
+                    *message
+                    );
+            }
+        }
+    }
+
+    return changed;
+}
+
+
+// The third LCD line tells what the last Bank Reset did
+void Sim_ControllerWidget::showResetText(const std::string& text)
+{
+    Sim_Lcd* lcd = controller.getLcd();
+
+    if (lcd == nullptr || lcdWidget == nullptr)
+    {
+        return;
+    }
+
+    lcd->setLine(3, text);
+
+    lcdWidget->refresh();
 }
 
 

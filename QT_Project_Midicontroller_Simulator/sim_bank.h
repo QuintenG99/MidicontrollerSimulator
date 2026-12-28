@@ -36,6 +36,9 @@ public:
         const BankConfig& configuration
         );
 
+    // Copy constructor, also copies the encoders
+    Sim_Bank(const Sim_Bank& other);
+
     // Getters
     uint16_t getID() const;
     uint8_t getBankNumber() const;

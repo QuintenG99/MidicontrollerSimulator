@@ -2,6 +2,25 @@
 
 #include <algorithm>
 
+namespace
+{
+// The button of an encoder works like a general button on the channel of the encoder
+ButtonConfig toButtonConfig(const EncoderConfig& encoder)
+{
+    ButtonConfig button;
+
+    button.id = encoder.button.id;
+    button.name = encoder.button.name;
+    button.active = encoder.button.active;
+    button.midiChannel = encoder.midiChannel.value_or(1);
+    button.midiNote = encoder.button.midiNote;
+    button.function = encoder.button.function;
+    button.mode = encoder.button.mode;
+
+    return button;
+}
+}
+
 // Constructor
 // Vereiste 22: at least 2 parameterized constructors
 // De encoder krijgt zijn volledige configuratie mee, zodat hij meteen zijn naam, MIDI-kanaal, CC-nummer en bereik kent
@@ -16,6 +35,29 @@ Sim_Encoder::Sim_Encoder(const EncoderConfig& configuration)
     value(configuration.minMidiCCValue),
     ledColor(configuration.ledColor)
 {
+    if (configuration.button.active)
+    {
+        button = std::make_unique<Sim_Button>(toButtonConfig(configuration));
+    }
+}
+
+// Vereiste 23: at least 2 copy constructors
+// button is een unique_ptr en kan niet zomaar gekopieerd worden, dus C++ maakt hier zelf geen copy constructor.
+// Deze maakt een nieuwe Sim_Button met dezelfde toestand. De kopie en het origineel delen zo niets en kunnen los van elkaar verdwijnen.
+Sim_Encoder::Sim_Encoder(const Sim_Encoder& other)
+    : id(other.id),
+    name(other.name),
+    channel(other.channel),
+    ccNumber(other.ccNumber),
+    minValue(other.minValue),
+    maxValue(other.maxValue),
+    value(other.value),
+    ledColor(other.ledColor)
+{
+    if (other.button != nullptr)
+    {
+        button = std::make_unique<Sim_Button>(*other.button);
+    }
 }
 
 // Getters
@@ -37,6 +79,11 @@ uint8_t Sim_Encoder::getValue() const
 const std::optional<Color>& Sim_Encoder::getLedColor() const
 {
     return ledColor;
+}
+
+Sim_Button* Sim_Encoder::getButton()
+{
+    return button.get();
 }
 
 uint8_t Sim_Encoder::getLitLedCount(uint8_t ledCount) const

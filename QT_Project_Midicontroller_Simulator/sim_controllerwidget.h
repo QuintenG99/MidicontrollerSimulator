@@ -46,8 +46,21 @@ private:
 
     // Bank functions of the buttons
     void runBankFunction(const Sim_Button& button);
-    void resetBank(Sim_Bank& bank);
+    void resetBanks(const Sim_Button& button);
+
+    // The previous values can only be restored directly after the reset
+    void endUndo();
+
+    // The value of each encoder: first the bank, then the position
+    using EncoderValues = std::array<std::array<uint8_t, 8>, 8>;
+
+    EncoderValues getEncoderValues() const;
+    // Send the value of every encoder that has changed
+    bool sendChangedValues(const EncoderValues& oldValues);
+
+    void sendNoteOff(Sim_Button& button, const QString& name);
     void showBankName();
+    void showResetText(const std::string& text);
 
     static QString getButtonName(const Sim_Button& button, const QString& defaultName);
 

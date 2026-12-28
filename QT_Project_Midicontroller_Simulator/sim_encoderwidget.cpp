@@ -4,6 +4,7 @@
 #include <QColor>
 #include <QPen>
 #include <QBrush>
+#include <QLineF>
 #include <QtMath>
 
 
@@ -17,6 +18,7 @@ Sim_EncoderWidget::Sim_EncoderWidget(
     dragging(false),
     lastMouseY(0),
     accumulatedMovement(0),
+    clickPossible(false),
     rotationAngle(0.0)
 {
     setMinimumSize(60, 60);
@@ -41,6 +43,11 @@ void Sim_EncoderWidget::setEncoder(Sim_Encoder* newEncoder)
     encoder = newEncoder;
 }
 
+qreal Sim_EncoderWidget::knobRadius() const
+{
+    return qMin(width(), height()) * 0.21;
+}
+
 // Mouse interaction
 void Sim_EncoderWidget::mousePressEvent(QMouseEvent* event)
 {
@@ -50,6 +57,12 @@ void Sim_EncoderWidget::mousePressEvent(QMouseEvent* event)
         lastMouseY = event->position().toPoint().y();
 
         accumulatedMovement = 0;
+
+        // Only the knob itself can be pressed, not the LEDs around it
+        const QPointF center(width() / 2.0, height() / 2.0);
+
+        clickPossible =
+            QLineF(center, event->position()).length() <= knobRadius();
 
         setCursor(Qt::ClosedHandCursor);
 
@@ -81,6 +94,8 @@ void Sim_EncoderWidget::mouseMoveEvent(QMouseEvent* event)
     if (steps != 0)
     {
         accumulatedMovement -= steps * PIXELS_PER_STEP;
+
+        clickPossible = false;
 
         // Update the simulated encoder
         if (encoder != nullptr && encoder->rotate(steps))
@@ -129,6 +144,11 @@ void Sim_EncoderWidget::mouseReleaseEvent(QMouseEvent* event)
 
         setCursor(Qt::OpenHandCursor);
 
+        if (clickPossible)
+        {
+            emit knobClicked();
+        }
+
         event->accept();
         return;
     }
@@ -150,7 +170,7 @@ void Sim_EncoderWidget::paintEvent(QPaintEvent* event)
         height() / 2.0
         );
 
-    qreal radius = qMin(width(), height()) * 0.21;
+    const qreal radius = knobRadius();
 
     // Draw the wide bottom of the knob
     painter.setPen(QPen(QColor(8, 8, 8), 1));

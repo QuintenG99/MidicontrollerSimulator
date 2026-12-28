@@ -32,6 +32,8 @@ private:
 
     std::array<Sim_Ledring*, 8> ledRingWidgets{};
 
+    void pressEncoderButton(uint8_t position);
+
 public:
 
     explicit Sim_BankWidget(
@@ -54,9 +56,13 @@ public:
     // The name of the encoder, or "Encoder 1" when it has no name
     static QString getEncoderName(const Sim_Encoder& encoder, uint8_t position);
 
+    // The name of the button, or the name of its encoder followed by "button"
+    static QString getButtonName(Sim_Encoder& encoder, uint8_t position);
+
 signals:
 
     void encoderRotated(uint16_t id, int steps);
+    void encoderButtonPressed(const Sim_Button& button, const QString& name);
     void midiMessageCreated(const QString& sourceName, const MidiMessage& message);
 };
 

@@ -134,6 +134,16 @@ Sim_BankWidget::Sim_BankWidget(
             }
             );
 
+        connect(
+            encoderWidgets[position],
+            &Sim_EncoderWidget::knobClicked,
+            this,
+            [this, position]()
+            {
+                pressEncoderButton(position);
+            }
+            );
+
         // 2 × 4 grid
         int row = position / 4;
         int column = position % 4;
@@ -161,6 +171,49 @@ void Sim_BankWidget::showBank(Sim_Bank* newBank)
     }
 
     refreshLeds();
+}
+
+// Encoder buttons
+void Sim_BankWidget::pressEncoderButton(uint8_t position)
+{
+    Sim_Encoder* encoder = bank != nullptr ? bank->getEncoder(position) : nullptr;
+
+    if (encoder == nullptr || encoder->getButton() == nullptr)
+    {
+        return;
+    }
+
+    Sim_Button& button = *encoder->getButton();
+    const QString name = getButtonName(*encoder, position);
+
+    // A click presses the button and releases it immediately
+    const std::optional<MidiMessage> pressMessage = button.press();
+    const std::optional<MidiMessage> releaseMessage = button.release();
+
+    if (pressMessage.has_value())
+    {
+        emit midiMessageCreated(name, *pressMessage);
+    }
+
+    if (button.getFunction() == ButtonFunction::ENCODER_RESET &&
+        bank->resetEncoder(position))
+    {
+        const std::optional<MidiMessage> resetMessage = encoder->createMessage();
+
+        if (resetMessage.has_value())
+        {
+            emit midiMessageCreated(getEncoderName(*encoder, position), *resetMessage);
+        }
+
+        refreshLeds();
+    }
+
+    if (releaseMessage.has_value())
+    {
+        emit midiMessageCreated(name, *releaseMessage);
+    }
+
+    emit encoderButtonPressed(button, name);
 }
 
 // LED control
@@ -213,6 +266,19 @@ QString Sim_BankWidget::getEncoderName(
     }
 
     return QString::fromStdString(encoder.getName());
+}
+
+QString Sim_BankWidget::getButtonName(
+    Sim_Encoder& encoder,
+    uint8_t position
+    )
+{
+    if (encoder.getButton() == nullptr || encoder.getButton()->getName().empty())
+    {
+        return getEncoderName(encoder, position) + " button";
+    }
+
+    return QString::fromStdString(encoder.getButton()->getName());
 }
 
 Sim_EncoderWidget* Sim_BankWidget::getEncoderWidget(

@@ -63,6 +63,7 @@ void Sim_Controller::rebuildBanks()
     // Remove existing banks
     banks.clear();
     currentBankNumber = 1;
+    savedBanks.clear();
 
     // Create configured banks
     for (uint8_t bankNumber = 1;
@@ -112,6 +113,37 @@ bool Sim_Controller::changeBank(uint8_t bankNumber)
     }
 
     currentBankNumber = bankNumber;
+
+    return true;
+}
+
+
+void Sim_Controller::saveBanks()
+{
+    savedBanks.clear();
+
+    for (const std::unique_ptr<Sim_Bank>& bank : banks)
+    {
+        savedBanks.push_back(std::make_unique<Sim_Bank>(*bank));
+    }
+}
+
+
+void Sim_Controller::forgetSavedBanks()
+{
+    savedBanks.clear();
+}
+
+
+bool Sim_Controller::restoreBanks()
+{
+    if (savedBanks.empty())
+    {
+        return false;
+    }
+
+    banks = std::move(savedBanks);
+    savedBanks.clear();
 
     return true;
 }
