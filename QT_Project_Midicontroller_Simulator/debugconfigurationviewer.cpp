@@ -628,7 +628,7 @@ void DebugConfigurationViewer::displayEncoder(
 
     addProperty(
         encoderItem,
-        "MIDI Note",
+        "CC Number",
         optionalValue(encoder->midiNote)
         );
 
