@@ -14,20 +14,12 @@ Sim_PresetReceiver::Sim_PresetReceiver(
 }
 
 // Receive preset
-bool Sim_PresetReceiver::receivePreset(const QJsonObject& json)
+void Sim_PresetReceiver::receivePreset(const QJsonObject& json)
 {
-    std::optional<Preset> preset =
-        Preset::fromJson(json, idManager);
-
-    if (!preset.has_value())
-    {
-        return false;
-    }
+    const Preset preset = Preset::fromJson(json, idManager);
 
     controller.loadConfiguration(
-        preset->getConfiguration(),
-        preset->getLcdID()
+        preset.getConfiguration(),
+        preset.getLcdID()
         );
-
-    return true;
 }

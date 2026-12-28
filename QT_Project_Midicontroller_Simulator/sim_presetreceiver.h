@@ -19,7 +19,8 @@ public:
         const IDManager& idManager
         );
 
-    bool receivePreset(const QJsonObject& json);
+    // Throws a PresetException when the preset is not valid
+    void receivePreset(const QJsonObject& json);
 };
 
 #endif // SIM_PRESETRECEIVER_H

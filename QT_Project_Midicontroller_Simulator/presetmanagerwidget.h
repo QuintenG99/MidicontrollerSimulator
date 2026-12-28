@@ -13,6 +13,8 @@ namespace Ui {
 class PresetManagerWidget;
 }
 
+class Command;
+
 class PresetManagerWidget : public QWidget
 {
     Q_OBJECT
@@ -27,7 +29,7 @@ private:
 
     PresetManager& presetManager;
 
-    std::function<bool(const QJsonObject&)> uploadHandler;
+    std::function<void(const QJsonObject&)> uploadHandler;
 
 
     // ========================================================
@@ -58,7 +60,7 @@ public:
 
     explicit PresetManagerWidget(
         PresetManager& presetManager,
-        std::function<bool(const QJsonObject&)> uploadHandler,
+        std::function<void(const QJsonObject&)> uploadHandler,
         QWidget *parent = nullptr
         );
 
@@ -70,6 +72,18 @@ public:
     // ========================================================
 
     void refreshPresets();
+
+
+    // ========================================================
+    // COMMANDS
+    // ========================================================
+
+    // Executes the command and shows a message when it fails
+    bool runCommand(
+        Command& command,
+        const QString& errorTitle,
+        const QString& errorText
+        );
 
 
 signals:

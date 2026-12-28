@@ -67,7 +67,8 @@ public:
     // JSON DESERIALIZATION
     // ========================================================
 
-    static std::optional<Preset> fromJson(
+    // Throws a PresetException when the JSON is not a valid preset
+    static Preset fromJson(
         const QJsonObject& json,
         const IDManager& idManager,
         uint16_t* presetID = nullptr,
@@ -83,7 +84,8 @@ public:
                     uint16_t presetID,
                     const std::string& presetName) const;
 
-    static std::optional<Preset> loadFromFile(
+    // Throws a PresetException when the file cannot be read
+    static Preset loadFromFile(
         const QString& filePath,
         const IDManager& idManager,
         uint16_t* presetID = nullptr,

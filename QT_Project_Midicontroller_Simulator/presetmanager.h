@@ -7,6 +7,7 @@
 #include <vector>
 
 #include <QString>
+#include <QStringList>
 
 #include "preset.h"
 #include "config.h"
@@ -44,6 +45,9 @@ private:
     QString presetDirectory;
 
     std::map<uint16_t, PresetInfo> presets;
+
+    // Why some files could not be loaded
+    QStringList loadErrors;
 
 
     // ========================================================
@@ -93,6 +97,7 @@ public:
     // PRESET LOADING
     // ========================================================
 
+    // Empty when the ID does not exist, throws a PresetException when the file is damaged
     std::optional<Preset> loadPreset(uint16_t id) const;
 
 
@@ -103,6 +108,8 @@ public:
     std::vector<PresetInfo> getPresets() const;
 
     std::optional<PresetInfo> getPresetInfo(uint16_t id) const;
+
+    const QStringList& getLoadErrors() const;
 
     bool presetExists(uint16_t id) const;
 

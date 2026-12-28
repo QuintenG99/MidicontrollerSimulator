@@ -1,4 +1,5 @@
 #include "presetmanagerwidget.h"
+#include "presetexception.h"
 #include "ui_presetmanagerwidget.h"
 
 #include "command.h"
@@ -17,7 +18,7 @@
 
 PresetManagerWidget::PresetManagerWidget(
     PresetManager& presetManager,
-    std::function<bool(const QJsonObject&)> uploadHandler,
+    std::function<void(const QJsonObject&)> uploadHandler,
     QWidget *parent
     )
     : QWidget(parent),
@@ -155,6 +156,42 @@ void PresetManagerWidget::refreshPresets()
 
 
 // ============================================================
+// RUN COMMAND
+// ============================================================
+
+// Vereiste 5: useful and correct polymorphism (explain why)
+// runCommand() krijgt een Command& en weet niet of het opslaan, hernoemen, verwijderen of uploaden is. execute() voert toch
+// de juiste actie uit. Zo staan het uitvoeren, de foutafhandeling en de foutmelding één keer in de code in plaats van vier keer.
+bool PresetManagerWidget::runCommand(
+    Command& command,
+    const QString& errorTitle,
+    const QString& errorText
+    )
+{
+    // Vereiste 48: useful exception handling
+    // Een beschadigde preset mag het programma niet laten stoppen. Een PresetException uit eender welk commando wordt hier opgevangen
+    // en de gebruiker ziet de precieze reden. De simulator houdt zijn vorige configuratie, want die wordt pas na het lezen vervangen.
+    try
+    {
+        if (command.execute())
+            return true;
+
+        QMessageBox::critical(this, errorTitle, errorText);
+    }
+    catch (const PresetException& exception)
+    {
+        QMessageBox::critical(
+            this,
+            errorTitle,
+            errorText + "\n\n" + QString::fromStdString(exception.what())
+            );
+    }
+
+    return false;
+}
+
+
+// ============================================================
 // RENAME PRESET
 // ============================================================
 
@@ -209,13 +246,11 @@ void PresetManagerWidget::renameSelectedPreset()
         );
 
 
-    // Vereiste 5: useful and correct polymorphism (explain why)
-    // RenamePresetCommand wordt
-    // uitgevoerd via een referentie van het basistype Command.
-
-    Command& commandReference = command;
-
-    bool success = commandReference.execute();
+    bool success = runCommand(
+        command,
+        "Rename failed",
+        "Could not rename the preset."
+        );
 
 
     // ========================================================
@@ -226,15 +261,7 @@ void PresetManagerWidget::renameSelectedPreset()
 
 
     if (!success)
-    {
-        QMessageBox::critical(
-            this,
-            "Rename failed",
-            "Could not rename the preset."
-            );
-
         return;
-    }
 
 
     refreshPresets();
@@ -282,13 +309,11 @@ void PresetManagerWidget::deleteSelectedPreset()
         );
 
 
-    // Vereiste 5: useful and correct polymorphism (explain why)
-    // DeletePresetCommand wordt
-    // uitgevoerd via een referentie van het basistype Command.
-
-    Command& commandReference = command;
-
-    bool success = commandReference.execute();
+    bool success = runCommand(
+        command,
+        "Delete failed",
+        "Could not delete the preset."
+        );
 
 
     // ========================================================
@@ -299,15 +324,7 @@ void PresetManagerWidget::deleteSelectedPreset()
 
 
     if (!success)
-    {
-        QMessageBox::critical(
-            this,
-            "Delete failed",
-            "Could not delete the preset."
-            );
-
         return;
-    }
 
 
     refreshPresets();
@@ -340,13 +357,11 @@ void PresetManagerWidget::uploadSelectedPreset()
         );
 
 
-    // Vereiste 5: useful and correct polymorphism (explain why)
-    // UploadPresetCommand wordt
-    // uitgevoerd via een referentie van het basistype Command.
-
-    Command& commandReference = command;
-
-    bool success = commandReference.execute();
+    bool success = runCommand(
+        command,
+        "Upload failed",
+        "Could not upload the selected preset."
+        );
 
 
     // ========================================================
@@ -357,15 +372,7 @@ void PresetManagerWidget::uploadSelectedPreset()
 
 
     if (!success)
-    {
-        QMessageBox::critical(
-            this,
-            "Upload failed",
-            "Could not upload the selected preset."
-            );
-
         return;
-    }
 
 
     QMessageBox::information(

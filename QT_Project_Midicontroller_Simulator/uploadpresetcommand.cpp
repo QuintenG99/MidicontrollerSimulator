@@ -8,7 +8,7 @@
 UploadPresetCommand::UploadPresetCommand(
     PresetManager& presetManager,
     uint16_t presetID,
-    std::function<bool(const QJsonObject&)> uploadHandler
+    std::function<void(const QJsonObject&)> uploadHandler
     )
     : presetManager(presetManager),
     presetID(presetID),
@@ -50,5 +50,7 @@ bool UploadPresetCommand::execute()
 
 
     // Send JSON to the receiver.
-    return uploadHandler(json);
+    uploadHandler(json);
+
+    return true;
 }

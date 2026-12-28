@@ -19,7 +19,7 @@ private:
 
     uint16_t presetID;
 
-    std::function<bool(const QJsonObject&)> uploadHandler;
+    std::function<void(const QJsonObject&)> uploadHandler;
 
 
 public:
@@ -28,7 +28,7 @@ public:
     UploadPresetCommand(
         PresetManager& presetManager,
         uint16_t presetID,
-        std::function<bool(const QJsonObject&)> uploadHandler
+        std::function<void(const QJsonObject&)> uploadHandler
         );
 
 

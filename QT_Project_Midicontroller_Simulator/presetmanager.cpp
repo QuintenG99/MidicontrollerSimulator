@@ -1,4 +1,5 @@
 #include "presetmanager.h"
+#include "presetexception.h"
 
 #include <QDir>
 #include <QFile>
@@ -30,6 +31,7 @@ PresetManager::PresetManager(
 bool PresetManager::initialize()
 {
     presets.clear();
+    loadErrors.clear();
 
     // Create directory if it does not exist.
     QDir directory;
@@ -81,15 +83,24 @@ bool PresetManager::initialize()
         std::string loadedName;
 
         // Validate and load the preset.
-        auto preset = Preset::loadFromFile(
-            filePath,
-            idManager,
-            &loadedID,
-            &loadedName
-            );
+        // One damaged file may not stop the other presets from loading.
+        try
+        {
+            Preset::loadFromFile(
+                filePath,
+                idManager,
+                &loadedID,
+                &loadedName
+                );
+        }
+        catch (const PresetException& exception)
+        {
+            loadErrors.append(
+                QString("%1: %2").arg(fileName, exception.what())
+                );
 
-        if (!preset.has_value())
             continue;
+        }
 
         // The filename ID must match the JSON metadata ID.
         if (loadedID != presetID)
@@ -231,16 +242,13 @@ bool PresetManager::renamePreset(
         return false;
 
     // Load existing preset.
-    auto preset = Preset::loadFromFile(
+    Preset preset = Preset::loadFromFile(
         iterator->second.filePath,
         idManager
         );
 
-    if (!preset.has_value())
-        return false;
-
     // Save the same configuration with a new name.
-    if (!preset->saveToFile(
+    if (!preset.saveToFile(
             iterator->second.filePath,
             id,
             newName.trimmed().toStdString()))
@@ -298,6 +306,12 @@ std::optional<PresetInfo> PresetManager::getPresetInfo(uint16_t id) const
         return std::nullopt;
 
     return iterator->second;
+}
+
+
+const QStringList& PresetManager::getLoadErrors() const
+{
+    return loadErrors;
 }
 
 

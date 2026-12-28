@@ -1,4 +1,6 @@
 #include "preset.h"
+#include "midilimits.h"
+#include "presetexception.h"
 
 #include <QJsonArray>
 #include <QJsonDocument>
@@ -161,6 +163,51 @@ bool jsonToBool(const QJsonValue& value, bool& result)
 
 
 // ============================================================
+// MIDI VALIDATION
+// ============================================================
+
+// The owner is the part of the preset that is being read, for example "Button 3"
+void checkMidiNumber(const std::optional<uint8_t>& number, const std::string& owner)
+{
+    if (number.has_value() && !isValidMidiValue(*number))
+    {
+        throw PresetException(
+            owner + ": MIDI number " + std::to_string(*number) +
+            " is higher than 127."
+            );
+    }
+}
+
+
+void checkMidiChannel(uint8_t channel, const std::string& owner)
+{
+    if (!isValidMidiChannel(channel))
+    {
+        throw PresetException(
+            owner + ": MIDI channel " + std::to_string(channel) +
+            " is not between 1 and 16."
+            );
+    }
+}
+
+
+std::string encoderText(uint8_t bank, uint8_t position)
+{
+    return "Bank " + std::to_string(bank) +
+           ", encoder " + std::to_string(position);
+}
+
+
+std::string buttonText(uint8_t buttonNumber)
+{
+    if (buttonNumber == 73)
+        return "Multifunctional button";
+
+    return "Button " + std::to_string(buttonNumber - 64);
+}
+
+
+// ============================================================
 // ENUM SERIALIZATION
 // ============================================================
 
@@ -265,8 +312,7 @@ bool jsonToEncoderButton(const QJsonObject& object,
     if (!jsonToOptionalUint8(object["midiNote"], midiNote))
         return false;
 
-    if (midiNote.has_value() && *midiNote > 127)
-        return false;
+    checkMidiNumber(midiNote, encoderText(bank, position) + ", button");
 
     ButtonFunction function;
 
@@ -363,12 +409,10 @@ bool jsonToEncoder(const QJsonObject& object,
     if (!jsonToOptionalUint8(object["midiNote"], midiNote))
         return false;
 
-    if (midiChannel.has_value() &&
-        (*midiChannel < 1 || *midiChannel > 16))
-        return false;
+    if (midiChannel.has_value())
+        checkMidiChannel(*midiChannel, encoderText(bank, position));
 
-    if (midiNote.has_value() && *midiNote > 127)
-        return false;
+    checkMidiNumber(midiNote, encoderText(bank, position));
 
     uint8_t minValue;
     uint8_t maxValue;
@@ -589,8 +633,7 @@ bool jsonToButton(const QJsonObject& object,
     if (!jsonToOptionalUint8(object["midiNote"], midiNote))
         return false;
 
-    if (midiNote.has_value() && *midiNote > 127)
-        return false;
+    checkMidiNumber(midiNote, buttonText(buttonNumber));
 
     ButtonFunction function;
 
@@ -645,6 +688,8 @@ bool jsonToButton(const QJsonObject& object,
 
         if (!jsonToUint8(object["midiChannel"], midiChannel))
             return false;
+
+        checkMidiChannel(midiChannel, buttonText(buttonNumber));
 
         if (!config.setButtonMidiChannel(buttonNumber, midiChannel))
             return false;
@@ -806,7 +851,7 @@ QJsonObject Preset::toJson(uint16_t presetID,
 // JSON DESERIALIZATION
 // ============================================================
 
-std::optional<Preset> Preset::fromJson(
+Preset Preset::fromJson(
     const QJsonObject& json,
     const IDManager& idManager,
     uint16_t* presetID,
@@ -814,21 +859,21 @@ std::optional<Preset> Preset::fromJson(
 {
     if (!json["metadata"].isObject() ||
         !json["configuration"].isObject())
-        return std::nullopt;
+        throw PresetException("The preset has no metadata or configuration.");
 
     QJsonObject metadata = json["metadata"].toObject();
 
     uint16_t receivedID;
 
     if (!jsonToUint16(metadata["id"], receivedID))
-        return std::nullopt;
+        throw PresetException("The preset has no valid ID.");
 
     if (!metadata["name"].isString())
-        return std::nullopt;
+        throw PresetException("The preset has no name.");
 
     if (!metadata["version"].isDouble() ||
         metadata["version"].toInt() != 1)
-        return std::nullopt;
+        throw PresetException("This preset version is not supported.");
 
     std::string receivedName =
         metadata["name"].toString().toStdString();
@@ -842,20 +887,20 @@ std::optional<Preset> Preset::fromJson(
     // ========================================================
 
     if (!configObject["lcd"].isObject())
-        return std::nullopt;
+        throw PresetException("The LCD settings are missing.");
 
     QJsonObject lcdObject = configObject["lcd"].toObject();
 
     uint16_t receivedLcdID;
 
     if (!jsonToUint16(lcdObject["id"], receivedLcdID))
-        return std::nullopt;
+        throw PresetException("The LCD has no valid ID.");
 
     uint16_t expectedLcdID =
         idManager.getID(ElementType::LCD, 1);
 
     if (receivedLcdID != expectedLcdID)
-        return std::nullopt;
+        throw PresetException("The LCD has a wrong ID.");
 
 
     // ========================================================
@@ -869,13 +914,13 @@ std::optional<Preset> Preset::fromJson(
     uint8_t bankCount;
 
     if (!jsonToUint8(configObject["bankCount"], bankCount))
-        return std::nullopt;
+        throw PresetException("The number of banks is not valid.");
 
     if (bankCount > 8)
-        return std::nullopt;
+        throw PresetException("A preset can have 8 banks at most.");
 
     if (!config.setBankCount(bankCount))
-        return std::nullopt;
+        throw PresetException("The number of banks is not valid.");
 
 
     // ========================================================
@@ -883,25 +928,25 @@ std::optional<Preset> Preset::fromJson(
     // ========================================================
 
     if (!configObject["banks"].isArray())
-        return std::nullopt;
+        throw PresetException("The banks are missing.");
 
     QJsonArray banks = configObject["banks"].toArray();
 
     // Het aantal banken moet overeenkomen met bankCount.
     if (banks.size() != bankCount)
-        return std::nullopt;
+        throw PresetException("The number of banks does not match the list of banks.");
 
     for (uint8_t i = 0; i < bankCount; i++)
     {
         if (!banks[i].isObject())
-            return std::nullopt;
+            throw PresetException("Bank " + std::to_string(i + 1) + " is not valid.");
 
         if (!jsonToBank(
                 banks[i].toObject(),
                 config,
                 idManager,
                 i + 1))
-            return std::nullopt;
+            throw PresetException("Bank " + std::to_string(i + 1) + " contains invalid settings.");
     }
 
 
@@ -910,23 +955,23 @@ std::optional<Preset> Preset::fromJson(
     // ========================================================
 
     if (!configObject["buttons"].isArray())
-        return std::nullopt;
+        throw PresetException("The buttons are missing.");
 
     QJsonArray buttons = configObject["buttons"].toArray();
 
     if (buttons.size() != 9)
-        return std::nullopt;
+        throw PresetException("A preset must have 9 buttons.");
 
     for (uint8_t i = 0; i < 9; i++)
     {
         if (!buttons[i].isObject())
-            return std::nullopt;
+            throw PresetException(buttonText(i + 65) + " is not valid.");
 
         if (!jsonToButton(
                 buttons[i].toObject(),
                 config,
                 i + 65))
-            return std::nullopt;
+            throw PresetException(buttonText(i + 65) + " contains invalid settings.");
     }
 
 
@@ -981,7 +1026,11 @@ bool Preset::saveToFile(const QString& filePath,
 // LOAD FROM FILE
 // ============================================================
 
-std::optional<Preset> Preset::loadFromFile(
+// Vereiste 48: useful exception handling
+// Een beschadigd presetbestand kan op tientallen plaatsen fout zijn, diep in de JSON. Met throw komt de precieze reden,
+// bijvoorbeeld "Button 3: MIDI channel 20 is not between 1 and 16.", in één keer bij runCommand(), die ze aan de gebruiker toont.
+// Met alleen true/false zou elke tussenliggende functie die reden zelf moeten doorgeven.
+Preset Preset::loadFromFile(
     const QString& filePath,
     const IDManager& idManager,
     uint16_t* presetID,
@@ -990,7 +1039,7 @@ std::optional<Preset> Preset::loadFromFile(
     QFile file(filePath);
 
     if (!file.open(QIODevice::ReadOnly))
-        return std::nullopt;
+        throw PresetException("The file could not be opened.");
 
     QByteArray data = file.readAll();
 
@@ -1002,10 +1051,10 @@ std::optional<Preset> Preset::loadFromFile(
         QJsonDocument::fromJson(data, &error);
 
     if (error.error != QJsonParseError::NoError)
-        return std::nullopt;
+        throw PresetException("The file is damaged: " + error.errorString().toStdString() + ".");
 
     if (!document.isObject())
-        return std::nullopt;
+        throw PresetException("The file does not contain a preset.");
 
     return fromJson(
         document.object(),

@@ -31,6 +31,7 @@ public:
     // Vereiste 9: useful and correct virtual function
     // execute() maakt het mogelijk
     // om via een Command-referentie de juiste afgeleide implementatie uit te voeren.
+    // PresetManagerWidget::runCommand() gebruikt dat: zonder virtual zou daar niet de actie van het echte commando starten.
     // Abstract execution function
     virtual bool execute() = 0;
 };
