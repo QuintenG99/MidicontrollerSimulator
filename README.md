@@ -55,7 +55,7 @@ In Fitness Quest, het project van een medestudent, werd een beschadigd `users.js
 
 **Vereiste 20: working build manual as readme on GitHub (project must be possible to build from scratch on a clean PC)**
 
-Deze stappen vertrekken van een Windows-pc waar nog niets op geïnstalleerd is. Volg ze in deze volgorde.
+Deze stappen vertrekken van een Windows-pc waar nog niets op geïnstalleerd is. Volg ze in deze volgorde. Voor een Mac staan de verschillen onder [Bouwen op macOS](#bouwen-op-macos).
 
 ## 1. Programma's installeren
 
@@ -107,8 +107,26 @@ build\MidicontrollerSimulator.exe
 
 `ctest` voert de unit tests uit. Op Linux wordt het project bij elke push automatisch gebouwd en getest, zie [linux.yml](.github/workflows/linux.yml).
 
+## Bouwen op macOS
+
+1. Installeer **Xcode** uit de App Store en open het één keer, zodat het zijn onderdelen kan installeren. Daar zit de C++-compiler in. Git zit er ook bij.
+2. Installeer **Qt** zoals in stap 1 hierboven, maar vink onder de Qt-versie **macOS** aan in plaats van MinGW 64-bit. De MinGW-compiler is niet nodig, **CMake**, **Ninja** en **Qt Creator** wel.
+3. Volg daarna stap 2, 3 en 4 hierboven. Kies in Qt Creator de kit **Desktop Qt 6.x for macOS** en gebruik **Cmd** in plaats van **Ctrl**.
+
+Zonder Qt Creator kan het in de Terminal, vanuit de map `MidicontrollerSimulator`. Pas `6.11.2` aan als er een andere versie in `~/Qt` staat.
+
+```
+export PATH="$HOME/Qt/Tools/CMake/CMake.app/Contents/bin:$HOME/Qt/Tools/Ninja:$PATH"
+cmake -S QT_Project_Midicontroller_Simulator -B build -G Ninja -DCMAKE_PREFIX_PATH="$HOME/Qt/6.11.2/macos"
+cmake --build build
+ctest --test-dir build
+./build/MidicontrollerSimulator.app/Contents/MacOS/MidicontrollerSimulator
+```
+
+Start het programma met die laatste regel of via Qt Creator, niet door te dubbelklikken in Finder. De map `Presets` wordt gemaakt in de map van waaruit het programma start, en vanuit Finder is dat een map waarin niet geschreven mag worden.
+
 ## Problemen oplossen
 
-- **Geen kit te zien in Qt Creator**: MinGW 64-bit ontbreekt. Start `C:\Qt\MaintenanceTool.exe` en voeg het toe.
+- **Geen kit te zien in Qt Creator**: MinGW 64-bit (Windows) of macOS (Mac) ontbreekt. Start de **MaintenanceTool** in de map waar Qt staat en voeg het toe.
 - **"Could not find a configuration file for package Qt6"**: de gekozen Qt-versie is te oud. Installeer versie 6.7 of hoger.
 - **"not in executable format" bij het starten**: het bouwen werd onderbroken. Stop de debugger en kies **Build > Rebuild**.
