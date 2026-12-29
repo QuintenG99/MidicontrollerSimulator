@@ -19,7 +19,7 @@ jobs:
       - name: Get the code
         uses: actions/checkout@v4
 
-      # Ubuntu 24.04 heeft zelf alleen Qt 6.4, het project heeft 6.5 of hoger nodig.
+      # Ubuntu 24.04 heeft zelf alleen Qt 6.4, het project heeft 6.7 of hoger nodig.
       - name: Install Qt 6
         uses: jurplel/install-qt-action@v4
         with:

@@ -5,7 +5,7 @@ set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
-find_package(Qt6 6.5 REQUIRED COMPONENTS Core Widgets LinguistTools Test)
+find_package(Qt6 6.7 REQUIRED COMPONENTS Core Widgets LinguistTools Test)
 
 qt_standard_project_setup()
 

@@ -53,26 +53,62 @@ In Fitness Quest, het project van een medestudent, werd een beschadigd `users.js
 
 # WORKING BUILD MANUAL
 
-## Requirements
+**Vereiste 20: working build manual as readme on GitHub (project must be possible to build from scratch on a clean PC)**
 
-Om het project lokaal te kunnen compileren en uitvoeren, zijn de volgende tools nodig:
+Deze stappen vertrekken van een Windows-pc waar nog niets op geïnstalleerd is. Volg ze in deze volgorde.
 
-- **C++17-compatible compiler**
-- **CMake 3.19 of hoger**
-- **Qt 6.5 of hoger**
-- **Qt Creator** (aanbevolen als ontwikkelomgeving)
-- **Git** (om de repository te downloaden)
+## 1. Programma's installeren
 
-## Build Instructions
+1. **Git**: download en installeer via [git-scm.com](https://git-scm.com/downloads). De standaardinstellingen zijn goed.
+2. **Qt**: download de [Qt Online Installer](https://www.qt.io/download-qt-installer-oss) en maak een gratis Qt-account. Kies bij het installeren voor **Custom Installation** en vink dit aan:
+   - bij **Qt**, onder een versie **6.7 of hoger** (getest met 6.11.2): **MinGW 64-bit**
+   - bij **Build Tools** (in oudere installers *Developer and Designer Tools*): **MinGW 64-bit**, **CMake** en **Ninja**
+   - **Qt Creator**
 
-1. Clone de repository naar je lokale computer.
-2. Open het project in Qt Creator door het `CMakeLists.txt`-bestand te selecteren.
-3. Selecteer een geschikte Qt 6.5+ kit en configureer het CMake-project.
-4. Laat Qt Creator het project compileren.
-5. Start de applicatie via Qt Creator.
+Extra Qt-modules of andere libraries zijn niet nodig. De C++17-compiler zit bij MinGW.
 
-## Running the Application
+## 2. Project downloaden
 
-Na een succesvolle build kan de MIDI Controller Simulator rechtstreeks vanuit Qt Creator gestart worden.
+Open een terminal in de map waar het project moet komen:
 
-De applicatie opent vervolgens de hoofdinterface, waarin de gebruiker de controller kan configureren, simuleren en presets kan beheren.
+```
+git clone https://github.com/QuintenG99/MidicontrollerSimulator.git
+```
+
+## 3. Bouwen en starten met Qt Creator
+
+1. Open Qt Creator en kies **File > Open File or Project**.
+2. Selecteer `MidicontrollerSimulator/QT_Project_Midicontroller_Simulator/CMakeLists.txt`.
+3. Vink de kit **Desktop Qt 6.x MinGW 64-bit** aan en klik op **Configure Project**.
+4. Kies linksonder bij het computericoon **MidicontrollerSimulator** als programma om te starten. De namen met `tst_` zijn de unit tests.
+5. Bouw het project met **Ctrl+B**.
+6. Start het programma met **Ctrl+R**.
+
+Het hoofdvenster opent met links de configuratie, in het midden de simulator en rechts de MIDI-monitor.
+
+## 4. Controleren of het werkt
+
+1. Kies links bij het aantal banken **1**, activeer een encoder en geef hem een **CC Number**, bijvoorbeeld 20.
+2. Klik op **Save Preset** en geef de preset een naam.
+3. Selecteer de preset in de lijst en klik op **Upload**. De simulator neemt de instellingen pas over na een upload.
+4. Sleep met de muis over de encoder. In het tabblad **Monitor** verschijnen de MIDI-berichten.
+
+## Bouwen zonder Qt Creator
+
+Dit kan ook in de opdrachtprompt (cmd), vanuit de map `MidicontrollerSimulator`. Pas `6.11.2` en `mingw1310_64` aan als er andere versies in `C:\Qt` staan.
+
+```
+set PATH=C:\Qt\6.11.2\mingw_64\bin;C:\Qt\Tools\mingw1310_64\bin;C:\Qt\Tools\CMake_64\bin;C:\Qt\Tools\Ninja;%PATH%
+cmake -S QT_Project_Midicontroller_Simulator -B build -G Ninja -DCMAKE_PREFIX_PATH=C:/Qt/6.11.2/mingw_64
+cmake --build build
+ctest --test-dir build
+build\MidicontrollerSimulator.exe
+```
+
+`ctest` voert de unit tests uit. Op Linux wordt het project bij elke push automatisch gebouwd en getest, zie [linux.yml](.github/workflows/linux.yml).
+
+## Problemen oplossen
+
+- **Geen kit te zien in Qt Creator**: MinGW 64-bit ontbreekt. Start `C:\Qt\MaintenanceTool.exe` en voeg het toe.
+- **"Could not find a configuration file for package Qt6"**: de gekozen Qt-versie is te oud. Installeer versie 6.7 of hoger.
+- **"not in executable format" bij het starten**: het bouwen werd onderbroken. Stop de debugger en kies **Build > Rebuild**.
