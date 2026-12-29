@@ -59,7 +59,6 @@ qt_add_executable(MidicontrollerSimulator
 
     # Simulator Definitions
     Sim_ButtonState.h
-    Sim_ElementType.h
 
     # Simulator LED
     sim_led.h
