@@ -149,8 +149,12 @@ uint16_t PresetManager::generateFreeID() const
     {
         uint16_t candidate = static_cast<uint16_t>(id);
 
-        if (presets.find(candidate) == presets.end())
+        // A damaged preset is not in the list, but its file may not be overwritten.
+        if (presets.find(candidate) == presets.end() &&
+            !QFile::exists(generateFilePath(candidate)))
+        {
             return candidate;
+        }
     }
 
     return 0;
