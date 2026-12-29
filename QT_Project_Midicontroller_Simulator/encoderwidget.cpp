@@ -23,7 +23,6 @@ EncoderWidget::EncoderWidget(QWidget *parent)
 {
     ui->setupUi(this);
 
-
     // ========================================================
     // WIDGET SIZE POLICY
     // ========================================================
@@ -32,7 +31,6 @@ EncoderWidget::EncoderWidget(QWidget *parent)
         QSizePolicy::Expanding,
         QSizePolicy::Preferred
         );
-
 
     // ========================================================
     // OPTIONAL MIDI NOTE CONFIGURATION
@@ -50,7 +48,6 @@ EncoderWidget::EncoderWidget(QWidget *parent)
     // Encoder push button MIDI Note defaults to None.
     ui->spinButtonMidiNote->setValue(-1);
 
-
     // ========================================================
     // ENCODER NAME
     // ========================================================
@@ -59,7 +56,6 @@ EncoderWidget::EncoderWidget(QWidget *parent)
             &QLineEdit::textChanged,
             this,
             &EncoderWidget::encoderNameChanged);
-
 
     // ========================================================
     // MIDI CONFIGURATION
@@ -104,7 +100,6 @@ EncoderWidget::EncoderWidget(QWidget *parent)
                 emit encoderMidiConfigurationChanged();
             });
 
-
     // ========================================================
     // INDIVIDUAL LED COLOR ENABLE / DISABLE
     // ========================================================
@@ -120,7 +115,6 @@ EncoderWidget::EncoderWidget(QWidget *parent)
                 emit ledColorEnabledChanged(enabled);
             });
 
-
     // ========================================================
     // LED COLOR SELECTION
     // ========================================================
@@ -129,7 +123,6 @@ EncoderWidget::EncoderWidget(QWidget *parent)
             &QPushButton::clicked,
             this,
             &EncoderWidget::chooseLedColor);
-
 
     // ========================================================
     // ENCODER BUTTON ACTIVATION
@@ -144,7 +137,6 @@ EncoderWidget::EncoderWidget(QWidget *parent)
 
                 emit buttonConfigurationChanged();
             });
-
 
     // ========================================================
     // ENCODER BUTTON CONFIGURATION
@@ -184,7 +176,6 @@ EncoderWidget::EncoderWidget(QWidget *parent)
                 emit buttonConfigurationChanged();
             });
 
-
     // ========================================================
     // INITIAL STATES
     // ========================================================
@@ -196,12 +187,10 @@ EncoderWidget::EncoderWidget(QWidget *parent)
     updateButtonState();
 }
 
-
 EncoderWidget::~EncoderWidget()
 {
     delete ui;
 }
-
 
 // ============================================================
 // ENCODER NAME
@@ -214,12 +203,10 @@ void EncoderWidget::setEncoderName(const QString &name)
     ui->lineEditEncoderName->setText(name);
 }
 
-
 QString EncoderWidget::encoderName() const
 {
     return ui->lineEditEncoderName->text();
 }
-
 
 // ============================================================
 // MIDI CONFIGURATION
@@ -232,7 +219,6 @@ void EncoderWidget::setMidiChannel(int channel)
     ui->spinMidiChannel->setValue(channel);
 }
 
-
 void EncoderWidget::setMidiNote(std::optional<uint8_t> note)
 {
     QSignalBlocker blocker(ui->spinMidiNote);
@@ -241,7 +227,6 @@ void EncoderWidget::setMidiNote(std::optional<uint8_t> note)
         note.has_value() ? static_cast<int>(*note) : -1
         );
 }
-
 
 void EncoderWidget::setMidiCCRange(int minValue, int maxValue)
 {
@@ -262,12 +247,10 @@ void EncoderWidget::setMidiCCRange(int minValue, int maxValue)
     ui->spinMaximum->setMinimum(minValue);
 }
 
-
 int EncoderWidget::midiChannel() const
 {
     return ui->spinMidiChannel->value();
 }
-
 
 std::optional<uint8_t> EncoderWidget::midiNote() const
 {
@@ -279,18 +262,15 @@ std::optional<uint8_t> EncoderWidget::midiNote() const
     return static_cast<uint8_t>(note);
 }
 
-
 int EncoderWidget::minMidiCCValue() const
 {
     return ui->spinMinimum->value();
 }
 
-
 int EncoderWidget::maxMidiCCValue() const
 {
     return ui->spinMaximum->value();
 }
-
 
 // ============================================================
 // BANK LED COLOR ENABLE / DISABLE
@@ -305,7 +285,6 @@ void EncoderWidget::setBankLedColorEnabled(bool enabled)
     updateColorPreview();
 }
 
-
 // ============================================================
 // BANK LED COLOR
 // ============================================================
@@ -319,7 +298,6 @@ void EncoderWidget::setBankLedColor(const QColor &color)
 
     updateColorPreview();
 }
-
 
 // ============================================================
 // INDIVIDUAL LED COLOR ENABLE / DISABLE
@@ -338,12 +316,10 @@ void EncoderWidget::setIndividualLedColorEnabled(bool enabled)
     updateColorPreview();
 }
 
-
 bool EncoderWidget::individualLedColorEnabled() const
 {
     return ui->checkLedColor->isChecked();
 }
-
 
 // ============================================================
 // INDIVIDUAL LED COLOR
@@ -359,12 +335,10 @@ void EncoderWidget::setLedColor(const QColor &color)
     updateColorPreview();
 }
 
-
 QColor EncoderWidget::ledColor() const
 {
     return currentColor;
 }
-
 
 // ============================================================
 // UPDATE LED COLOR STATE
@@ -383,7 +357,6 @@ void EncoderWidget::updateLedColorState()
         ui->checkLedColor->isChecked()
         );
 }
-
 
 // ============================================================
 // UPDATE COLOR PREVIEW
@@ -414,7 +387,6 @@ void EncoderWidget::updateColorPreview()
         );
 }
 
-
 // ============================================================
 // CHOOSE INDIVIDUAL LED COLOR
 // ============================================================
@@ -437,7 +409,6 @@ void EncoderWidget::chooseLedColor()
     }
 }
 
-
 // ============================================================
 // ENCODER BUTTON STATE
 // ============================================================
@@ -450,7 +421,6 @@ void EncoderWidget::updateButtonState()
     bool encoderReset =
         ui->comboButtonFunction->currentIndex() == 0;
 
-
     // FORCE MOMENTARY WHEN ENCODER RESET IS SELECTED
 
     if (encoderReset) {
@@ -459,7 +429,6 @@ void EncoderWidget::updateButtonState()
 
         ui->comboButtonMode->setCurrentIndex(0);
     }
-
 
     // ENABLE / DISABLE BUTTON CONFIGURATION
 
@@ -484,7 +453,6 @@ void EncoderWidget::updateButtonState()
         );
 }
 
-
 // ============================================================
 // SET ENCODER BUTTON CONFIGURATION
 // ============================================================
@@ -498,16 +466,13 @@ void EncoderWidget::setButtonConfiguration(
     QSignalBlocker blockerFunction(ui->comboButtonFunction);
     QSignalBlocker blockerMode(ui->comboButtonMode);
 
-
     // BUTTON ACTIVATION
 
     ui->checkEncoderButtonActive->setChecked(config.active);
 
-
     // BUTTON NAME
 
     ui->lineEditButtonName->setText(config.name);
-
 
     // MIDI NOTE
 
@@ -516,7 +481,6 @@ void EncoderWidget::setButtonConfiguration(
             ? static_cast<int>(*config.midiNote)
             : -1
         );
-
 
     // FUNCTION
 
@@ -529,7 +493,6 @@ void EncoderWidget::setButtonConfiguration(
         ui->comboButtonFunction->setCurrentIndex(1);
     }
 
-
     // MODE
 
     if (config.mode == ButtonMode::ON_OFF) {
@@ -541,10 +504,8 @@ void EncoderWidget::setButtonConfiguration(
         ui->comboButtonMode->setCurrentIndex(0);
     }
 
-
     updateButtonState();
 }
-
 
 // ============================================================
 // GET ENCODER BUTTON CONFIGURATION
@@ -555,18 +516,15 @@ EncoderWidget::buttonConfiguration() const
 {
     ButtonConfiguration config;
 
-
     // BUTTON ACTIVATION
 
     config.active =
         ui->checkEncoderButtonActive->isChecked();
 
-
     // BUTTON NAME
 
     config.name =
         ui->lineEditButtonName->text().trimmed();
-
 
     // MIDI NOTE
 
@@ -576,7 +534,6 @@ EncoderWidget::buttonConfiguration() const
         config.midiNote = std::nullopt;
     else
         config.midiNote = static_cast<uint8_t>(note);
-
 
     // FUNCTION
 
@@ -589,7 +546,6 @@ EncoderWidget::buttonConfiguration() const
         config.function = ButtonFunction::NOTE;
     }
 
-
     // MODE
 
     if (ui->comboButtonMode->currentIndex() == 1) {
@@ -600,7 +556,6 @@ EncoderWidget::buttonConfiguration() const
 
         config.mode = ButtonMode::MOMENTARY;
     }
-
 
     return config;
 }

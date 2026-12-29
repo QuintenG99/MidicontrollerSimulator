@@ -29,7 +29,6 @@ public:
 
     ~DebugConfigurationViewer();
 
-
     // ========================================================
     // PRESET MANAGER DEBUG STATUS
     // ========================================================
@@ -44,16 +43,13 @@ public:
 
     void setPresetReceivedStatus(bool success);
 
-
 protected:
 
     bool eventFilter(QObject *watched, QEvent *event) override;
 
-
 private slots:
 
     void refreshConfiguration();
-
 
 private:
 
@@ -66,7 +62,6 @@ private:
     Ui::DebugConfigurationViewer *ui;
 
     QTimer *refreshTimer = nullptr;
-
 
     // ========================================================
     // CONFIGURATION DEBUG
@@ -95,7 +90,6 @@ private:
     void displayButton(uint8_t buttonNumber);
 
     void copySelectedItems();
-
 
     // ========================================================
     // PRESET MANAGER DEBUG

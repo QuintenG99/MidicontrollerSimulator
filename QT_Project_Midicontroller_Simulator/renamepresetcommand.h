@@ -21,7 +21,6 @@ private:
 
     QString newName;
 
-
 public:
 
     // Constructor
@@ -30,7 +29,6 @@ public:
         uint16_t presetID,
         const QString& newName
         );
-
 
     // Execute command
     bool execute() override;

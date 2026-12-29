@@ -39,7 +39,6 @@ Config::Config(const IDManager& idManager)
     }
 }
 
-
 // ============================================================
 // INTERNAL ACCESS
 // ============================================================
@@ -52,7 +51,6 @@ BankConfig* Config::getMutableBank(uint8_t bankNumber)
     return &banks[bankNumber - 1];
 }
 
-
 EncoderConfig* Config::getMutableEncoder(uint8_t bankNumber,
                                          uint8_t position)
 {
@@ -63,7 +61,6 @@ EncoderConfig* Config::getMutableEncoder(uint8_t bankNumber,
 
     return &bank->encoders[position - 1];
 }
-
 
 EncoderButtonConfig* Config::getMutableEncoderButton(uint8_t bankNumber,
                                                      uint8_t position)
@@ -76,7 +73,6 @@ EncoderButtonConfig* Config::getMutableEncoderButton(uint8_t bankNumber,
     return &encoder->button;
 }
 
-
 ButtonConfig* Config::getMutableButton(uint8_t buttonNumber)
 {
     if (buttonNumber < 65 || buttonNumber > 73)
@@ -84,7 +80,6 @@ ButtonConfig* Config::getMutableButton(uint8_t buttonNumber)
 
     return &buttons[buttonNumber - 65];
 }
-
 
 // ============================================================
 // BANK COUNT
@@ -118,12 +113,10 @@ bool Config::setBankCount(uint8_t count)
     return true;
 }
 
-
 uint8_t Config::getBankCount() const
 {
     return bankCount;
 }
-
 
 // ============================================================
 // BANK ACCESS
@@ -136,7 +129,6 @@ const BankConfig* Config::getBank(uint8_t bankNumber) const
 
     return &banks[bankNumber - 1];
 }
-
 
 // ============================================================
 // BANK NAME
@@ -155,7 +147,6 @@ bool Config::setBankName(uint8_t bankNumber,
     return true;
 }
 
-
 // ============================================================
 // BANK LED COLOR
 // ============================================================
@@ -173,7 +164,6 @@ bool Config::setBankLedColor(uint8_t bankNumber,
     return true;
 }
 
-
 // ============================================================
 // ENCODER ACCESS
 // ============================================================
@@ -188,7 +178,6 @@ const EncoderConfig* Config::getEncoder(uint8_t bankNumber,
 
     return &bank->encoders[position - 1];
 }
-
 
 // ============================================================
 // ENCODER ACTIVATION
@@ -208,7 +197,6 @@ bool Config::setEncoderActive(uint8_t bankNumber,
     return true;
 }
 
-
 bool Config::isEncoderActive(uint8_t bankNumber,
                              uint8_t position) const
 {
@@ -219,7 +207,6 @@ bool Config::isEncoderActive(uint8_t bankNumber,
 
     return bank->activeEncoders[position - 1];
 }
-
 
 // ============================================================
 // ENCODER NAME
@@ -238,7 +225,6 @@ bool Config::setEncoderName(uint8_t bankNumber,
 
     return true;
 }
-
 
 // ============================================================
 // ENCODER MIDI CHANNEL
@@ -261,7 +247,6 @@ bool Config::setEncoderMidiChannel(uint8_t bankNumber,
     return true;
 }
 
-
 // ============================================================
 // ENCODER MIDI NOTE
 // ============================================================
@@ -282,7 +267,6 @@ bool Config::setEncoderMidiNote(uint8_t bankNumber,
 
     return true;
 }
-
 
 // ============================================================
 // ENCODER MIDI CC RANGE
@@ -307,7 +291,6 @@ bool Config::setEncoderMidiCCRange(uint8_t bankNumber,
     return true;
 }
 
-
 // ============================================================
 // ENCODER LED COLOR
 // ============================================================
@@ -326,7 +309,6 @@ bool Config::setEncoderLedColor(uint8_t bankNumber,
     return true;
 }
 
-
 // ============================================================
 // ENCODER BUTTON ACCESS
 // ============================================================
@@ -341,7 +323,6 @@ const EncoderButtonConfig* Config::getEncoderButton(uint8_t bankNumber,
 
     return &encoder->button;
 }
-
 
 // ============================================================
 // ENCODER BUTTON ACTIVATION
@@ -361,7 +342,6 @@ bool Config::setEncoderButtonActive(uint8_t bankNumber,
     return true;
 }
 
-
 bool Config::isEncoderButtonActive(uint8_t bankNumber,
                                    uint8_t position) const
 {
@@ -372,7 +352,6 @@ bool Config::isEncoderButtonActive(uint8_t bankNumber,
 
     return button->active;
 }
-
 
 // ============================================================
 // ENCODER BUTTON NAME
@@ -391,7 +370,6 @@ bool Config::setEncoderButtonName(uint8_t bankNumber,
 
     return true;
 }
-
 
 // ============================================================
 // ENCODER BUTTON MIDI NOTE
@@ -413,7 +391,6 @@ bool Config::setEncoderButtonMidiNote(uint8_t bankNumber,
 
     return true;
 }
-
 
 // ============================================================
 // ENCODER BUTTON FUNCTION
@@ -437,7 +414,6 @@ bool Config::setEncoderButtonFunction(uint8_t bankNumber,
     return true;
 }
 
-
 // ============================================================
 // ENCODER BUTTON MODE
 // ============================================================
@@ -460,7 +436,6 @@ bool Config::setEncoderButtonMode(uint8_t bankNumber,
     return true;
 }
 
-
 // ============================================================
 // GENERAL BUTTON ACCESS
 // ============================================================
@@ -472,7 +447,6 @@ const ButtonConfig* Config::getButton(uint8_t buttonNumber) const
 
     return &buttons[buttonNumber - 65];
 }
-
 
 // ============================================================
 // GENERAL BUTTON ACTIVE
@@ -491,7 +465,6 @@ bool Config::setButtonActive(uint8_t buttonNumber,
     return true;
 }
 
-
 // ============================================================
 // GENERAL BUTTON NAME
 // ============================================================
@@ -508,7 +481,6 @@ bool Config::setButtonName(uint8_t buttonNumber,
 
     return true;
 }
-
 
 // ============================================================
 // GENERAL BUTTON MIDI CHANNEL
@@ -533,7 +505,6 @@ bool Config::setButtonMidiChannel(uint8_t buttonNumber,
     return true;
 }
 
-
 // ============================================================
 // GENERAL BUTTON MIDI NOTE
 // ============================================================
@@ -553,7 +524,6 @@ bool Config::setButtonMidiNote(uint8_t buttonNumber,
 
     return true;
 }
-
 
 // ============================================================
 // GENERAL BUTTON FUNCTION
@@ -585,7 +555,6 @@ bool Config::setButtonFunction(uint8_t buttonNumber,
     return true;
 }
 
-
 // ============================================================
 // GENERAL BUTTON MODE
 // ============================================================
@@ -607,7 +576,6 @@ bool Config::setButtonMode(uint8_t buttonNumber,
     return true;
 }
 
-
 // ============================================================
 // GENERAL BUTTON TARGET BANK
 // ============================================================
@@ -628,7 +596,6 @@ bool Config::setButtonTargetBank(uint8_t buttonNumber,
 
     return true;
 }
-
 
 // ============================================================
 // MULTIFUNCTIONAL BUTTON: RESET CURRENT BANK
@@ -652,7 +619,6 @@ bool Config::setButtonResetCurrentBank(bool enabled)
     return true;
 }
 
-
 // ============================================================
 // MULTIFUNCTIONAL BUTTON: RESET ALL BANKS
 // ============================================================
@@ -674,7 +640,6 @@ bool Config::setButtonResetAllBanks(bool enabled)
 
     return true;
 }
-
 
 // ============================================================
 // MULTIFUNCTIONAL BUTTON: RESET SELECTED BANKS

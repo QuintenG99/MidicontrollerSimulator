@@ -136,7 +136,6 @@ void ConfigurationEditor::setupBankConfiguration()
     bankTabs->hide();
 }
 
-
 // ============================================================
 // SETUP ENCODER CONFIGURATION
 // ============================================================
@@ -146,7 +145,6 @@ void ConfigurationEditor::setupEncoderConfiguration()
     encoderBankTabs->hide();
 }
 
-
 // ============================================================
 // SETUP BUTTON CONFIGURATION
 // ============================================================
@@ -155,7 +153,6 @@ void ConfigurationEditor::setupButtonConfiguration()
 {
     connectButtonConfiguration();
 }
-
 
 // ============================================================
 // SETUP BANK COUNT SELECTION
@@ -231,7 +228,6 @@ void ConfigurationEditor::setupBankCountSelection()
         });
 }
 
-
 // ============================================================
 // BUTTONS USING REMOVED BANKS
 // ============================================================
@@ -281,7 +277,6 @@ QStringList ConfigurationEditor::buttonsUsingRemovedBanks(
 
     return buttonNames;
 }
-
 
 // ============================================================
 // CREATE BANKS
@@ -441,7 +436,6 @@ void ConfigurationEditor::createBanks(int bankCount)
 
     encoderBankTabs->setCurrentIndex(0);
 }
-
 
 // ============================================================
 // SETUP ENCODERS FOR ONE BANK
@@ -603,7 +597,6 @@ void ConfigurationEditor::setupBankEncoders(
         });
 }
 
-
 // ============================================================
 // CONNECT BANK CONFIGURATION
 // ============================================================
@@ -692,7 +685,6 @@ void ConfigurationEditor::connectBankConfiguration(
                 );
         });
 }
-
 
 // ============================================================
 // CONNECT ENCODER CONFIGURATION
@@ -862,7 +854,6 @@ void ConfigurationEditor::connectEncoderConfiguration(
         });
 }
 
-
 // ============================================================
 // CONNECT BUTTON CONFIGURATION
 // ============================================================
@@ -997,7 +988,6 @@ void ConfigurationEditor::connectButtonConfiguration()
         });
 }
 
-
 // ============================================================
 // LOAD BANK CONFIGURATION
 // ============================================================
@@ -1049,7 +1039,6 @@ void ConfigurationEditor::loadBankConfiguration(
         bank->setBankLedColorEnabled(false);
     }
 }
-
 
 // ============================================================
 // LOAD ENCODER CONFIGURATION
@@ -1151,7 +1140,6 @@ void ConfigurationEditor::loadEncoderConfiguration(
         encoder->setButtonConfiguration(buttonConfig);
     }
 }
-
 
 // ============================================================
 // LOAD BUTTON CONFIGURATION
@@ -1258,7 +1246,6 @@ void ConfigurationEditor::loadButtonConfiguration()
         buttonConfig
         );
 }
-
 
 // ============================================================
 // UPDATE AVAILABLE BANK NAMES

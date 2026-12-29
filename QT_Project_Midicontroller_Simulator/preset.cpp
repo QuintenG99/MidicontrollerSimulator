@@ -31,7 +31,6 @@ QJsonValue optionalToJson(const std::optional<uint8_t>& value)
     return QJsonValue(static_cast<int>(*value));
 }
 
-
 bool jsonToOptionalUint8(const QJsonValue& value,
                          std::optional<uint8_t>& result)
 {
@@ -55,7 +54,6 @@ bool jsonToOptionalUint8(const QJsonValue& value,
     return true;
 }
 
-
 // ============================================================
 // COLOR SERIALIZATION
 // ============================================================
@@ -73,7 +71,6 @@ QJsonValue colorToJson(const std::optional<Color>& color)
 
     return object;
 }
-
 
 bool jsonToColor(const QJsonValue& value,
                  std::optional<Color>& color)
@@ -112,7 +109,6 @@ bool jsonToColor(const QJsonValue& value,
     return true;
 }
 
-
 // ============================================================
 // JSON VALUE VALIDATION
 // ============================================================
@@ -136,7 +132,6 @@ bool jsonToUint8(const QJsonValue& value, uint8_t& result)
     return true;
 }
 
-
 bool jsonToUint16(const QJsonValue& value, uint16_t& result)
 {
     if (!value.isDouble())
@@ -154,7 +149,6 @@ bool jsonToUint16(const QJsonValue& value, uint16_t& result)
     return true;
 }
 
-
 bool jsonToBool(const QJsonValue& value, bool& result)
 {
     if (!value.isBool())
@@ -164,7 +158,6 @@ bool jsonToBool(const QJsonValue& value, bool& result)
 
     return true;
 }
-
 
 // ============================================================
 // MIDI VALIDATION
@@ -182,7 +175,6 @@ void checkMidiNumber(const std::optional<uint8_t>& number, const std::string& ow
     }
 }
 
-
 void checkMidiChannel(uint8_t channel, const std::string& owner)
 {
     if (!isValidMidiChannel(channel))
@@ -194,13 +186,11 @@ void checkMidiChannel(uint8_t channel, const std::string& owner)
     }
 }
 
-
 std::string encoderText(uint8_t bank, uint8_t position)
 {
     return "Bank " + std::to_string(bank) +
            ", encoder " + std::to_string(position);
 }
-
 
 std::string buttonText(uint8_t buttonNumber)
 {
@@ -209,7 +199,6 @@ std::string buttonText(uint8_t buttonNumber)
 
     return "Button " + std::to_string(buttonNumber - 64);
 }
-
 
 // ============================================================
 // ENUM SERIALIZATION
@@ -231,7 +220,6 @@ bool jsonToButtonFunction(const QJsonValue& value,
     return true;
 }
 
-
 bool jsonToButtonMode(const QJsonValue& value,
                       ButtonMode& result)
 {
@@ -248,7 +236,6 @@ bool jsonToButtonMode(const QJsonValue& value,
     return true;
 }
 
-
 // ============================================================
 // ID VALIDATION
 // ============================================================
@@ -263,7 +250,6 @@ bool validateID(const QJsonValue& value,
 
     return receivedID == expectedID;
 }
-
 
 // ============================================================
 // ENCODER BUTTON SERIALIZATION
@@ -284,7 +270,6 @@ QJsonObject encoderButtonToJson(const EncoderButtonConfig& button)
 
     return object;
 }
-
 
 bool jsonToEncoderButton(const QJsonObject& object,
                          Config& config,
@@ -353,7 +338,6 @@ bool jsonToEncoderButton(const QJsonObject& object,
     return valid;
 }
 
-
 // ============================================================
 // ENCODER SERIALIZATION
 // ============================================================
@@ -377,7 +361,6 @@ QJsonObject encoderToJson(const EncoderConfig& encoder)
 
     return object;
 }
-
 
 bool jsonToEncoder(const QJsonObject& object,
                    Config& config,
@@ -458,7 +441,6 @@ bool jsonToEncoder(const QJsonObject& object,
         );
 }
 
-
 // ============================================================
 // BANK SERIALIZATION
 // ============================================================
@@ -491,7 +473,6 @@ QJsonObject bankToJson(const BankConfig& bank)
 
     return object;
 }
-
 
 bool jsonToBank(const QJsonObject& object,
                 Config& config,
@@ -569,7 +550,6 @@ bool jsonToBank(const QJsonObject& object,
     return true;
 }
 
-
 // ============================================================
 // GENERAL BUTTON SERIALIZATION
 // ============================================================
@@ -607,7 +587,6 @@ QJsonObject buttonToJson(const ButtonConfig& button)
 
     return object;
 }
-
 
 bool jsonToButton(const QJsonObject& object,
                   Config& config,
@@ -746,7 +725,6 @@ bool jsonToButton(const QJsonObject& object,
 
 }
 
-
 // ============================================================
 // CONSTRUCTOR
 // ============================================================
@@ -757,7 +735,6 @@ Preset::Preset(const Config& config, const IDManager& idManager)
 {
 }
 
-
 // ============================================================
 // CONFIGURATION ACCESS
 // ============================================================
@@ -767,7 +744,6 @@ const Config& Preset::getConfiguration() const
     return configuration;
 }
 
-
 // ============================================================
 // LCD ACCESS
 // ============================================================
@@ -776,7 +752,6 @@ uint16_t Preset::getLcdID() const
 {
     return lcdID;
 }
-
 
 // ============================================================
 // JSON SERIALIZATION
@@ -796,7 +771,6 @@ QJsonObject Preset::toJson(uint16_t presetID,
 
     root["metadata"] = metadata;
 
-
     // Configuration
     QJsonObject configObject;
 
@@ -807,12 +781,10 @@ QJsonObject Preset::toJson(uint16_t presetID,
 
     configObject["lcd"] = lcdObject;
 
-
     // Bank count
     uint8_t bankCount = configuration.getBankCount();
 
     configObject["bankCount"] = static_cast<int>(bankCount);
-
 
     // Banks
     QJsonArray banks;
@@ -831,7 +803,6 @@ QJsonObject Preset::toJson(uint16_t presetID,
 
     configObject["banks"] = banks;
 
-
     // General buttons
     QJsonArray buttons;
 
@@ -849,7 +820,6 @@ QJsonObject Preset::toJson(uint16_t presetID,
 
     return root;
 }
-
 
 // ============================================================
 // JSON DESERIALIZATION
@@ -885,7 +855,6 @@ Preset Preset::fromJson(
     QJsonObject configObject =
         json["configuration"].toObject();
 
-
     // ========================================================
     // LCD VALIDATION
     // ========================================================
@@ -906,13 +875,11 @@ Preset Preset::fromJson(
     if (receivedLcdID != expectedLcdID)
         throw PresetException("The LCD has a wrong ID.");
 
-
     // ========================================================
     // CREATE CONFIGURATION
     // ========================================================
 
     Config config(idManager);
-
 
     // Bank count
     uint8_t bankCount;
@@ -925,7 +892,6 @@ Preset Preset::fromJson(
 
     if (!config.setBankCount(bankCount))
         throw PresetException("The number of banks is not valid.");
-
 
     // ========================================================
     // BANKS
@@ -953,7 +919,6 @@ Preset Preset::fromJson(
             throw PresetException("Bank " + std::to_string(i + 1) + " contains invalid settings.");
     }
 
-
     // ========================================================
     // GENERAL BUTTONS
     // ========================================================
@@ -978,7 +943,6 @@ Preset Preset::fromJson(
             throw PresetException(buttonText(i + 65) + " contains invalid settings.");
     }
 
-
     // ========================================================
     // RETURN METADATA
     // ========================================================
@@ -989,10 +953,8 @@ Preset Preset::fromJson(
     if (presetName != nullptr)
         *presetName = receivedName;
 
-
     return Preset(config, idManager);
 }
-
 
 // ============================================================
 // SAVE TO FILE
@@ -1024,7 +986,6 @@ bool Preset::saveToFile(const QString& filePath,
 
     return bytesWritten >= 0;
 }
-
 
 // ============================================================
 // LOAD FROM FILE

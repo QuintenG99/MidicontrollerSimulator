@@ -26,7 +26,6 @@ struct PresetInfo
     QString filePath;
 };
 
-
 // ============================================================
 // PRESET MANAGER
 // ============================================================
@@ -50,7 +49,6 @@ private:
     // Why some files could not be loaded
     QStringList loadErrors;
 
-
     // ========================================================
     // PRIVATE FUNCTIONS
     // ========================================================
@@ -58,7 +56,6 @@ private:
     QString generateFilePath(uint16_t id) const;
 
     uint16_t generateFreeID() const;
-
 
 public:
 
@@ -75,13 +72,11 @@ public:
         const QString& presetDirectory = "Presets"
         );
 
-
     // ========================================================
     // INITIALIZATION
     // ========================================================
 
     bool initialize();
-
 
     // ========================================================
     // PRESET MANAGEMENT
@@ -93,14 +88,12 @@ public:
 
     bool renamePreset(uint16_t id, const QString& newName);
 
-
     // ========================================================
     // PRESET LOADING
     // ========================================================
 
     // Empty when the ID does not exist, throws a PresetException when the file is damaged
     std::optional<Preset> loadPreset(uint16_t id) const;
-
 
     // ========================================================
     // PRESET INFORMATION
@@ -115,7 +108,6 @@ public:
     bool presetExists(uint16_t id) const;
 
     uint16_t getNextFreeID() const;
-
 
     // ========================================================
     // DIRECTORY

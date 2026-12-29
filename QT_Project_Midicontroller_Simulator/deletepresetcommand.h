@@ -18,7 +18,6 @@ private:
 
     uint16_t presetID;
 
-
 public:
 
     // Constructor
@@ -26,7 +25,6 @@ public:
         PresetManager& presetManager,
         uint16_t presetID
         );
-
 
     // Execute command
     bool execute() override;

@@ -42,7 +42,6 @@ private:
 
     Configuration::Config &config;
 
-
     // ========================================================
     // GUI
     // ========================================================
@@ -56,7 +55,6 @@ private:
 
     QLabel *encoderLabel = nullptr;
     QLabel *buttonLabel = nullptr;
-
 
     // ========================================================
     // SETUP
@@ -77,7 +75,6 @@ private:
         QTabWidget *encoderTabs,
         int bankNumber
         );
-
 
     // ========================================================
     // CONFIGURATION SYNCHRONIZATION
@@ -108,7 +105,6 @@ private:
         );
 
     void loadButtonConfiguration();
-
 
     // ========================================================
     // BANK MANAGEMENT

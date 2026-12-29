@@ -21,7 +21,6 @@ public:
     explicit BankWidget(QWidget *parent = nullptr);
     ~BankWidget();
 
-
     // ========================================================
     // BANK NAME
     // ========================================================
@@ -29,14 +28,12 @@ public:
     void setBankName(const QString &name);
     QString bankName() const;
 
-
     // ========================================================
     // ACTIVE ENCODERS
     // ========================================================
 
     void setActiveEncoders(const QList<int> &encoders);
     QList<int> activeEncoders() const;
-
 
     // ========================================================
     // BANK LED COLOR
@@ -48,7 +45,6 @@ public:
     bool bankLedColorEnabled() const;
     QColor bankLedColor() const;
 
-
 signals:
 
     // ========================================================
@@ -57,13 +53,11 @@ signals:
 
     void bankNameChanged(const QString &name);
 
-
     // ========================================================
     // ACTIVE ENCODERS
     // ========================================================
 
     void activeEncodersChanged(const QList<int> &encoders);
-
 
     // ========================================================
     // BANK LED COLOR
@@ -71,7 +65,6 @@ signals:
 
     void bankLedColorEnabledChanged(bool enabled);
     void bankLedColorChanged(const QColor &color);
-
 
 private:
 

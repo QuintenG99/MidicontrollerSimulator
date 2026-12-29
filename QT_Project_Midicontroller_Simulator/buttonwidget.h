@@ -31,7 +31,6 @@ public:
     explicit ButtonWidget(QWidget *parent = nullptr);
     ~ButtonWidget();
 
-
     // ========================================================
     // BUTTON CONFIGURATION
     // ========================================================
@@ -58,7 +57,6 @@ public:
         QList<int> resetBanks;
     };
 
-
     // ========================================================
     // SET BUTTON CONFIGURATION
     // ========================================================
@@ -72,7 +70,6 @@ public:
         const ButtonConfiguration &config
         );
 
-
     // ========================================================
     // GET BUTTON CONFIGURATION
     // ========================================================
@@ -80,7 +77,6 @@ public:
     ButtonConfiguration buttonConfiguration(int buttonNumber) const;
 
     ButtonConfiguration multifunctionalButtonConfiguration() const;
-
 
     // ========================================================
     // ACTIVE BUTTONS
@@ -92,13 +88,11 @@ public:
 
     QList<int> activeButtons() const;
 
-
     // ========================================================
     // AVAILABLE BANKS
     // ========================================================
 
     void setAvailableBanks(const QStringList &bankNames);
-
 
 signals:
 
@@ -110,7 +104,6 @@ signals:
 
     void multifunctionalConfigurationChanged();
 
-
     // ========================================================
     // BUTTON ACTIVATION
     // ========================================================
@@ -119,11 +112,9 @@ signals:
 
     void multifunctionalActiveChanged(bool active);
 
-
 private:
 
     Ui::ButtonWidget *ui;
-
 
     // ========================================================
     // BUTTON SELECTION
@@ -138,7 +129,6 @@ private:
 
     void updateMultifunctionalActiveState(bool active);
 
-
     // ========================================================
     // BUTTON NAME MANAGEMENT
     // ========================================================
@@ -149,7 +139,6 @@ private:
 
     void updateMultifunctionalTabName();
 
-
     // ========================================================
     // BUTTON STATE MANAGEMENT
     // ========================================================
@@ -158,7 +147,6 @@ private:
 
     void updateMultifunctionalButtonState();
 
-
     // ========================================================
     // BUTTON CONNECTIONS
     // ========================================================
@@ -166,7 +154,6 @@ private:
     void setupButtonConnections();
 
     void setupMultifunctionalButtonConnections();
-
 
     // ========================================================
     // BANK RESET CONFIGURATION
@@ -180,7 +167,6 @@ private:
 
     void updateBankResetBanks();
 
-
     // ========================================================
     // BANK RESET VARIABLES
     // ========================================================
@@ -193,14 +179,12 @@ private:
 
     QList<QCheckBox*> bankResetCheckboxes;
 
-
     // ========================================================
     // MIDI CHANNELS
     // ========================================================
 
     // Index 0 to 7: regular buttons, index 8: multifunctional button
     std::array<QSpinBox*, 9> midiChannelSpins{};
-
 
     // ========================================================
     // CONFIGURATION RETRIEVAL

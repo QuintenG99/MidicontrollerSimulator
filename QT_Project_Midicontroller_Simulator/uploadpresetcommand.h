@@ -23,7 +23,6 @@ private:
 
     std::function<void(const QJsonObject&)> uploadHandler;
 
-
 public:
 
     // Constructor
@@ -32,7 +31,6 @@ public:
         uint16_t presetID,
         std::function<void(const QJsonObject&)> uploadHandler
         );
-
 
     // Execute command
     bool execute() override;

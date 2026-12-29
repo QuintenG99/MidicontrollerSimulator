@@ -35,7 +35,6 @@ Sim_ControllerWidget::Sim_ControllerWidget(
     refreshFromController();
 }
 
-
 // ============================================================
 // DESTRUCTOR
 // ============================================================
@@ -49,7 +48,6 @@ Sim_ControllerWidget::~Sim_ControllerWidget()
 
     delete ui;
 }
-
 
 // ============================================================
 // CLEAR VISUALISATION
@@ -77,7 +75,6 @@ void Sim_ControllerWidget::clearVisualisation()
     }
 }
 
-
 // ============================================================
 // REFRESH VISUALISATION
 // ============================================================
@@ -90,7 +87,6 @@ void Sim_ControllerWidget::refreshFromController()
     // Rebuild visual widgets from the central controller
     setupComponents();
 }
-
 
 // ============================================================
 // SETUP COMPONENTS
@@ -116,7 +112,6 @@ void Sim_ControllerWidget::setupComponents()
 
         ui->lcdLayout->addWidget(lcdWidget);
     }
-
 
     // ========================================================
     // BUTTONS
@@ -150,7 +145,6 @@ void Sim_ControllerWidget::setupComponents()
         connectButton(buttonWidgets[0], *multifunctionButton, "Multifunctional");
     }
 
-
     // Eight metallic buttons
 
     for (uint8_t i = 1; i < buttonWidgets.size(); ++i)
@@ -181,7 +175,6 @@ void Sim_ControllerWidget::setupComponents()
 
         connectButton(buttonWidgets[i], *button, QString("Button %1").arg(i));
     }
-
 
     // ========================================================
     // ENCODERS
@@ -224,7 +217,6 @@ void Sim_ControllerWidget::setupComponents()
     showBankName();
 }
 
-
 // ============================================================
 // RESIZE
 // ============================================================
@@ -242,7 +234,6 @@ void Sim_ControllerWidget::resizeEvent(QResizeEvent* event)
 
     ui->controllerFrame->setGeometry(panel);
 }
-
 
 // ============================================================
 // BUTTON MESSAGES
@@ -282,7 +273,6 @@ void Sim_ControllerWidget::connectButton(
         );
 }
 
-
 QString Sim_ControllerWidget::getButtonName(
     const Sim_Button& button,
     const QString& defaultName
@@ -296,7 +286,6 @@ QString Sim_ControllerWidget::getButtonName(
     return QString::fromStdString(button.getName());
 }
 
-
 void Sim_ControllerWidget::sendNoteOff(Sim_Button& button, const QString& name)
 {
     const std::optional<MidiMessage> message = button.stopNote();
@@ -308,7 +297,6 @@ void Sim_ControllerWidget::sendNoteOff(Sim_Button& button, const QString& name)
         emit midiMessageCreated(name, *message);
     }
 }
-
 
 void Sim_ControllerWidget::stopNotes()
 {
@@ -345,7 +333,6 @@ void Sim_ControllerWidget::stopNotes()
     }
 }
 
-
 // ============================================================
 // BANK FUNCTIONS
 // ============================================================
@@ -377,7 +364,6 @@ void Sim_ControllerWidget::runBankFunction(const Sim_Button& button)
         }
     }
 }
-
 
 // Set the encoders to their lowest value. A second press directly after it restores them.
 void Sim_ControllerWidget::resetBanks(const Sim_Button& button)
@@ -424,14 +410,12 @@ void Sim_ControllerWidget::resetBanks(const Sim_Button& button)
     }
 }
 
-
 void Sim_ControllerWidget::endUndo()
 {
     controller.forgetSavedBanks();
 
     showResetText("");
 }
-
 
 Sim_ControllerWidget::EncoderValues Sim_ControllerWidget::getEncoderValues() const
 {
@@ -453,7 +437,6 @@ Sim_ControllerWidget::EncoderValues Sim_ControllerWidget::getEncoderValues() con
 
     return values;
 }
-
 
 bool Sim_ControllerWidget::sendChangedValues(const EncoderValues& oldValues)
 {
@@ -489,7 +472,6 @@ bool Sim_ControllerWidget::sendChangedValues(const EncoderValues& oldValues)
     return changed;
 }
 
-
 // The third LCD line tells what the last Bank Reset did
 void Sim_ControllerWidget::showResetText(const std::string& text)
 {
@@ -504,7 +486,6 @@ void Sim_ControllerWidget::showResetText(const std::string& text)
 
     lcdWidget->refresh();
 }
-
 
 // Show the current bank on the first LCD line
 void Sim_ControllerWidget::showBankName()
@@ -531,7 +512,6 @@ void Sim_ControllerWidget::showBankName()
     lcdWidget->refresh();
 }
 
-
 // Show on the last LCD line whether an On/Off button is on
 void Sim_ControllerWidget::showButtonStatus(
     const Sim_Button& button,
@@ -554,7 +534,6 @@ void Sim_ControllerWidget::showButtonStatus(
     lcdWidget->refresh();
 }
 
-
 // ============================================================
 // GETTERS
 // ============================================================
@@ -566,7 +545,6 @@ uint16_t Sim_ControllerWidget::getLcdID() const
         1
         );
 }
-
 
 uint16_t Sim_ControllerWidget::getBankID() const
 {

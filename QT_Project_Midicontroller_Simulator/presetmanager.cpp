@@ -26,7 +26,6 @@ PresetManager::PresetManager(
     initialize();
 }
 
-
 // ============================================================
 // INITIALIZATION
 // ============================================================
@@ -125,7 +124,6 @@ bool PresetManager::initialize()
     return true;
 }
 
-
 // ============================================================
 // FILE PATH GENERATION
 // ============================================================
@@ -137,7 +135,6 @@ QString PresetManager::generateFilePath(uint16_t id) const
 
     return QDir(presetDirectory).filePath(fileName);
 }
-
 
 // ============================================================
 // FREE ID GENERATION
@@ -160,12 +157,10 @@ uint16_t PresetManager::generateFreeID() const
     return 0;
 }
 
-
 uint16_t PresetManager::getNextFreeID() const
 {
     return generateFreeID();
 }
-
 
 // ============================================================
 // SAVE PRESET
@@ -208,7 +203,6 @@ bool PresetManager::savePreset(const QString& name)
     return true;
 }
 
-
 // ============================================================
 // DELETE PRESET
 // ============================================================
@@ -229,7 +223,6 @@ bool PresetManager::deletePreset(uint16_t id)
 
     return true;
 }
-
 
 // ============================================================
 // RENAME PRESET
@@ -269,7 +262,6 @@ bool PresetManager::renamePreset(
     return true;
 }
 
-
 // ============================================================
 // LOAD PRESET
 // ============================================================
@@ -287,7 +279,6 @@ std::optional<Preset> PresetManager::loadPreset(uint16_t id) const
         );
 }
 
-
 // ============================================================
 // PRESET INFORMATION
 // ============================================================
@@ -304,7 +295,6 @@ std::vector<PresetInfo> PresetManager::getPresets() const
     return result;
 }
 
-
 std::optional<PresetInfo> PresetManager::getPresetInfo(uint16_t id) const
 {
     auto iterator = presets.find(id);
@@ -315,18 +305,15 @@ std::optional<PresetInfo> PresetManager::getPresetInfo(uint16_t id) const
     return iterator->second;
 }
 
-
 const QStringList& PresetManager::getLoadErrors() const
 {
     return loadErrors;
 }
 
-
 bool PresetManager::presetExists(uint16_t id) const
 {
     return presets.find(id) != presets.end();
 }
-
 
 // ============================================================
 // DIRECTORY

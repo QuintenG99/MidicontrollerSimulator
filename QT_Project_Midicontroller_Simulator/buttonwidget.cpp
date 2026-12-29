@@ -38,7 +38,6 @@ static std::optional<uint8_t> midiNoteFromSpinBox(
     return static_cast<uint8_t>(note);
 }
 
-
 static int midiNoteToSpinBox(
     const std::optional<uint8_t> &note)
 {
@@ -48,7 +47,6 @@ static int midiNoteToSpinBox(
 
     return static_cast<int>(*note);
 }
-
 
 // ============================================================
 // CONSTRUCTOR
@@ -85,7 +83,6 @@ ButtonWidget::ButtonWidget(QWidget *parent)
     ui->spinMidiNoteMulti->setSpecialValueText("None");
     ui->spinMidiNoteMulti->setValue(-1);
 
-
     // ========================================================
     // INITIALIZATION
     // ========================================================
@@ -109,7 +106,6 @@ ButtonWidget::ButtonWidget(QWidget *parent)
     updateMultifunctionalButtonState();
 }
 
-
 // ============================================================
 // DESTRUCTOR
 // ============================================================
@@ -118,7 +114,6 @@ ButtonWidget::~ButtonWidget()
 {
     delete ui;
 }
-
 
 // ============================================================
 // MIDI CHANNELS
@@ -165,7 +160,6 @@ void ButtonWidget::setupMidiChannels()
     }
 }
 
-
 // ============================================================
 // BUTTON SELECTION
 // ============================================================
@@ -206,7 +200,6 @@ void ButtonWidget::setupButtonSelection()
 
     updateButtonTabs();
 }
-
 
 // ============================================================
 // UPDATE BUTTON TABS
@@ -295,7 +288,6 @@ void ButtonWidget::updateButtonTabs()
     }
 }
 
-
 // ============================================================
 // UPDATE REGULAR BUTTON ACTIVATION
 // ============================================================
@@ -311,7 +303,6 @@ void ButtonWidget::updateButtonActiveState(
     emit buttonConfigurationChanged(buttonNumber);
 }
 
-
 // ============================================================
 // UPDATE MULTIFUNCTIONAL BUTTON ACTIVATION
 // ============================================================
@@ -324,7 +315,6 @@ void ButtonWidget::updateMultifunctionalActiveState(bool active)
 
     emit multifunctionalConfigurationChanged();
 }
-
 
 // ============================================================
 // BUTTON NAME MANAGEMENT
@@ -369,7 +359,6 @@ void ButtonWidget::setupButtonNames()
     updateMultifunctionalTabName();
 }
 
-
 // ============================================================
 // UPDATE REGULAR BUTTON TAB NAME
 // ============================================================
@@ -404,7 +393,6 @@ void ButtonWidget::updateButtonTabName(int buttonNumber)
     }
 }
 
-
 // ============================================================
 // UPDATE MULTIFUNCTIONAL TAB NAME
 // ============================================================
@@ -427,7 +415,6 @@ void ButtonWidget::updateMultifunctionalTabName()
         ui->tabWidgetButtons->setTabText(tabIndex, name);
     }
 }
-
 
 // ============================================================
 // BUTTON CONNECTIONS
@@ -498,7 +485,6 @@ void ButtonWidget::setupButtonConnections()
     }
 }
 
-
 // ============================================================
 // MULTIFUNCTIONAL BUTTON CONNECTIONS
 // ============================================================
@@ -531,7 +517,6 @@ void ButtonWidget::setupMultifunctionalButtonConnections()
                 emit multifunctionalConfigurationChanged();
             });
 }
-
 
 // ============================================================
 // BUTTON STATE MANAGEMENT
@@ -590,7 +575,6 @@ void ButtonWidget::updateButtonState(int buttonNumber)
     }
 }
 
-
 // ============================================================
 // MULTIFUNCTIONAL BUTTON STATE
 // ============================================================
@@ -613,7 +597,6 @@ void ButtonWidget::updateMultifunctionalButtonState()
 
     updateBankResetVisibility();
 }
-
 
 // ============================================================
 // BANK RESET CONFIGURATION
@@ -715,7 +698,6 @@ void ButtonWidget::setupBankResetConfiguration()
     updateBankResetSelection();
 }
 
-
 // ============================================================
 // UPDATE BANK RESET VISIBILITY
 // ============================================================
@@ -734,7 +716,6 @@ void ButtonWidget::updateBankResetVisibility()
 
     groupBankReset->setVisible(bankReset);
 }
-
 
 // ============================================================
 // UPDATE BANK RESET SELECTION
@@ -761,7 +742,6 @@ void ButtonWidget::updateBankResetSelection()
         checkbox->setEnabled(!specialSelection);
     }
 }
-
 
 // ============================================================
 // UPDATE INDIVIDUAL BANK CHECKBOXES
@@ -850,7 +830,6 @@ void ButtonWidget::updateBankResetBanks()
     updateBankResetSelection();
 }
 
-
 // ============================================================
 // SET REGULAR BUTTON CONFIGURATION
 // ============================================================
@@ -902,23 +881,19 @@ void ButtonWidget::setButtonConfiguration(
         return;
     }
 
-
     // NAME
 
     nameEdit->setText(config.name);
 
-
     // MIDI CHANNEL
 
     midiChannelSpins[buttonNumber - 1]->setValue(config.midiChannel);
-
 
     // MIDI NOTE
 
     midiNoteSpin->setValue(
         midiNoteToSpinBox(config.midiNote)
         );
-
 
     // FUNCTION
 
@@ -928,7 +903,6 @@ void ButtonWidget::setButtonConfiguration(
         functionCombo->setCurrentIndex(0);
     }
 
-
     // MODE
 
     if (config.mode == ButtonMode::ON_OFF) {
@@ -936,7 +910,6 @@ void ButtonWidget::setButtonConfiguration(
     } else {
         modeCombo->setCurrentIndex(0);
     }
-
 
     // TARGET BANK
 
@@ -946,11 +919,9 @@ void ButtonWidget::setButtonConfiguration(
         bankCombo->setCurrentIndex(bankIndex);
     }
 
-
     // ACTIVE
 
     activeCheckbox->setChecked(config.active);
-
 
     // UPDATE VISUAL STATE
 
@@ -961,7 +932,6 @@ void ButtonWidget::setButtonConfiguration(
     updateButtonTabs();
 }
 
-
 // ============================================================
 // SET MULTIFUNCTIONAL BUTTON CONFIGURATION
 // ============================================================
@@ -971,23 +941,19 @@ void ButtonWidget::setMultifunctionalButtonConfiguration(
 {
     QSignalBlocker blocker(this);
 
-
     // NAME
 
     ui->lineEditButtonNameMulti->setText(config.name);
 
-
     // MIDI CHANNEL
 
     midiChannelSpins[8]->setValue(config.midiChannel);
-
 
     // MIDI NOTE
 
     ui->spinMidiNoteMulti->setValue(
         midiNoteToSpinBox(config.midiNote)
         );
-
 
     // FUNCTION
 
@@ -997,7 +963,6 @@ void ButtonWidget::setMultifunctionalButtonConfiguration(
         ui->comboFunctionMulti->setCurrentIndex(0);
     }
 
-
     // MODE
 
     if (config.mode == ButtonMode::ON_OFF) {
@@ -1006,11 +971,9 @@ void ButtonWidget::setMultifunctionalButtonConfiguration(
         ui->comboModeMulti->setCurrentIndex(0);
     }
 
-
     // ACTIVE
 
     ui->checkMultifunctional->setChecked(config.active);
-
 
     // RESET CURRENT BANK
 
@@ -1018,13 +981,11 @@ void ButtonWidget::setMultifunctionalButtonConfiguration(
         config.resetCurrentBank
         );
 
-
     // RESET ALL BANKS
 
     checkResetAllBanks->setChecked(
         config.resetAllBanks
         );
-
 
     // RESET INDIVIDUAL BANKS
 
@@ -1038,7 +999,6 @@ void ButtonWidget::setMultifunctionalButtonConfiguration(
             );
     }
 
-
     // UPDATE VISUAL STATE
 
     updateBankResetSelection();
@@ -1049,7 +1009,6 @@ void ButtonWidget::setMultifunctionalButtonConfiguration(
 
     updateButtonTabs();
 }
-
 
 // ============================================================
 // CONFIGURATION RETRIEVAL
@@ -1123,7 +1082,6 @@ ButtonWidget::getButtonConfiguration(int buttonNumber) const
     return config;
 }
 
-
 // ============================================================
 // MULTIFUNCTIONAL CONFIGURATION
 // ============================================================
@@ -1176,7 +1134,6 @@ ButtonWidget::getMultifunctionalConfiguration() const
     return config;
 }
 
-
 // ============================================================
 // PUBLIC CONFIGURATION GETTERS
 // ============================================================
@@ -1191,13 +1148,11 @@ ButtonWidget::buttonConfiguration(int buttonNumber) const
     return getButtonConfiguration(buttonNumber);
 }
 
-
 ButtonWidget::ButtonConfiguration
 ButtonWidget::multifunctionalButtonConfiguration() const
 {
     return getMultifunctionalConfiguration();
 }
-
 
 // ============================================================
 // ACTIVE BUTTON GETTERS
@@ -1217,12 +1172,10 @@ bool ButtonWidget::isButtonActive(int buttonNumber) const
     return checkbox && checkbox->isChecked();
 }
 
-
 bool ButtonWidget::isMultifunctionalActive() const
 {
     return ui->checkMultifunctional->isChecked();
 }
-
 
 QList<int> ButtonWidget::activeButtons() const
 {
@@ -1238,7 +1191,6 @@ QList<int> ButtonWidget::activeButtons() const
     return buttons;
 }
 
-
 // ============================================================
 // AVAILABLE BANKS
 // ============================================================
@@ -1246,7 +1198,6 @@ QList<int> ButtonWidget::activeButtons() const
 void ButtonWidget::setAvailableBanks(const QStringList &bankNames)
 {
     availableBankNames = bankNames;
-
 
     // UPDATE REGULAR BUTTON BANK COMBOBOXES
 
@@ -1291,11 +1242,9 @@ void ButtonWidget::setAvailableBanks(const QStringList &bankNames)
         bankCombo->setCurrentIndex(newIndex);
     }
 
-
     // UPDATE BANK RESET CHECKBOXES
 
     updateBankResetBanks();
-
 
     // NOTIFY CONFIGURATION CHANGES
 

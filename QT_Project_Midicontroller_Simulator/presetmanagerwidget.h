@@ -36,7 +36,6 @@ private:
 
     std::function<void(const QJsonObject&)> uploadHandler;
 
-
     // ========================================================
     // PRIVATE FUNCTIONS
     // ========================================================
@@ -44,7 +43,6 @@ private:
     std::optional<uint16_t> getSelectedPresetID() const;
 
     void updateButtonStates();
-
 
     // ========================================================
     // BUTTON FUNCTIONS
@@ -55,7 +53,6 @@ private:
     void deleteSelectedPreset();
 
     void uploadSelectedPreset();
-
 
 public:
 
@@ -71,13 +68,11 @@ public:
 
     ~PresetManagerWidget();
 
-
     // ========================================================
     // PRESET LIST
     // ========================================================
 
     void refreshPresets();
-
 
     // ========================================================
     // COMMANDS
@@ -89,7 +84,6 @@ public:
         const QString& errorTitle,
         const QString& errorText
         );
-
 
 signals:
 

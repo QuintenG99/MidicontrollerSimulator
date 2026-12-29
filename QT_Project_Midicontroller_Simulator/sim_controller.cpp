@@ -23,7 +23,6 @@ Sim_Controller::Sim_Controller(const IDManager& idManager)
     rebuildButtons();
 }
 
-
 // ============================================================
 // CONFIGURATION
 // ============================================================
@@ -44,18 +43,15 @@ void Sim_Controller::loadConfiguration(
     rebuildButtons();
 }
 
-
 Config& Sim_Controller::getConfiguration()
 {
     return configuration;
 }
 
-
 const Config& Sim_Controller::getConfiguration() const
 {
     return configuration;
 }
-
 
 // ============================================================
 // BANK MANAGEMENT
@@ -95,18 +91,15 @@ void Sim_Controller::rebuildBanks()
     }
 }
 
-
 uint8_t Sim_Controller::getBankCount() const
 {
     return static_cast<uint8_t>(banks.size());
 }
 
-
 uint8_t Sim_Controller::getCurrentBankNumber() const
 {
     return currentBankNumber;
 }
-
 
 bool Sim_Controller::changeBank(uint8_t bankNumber)
 {
@@ -120,7 +113,6 @@ bool Sim_Controller::changeBank(uint8_t bankNumber)
     return true;
 }
 
-
 void Sim_Controller::saveBanks()
 {
     savedBanks.clear();
@@ -131,12 +123,10 @@ void Sim_Controller::saveBanks()
     }
 }
 
-
 void Sim_Controller::forgetSavedBanks()
 {
     savedBanks.clear();
 }
-
 
 bool Sim_Controller::restoreBanks()
 {
@@ -151,7 +141,6 @@ bool Sim_Controller::restoreBanks()
     return true;
 }
 
-
 Sim_Bank* Sim_Controller::getBank(uint8_t bankNumber)
 {
     if (bankNumber < 1 || bankNumber > banks.size())
@@ -162,7 +151,6 @@ Sim_Bank* Sim_Controller::getBank(uint8_t bankNumber)
     return banks[bankNumber - 1].get();
 }
 
-
 const Sim_Bank* Sim_Controller::getBank(uint8_t bankNumber) const
 {
     if (bankNumber < 1 || bankNumber > banks.size())
@@ -172,7 +160,6 @@ const Sim_Bank* Sim_Controller::getBank(uint8_t bankNumber) const
 
     return banks[bankNumber - 1].get();
 }
-
 
 // ============================================================
 // LCD MANAGEMENT
@@ -188,7 +175,6 @@ Sim_Lcd* Sim_Controller::getLcd()
     return &lcd.value();
 }
 
-
 const Sim_Lcd* Sim_Controller::getLcd() const
 {
     if (!lcd.has_value())
@@ -198,7 +184,6 @@ const Sim_Lcd* Sim_Controller::getLcd() const
 
     return &lcd.value();
 }
-
 
 // ============================================================
 // BUTTON MANAGEMENT
@@ -220,8 +205,6 @@ void Sim_Controller::rebuildButtons()
     }
 }
 
-
-
 Sim_Button* Sim_Controller::getButton(uint8_t buttonNumber)
 {
     if (buttonNumber < 1 || buttonNumber > buttons.size())
@@ -231,7 +214,6 @@ Sim_Button* Sim_Controller::getButton(uint8_t buttonNumber)
 
     return buttons[buttonNumber - 1].get();
 }
-
 
 const Sim_Button* Sim_Controller::getButton(uint8_t buttonNumber) const
 {

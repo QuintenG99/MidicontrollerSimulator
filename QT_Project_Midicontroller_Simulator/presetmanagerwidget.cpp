@@ -31,7 +31,6 @@ PresetManagerWidget::PresetManagerWidget(
 {
     ui->setupUi(this);
 
-
     // ========================================================
     // CONNECT BUTTONS
     // ========================================================
@@ -57,7 +56,6 @@ PresetManagerWidget::PresetManagerWidget(
         &PresetManagerWidget::uploadSelectedPreset
         );
 
-
     // ========================================================
     // UPDATE BUTTONS WHEN SELECTION CHANGES
     // ========================================================
@@ -69,12 +67,10 @@ PresetManagerWidget::PresetManagerWidget(
         &PresetManagerWidget::updateButtonStates
         );
 
-
     refreshPresets();
 
     updateButtonStates();
 }
-
 
 // ============================================================
 // DESTRUCTOR
@@ -84,7 +80,6 @@ PresetManagerWidget::~PresetManagerWidget()
 {
     delete ui;
 }
-
 
 // ============================================================
 // SELECTED PRESET
@@ -106,7 +101,6 @@ PresetManagerWidget::getSelectedPresetID() const
     return static_cast<uint16_t>(id);
 }
 
-
 // ============================================================
 // BUTTON STATES
 // ============================================================
@@ -123,7 +117,6 @@ void PresetManagerWidget::updateButtonStates()
         hasSelection && static_cast<bool>(uploadHandler)
         );
 }
-
 
 // ============================================================
 // REFRESH PRESET LIST
@@ -156,7 +149,6 @@ void PresetManagerWidget::refreshPresets()
 
     updateButtonStates();
 }
-
 
 // ============================================================
 // RUN COMMAND
@@ -193,7 +185,6 @@ bool PresetManagerWidget::runCommand(
     return false;
 }
 
-
 // ============================================================
 // RENAME PRESET
 // ============================================================
@@ -210,7 +201,6 @@ void PresetManagerWidget::renameSelectedPreset()
     if (!presetInfo.has_value())
         return;
 
-
     bool accepted = false;
 
     QString newName = QInputDialog::getText(
@@ -225,7 +215,6 @@ void PresetManagerWidget::renameSelectedPreset()
     if (!accepted)
         return;
 
-
     if (newName.trimmed().isEmpty())
     {
         QMessageBox::warning(
@@ -237,7 +226,6 @@ void PresetManagerWidget::renameSelectedPreset()
         return;
     }
 
-
     // ========================================================
     // EXECUTE RENAME COMMAND
     // ========================================================
@@ -248,13 +236,11 @@ void PresetManagerWidget::renameSelectedPreset()
         newName.trimmed()
         );
 
-
     bool success = runCommand(
         command,
         "Rename failed",
         "Could not rename the preset."
         );
-
 
     // ========================================================
     // EMIT DEBUG SIGNAL
@@ -262,14 +248,11 @@ void PresetManagerWidget::renameSelectedPreset()
 
     emit presetRenamed(success);
 
-
     if (!success)
         return;
 
-
     refreshPresets();
 }
-
 
 // ============================================================
 // DELETE PRESET
@@ -287,7 +270,6 @@ void PresetManagerWidget::deleteSelectedPreset()
     if (!presetInfo.has_value())
         return;
 
-
     QMessageBox::StandardButton answer =
         QMessageBox::question(
             this,
@@ -301,7 +283,6 @@ void PresetManagerWidget::deleteSelectedPreset()
     if (answer != QMessageBox::Yes)
         return;
 
-
     // ========================================================
     // EXECUTE DELETE COMMAND
     // ========================================================
@@ -311,13 +292,11 @@ void PresetManagerWidget::deleteSelectedPreset()
         *selectedID
         );
 
-
     bool success = runCommand(
         command,
         "Delete failed",
         "Could not delete the preset."
         );
-
 
     // ========================================================
     // EMIT DEBUG SIGNAL
@@ -325,14 +304,11 @@ void PresetManagerWidget::deleteSelectedPreset()
 
     emit presetDeleted(success);
 
-
     if (!success)
         return;
 
-
     refreshPresets();
 }
-
 
 // ============================================================
 // UPLOAD PRESET
@@ -348,7 +324,6 @@ void PresetManagerWidget::uploadSelectedPreset()
     if (!uploadHandler)
         return;
 
-
     // ========================================================
     // EXECUTE UPLOAD COMMAND
     // ========================================================
@@ -359,13 +334,11 @@ void PresetManagerWidget::uploadSelectedPreset()
         uploadHandler
         );
 
-
     bool success = runCommand(
         command,
         "Upload failed",
         "Could not upload the selected preset."
         );
-
 
     // ========================================================
     // EMIT DEBUG SIGNAL
@@ -373,10 +346,8 @@ void PresetManagerWidget::uploadSelectedPreset()
 
     emit presetReceived(success);
 
-
     if (!success)
         return;
-
 
     QMessageBox::information(
         this,

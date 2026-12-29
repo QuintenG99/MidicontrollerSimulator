@@ -43,7 +43,6 @@ MainWindow::MainWindow(QWidget *parent)
 {
     ui->setupUi(this);
 
-
     // ========================================================
     // MAIN LAYOUT - RESIZABLE PANELS
     // ========================================================
@@ -54,13 +53,11 @@ MainWindow::MainWindow(QWidget *parent)
     mainSplitter->setChildrenCollapsible(false);
     mainSplitter->setHandleWidth(6);
 
-
     // Remove existing panels from the original layout.
 
     ui->mainLayout->removeWidget(ui->configwindow);
     ui->mainLayout->removeWidget(ui->frameSimulation);
     ui->mainLayout->removeWidget(ui->rightPanel);
-
 
     // Add existing panels to the splitter.
 
@@ -68,23 +65,19 @@ MainWindow::MainWindow(QWidget *parent)
     mainSplitter->addWidget(ui->frameSimulation);
     mainSplitter->addWidget(ui->rightPanel);
 
-
     // Set relative stretch factors.
 
     mainSplitter->setStretchFactor(0, 1);
     mainSplitter->setStretchFactor(1, 5);
     mainSplitter->setStretchFactor(2, 1);
 
-
     // Set initial panel sizes.
 
     mainSplitter->setSizes({260, 760, 300});
 
-
     // Add splitter to the main layout.
 
     ui->mainLayout->addWidget(mainSplitter);
-
 
     // ========================================================
     // DIGITAL CLONE GUI
@@ -105,7 +98,6 @@ MainWindow::MainWindow(QWidget *parent)
         1
         );
 
-
     // ========================================================
     // CONFIGURATION EDITOR
     // ========================================================
@@ -121,7 +113,6 @@ MainWindow::MainWindow(QWidget *parent)
         this
         );
 
-
     // ========================================================
     // DEBUG CONFIGURATION VIEWER
     // ========================================================
@@ -130,7 +121,6 @@ MainWindow::MainWindow(QWidget *parent)
         simController.getConfiguration(),
         ui->midimonitor
         );
-
 
     // ========================================================
     // MIDI MONITOR AND DEBUG TABS
@@ -190,7 +180,6 @@ MainWindow::MainWindow(QWidget *parent)
     midiSender.addOutput(std::move(monitorOutput));
     midiSender.addOutput(std::move(logOutput));
 
-
     // ========================================================
     // CONNECT MAINWINDOW DEBUG SIGNALS
     // ========================================================
@@ -208,7 +197,6 @@ MainWindow::MainWindow(QWidget *parent)
         debugConfigurationViewer,
         &DebugConfigurationViewer::setJsonCreatedStatus
         );
-
 
     // ========================================================
     // PRESET MANAGER WIDGET
@@ -240,7 +228,6 @@ MainWindow::MainWindow(QWidget *parent)
         presetManagerWidget
         );
 
-
     // ========================================================
     // CONNECT PRESET MANAGER DEBUG SIGNALS
     // ========================================================
@@ -266,7 +253,6 @@ MainWindow::MainWindow(QWidget *parent)
         &DebugConfigurationViewer::setPresetReceivedStatus
         );
 
-
     // ========================================================
     // SAVE PRESET BUTTON
     // ========================================================
@@ -289,7 +275,6 @@ MainWindow::MainWindow(QWidget *parent)
         &MainWindow::savePreset
         );
 
-
     // ========================================================
     // DAMAGED PRESETS
     // ========================================================
@@ -309,7 +294,6 @@ MainWindow::MainWindow(QWidget *parent)
         });
     }
 }
-
 
 // ============================================================
 // SAVE LOG
@@ -341,7 +325,6 @@ void MainWindow::saveLog(const LogOutput& log)
     }
 }
 
-
 // ============================================================
 // SAVE PRESET
 // ============================================================
@@ -362,7 +345,6 @@ void MainWindow::savePreset()
     if (!accepted)
         return;
 
-
     if (presetName.trimmed().isEmpty())
     {
         QMessageBox::warning(
@@ -374,13 +356,11 @@ void MainWindow::savePreset()
         return;
     }
 
-
     // ========================================================
     // GENERATE EXPECTED PRESET ID
     // ========================================================
 
     uint16_t newPresetID = presetManager.getNextFreeID();
-
 
     // ========================================================
     // EXECUTE SAVE PRESET COMMAND
@@ -390,7 +370,6 @@ void MainWindow::savePreset()
         presetManager,
         presetName.trimmed()
         );
-
 
     bool success = presetManagerWidget->runCommand(
         command,
@@ -405,7 +384,6 @@ void MainWindow::savePreset()
 
         return;
     }
-
 
     // ========================================================
     // CHECK JSON FILE CREATION
@@ -425,7 +403,6 @@ void MainWindow::savePreset()
             fileInfo.size() > 0;
     }
 
-
     // ========================================================
     // UPDATE DEBUG STATUS
     // ========================================================
@@ -434,13 +411,11 @@ void MainWindow::savePreset()
 
     emit jsonCreatedStatusChanged(jsonCreated);
 
-
     // ========================================================
     // REFRESH PRESET LIST
     // ========================================================
 
     presetManagerWidget->refreshPresets();
-
 
     // ========================================================
     // SUCCESS MESSAGE
@@ -452,7 +427,6 @@ void MainWindow::savePreset()
         "The preset was successfully saved."
         );
 }
-
 
 // ============================================================
 // DESTRUCTOR

@@ -17,7 +17,6 @@ UploadPresetCommand::UploadPresetCommand(
 {
 }
 
-
 // ============================================================
 // EXECUTE
 // ============================================================
@@ -28,13 +27,11 @@ bool UploadPresetCommand::execute()
     if (!uploadHandler)
         return false;
 
-
     // Retrieve preset information.
     auto presetInfo = presetManager.getPresetInfo(presetID);
 
     if (!presetInfo.has_value())
         return false;
-
 
     // Load preset configuration.
     auto preset = presetManager.loadPreset(presetID);
@@ -42,13 +39,11 @@ bool UploadPresetCommand::execute()
     if (!preset.has_value())
         return false;
 
-
     // Convert preset to JSON.
     QJsonObject json = preset->toJson(
         presetInfo->id,
         presetInfo->name.toStdString()
         );
-
 
     // Send JSON to the receiver.
     uploadHandler(json);

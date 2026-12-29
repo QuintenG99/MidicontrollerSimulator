@@ -34,7 +34,6 @@ struct EncoderButtonConfig
     ButtonMode mode = ButtonMode::MOMENTARY;
 };
 
-
 // ============================================================
 // ENCODER CONFIGURATION
 // ============================================================
@@ -56,7 +55,6 @@ struct EncoderConfig
     EncoderButtonConfig button;
 };
 
-
 // ============================================================
 // BANK CONFIGURATION
 // ============================================================
@@ -73,7 +71,6 @@ struct BankConfig
 
     std::array<EncoderConfig, 8> encoders{};
 };
-
 
 // ============================================================
 // BUTTON CONFIGURATION

@@ -31,7 +31,6 @@ QString optionalValue(const std::optional<uint8_t>& value)
     return QString::number(*value);
 }
 
-
 QString colorToString(const std::optional<Color>& color)
 {
     if (!color.has_value())
@@ -42,7 +41,6 @@ QString colorToString(const std::optional<Color>& color)
         .arg(color->green)
         .arg(color->blue);
 }
-
 
 QString buttonFunctionToString(ButtonFunction function)
 {
@@ -64,7 +62,6 @@ QString buttonFunctionToString(ButtonFunction function)
     return "UNKNOWN";
 }
 
-
 QString buttonModeToString(ButtonMode mode)
 {
     switch (mode)
@@ -79,12 +76,10 @@ QString buttonModeToString(ButtonMode mode)
     return "UNKNOWN";
 }
 
-
 QString boolToString(bool value)
 {
     return value ? "Yes" : "No";
 }
-
 
 QString idToString(uint16_t id)
 {
@@ -93,7 +88,6 @@ QString idToString(uint16_t id)
         .arg(id, 4, 16, QChar('0'))
         .toUpper();
 }
-
 
 void addProperty(QTreeWidgetItem *parent,
                  const QString& property,
@@ -106,7 +100,6 @@ void addProperty(QTreeWidgetItem *parent,
 }
 
 }
-
 
 // ============================================================
 // CONSTRUCTOR
@@ -126,7 +119,6 @@ DebugConfigurationViewer::DebugConfigurationViewer(
 
     setupPresetTree();
 
-
     // ========================================================
     // AUTOMATIC CONFIGURATION REFRESH
     // ========================================================
@@ -140,12 +132,10 @@ DebugConfigurationViewer::DebugConfigurationViewer(
 
     refreshTimer->start(500);
 
-
     // Initial configuration display.
 
     refreshConfiguration();
 }
-
 
 // ============================================================
 // DESTRUCTOR
@@ -155,7 +145,6 @@ DebugConfigurationViewer::~DebugConfigurationViewer()
 {
     delete ui;
 }
-
 
 // ============================================================
 // TREE SETUP
@@ -177,7 +166,6 @@ void DebugConfigurationViewer::setupTree()
 
     ui->treeConfiguration->setColumnWidth(0, 180);
 
-
     // ========================================================
     // SELECTION
     // ========================================================
@@ -190,7 +178,6 @@ void DebugConfigurationViewer::setupTree()
         QAbstractItemView::SelectRows
         );
 
-
     // ========================================================
     // KEYBOARD EVENTS
     // ========================================================
@@ -199,7 +186,6 @@ void DebugConfigurationViewer::setupTree()
 
     ui->treeConfiguration->setFocusPolicy(Qt::StrongFocus);
 }
-
 
 // ============================================================
 // EVENT FILTER
@@ -215,7 +201,6 @@ bool DebugConfigurationViewer::eventFilter(
     {
         QKeyEvent *keyEvent = static_cast<QKeyEvent*>(event);
 
-
         // ====================================================
         // CTRL + C : COPY SELECTED ITEMS
         // ====================================================
@@ -225,7 +210,6 @@ bool DebugConfigurationViewer::eventFilter(
             copySelectedItems();
             return true;
         }
-
 
         // ====================================================
         // ESC : CLEAR SELECTION
@@ -241,7 +225,6 @@ bool DebugConfigurationViewer::eventFilter(
     return QWidget::eventFilter(watched, event);
 }
 
-
 // ============================================================
 // COPY SELECTED ITEMS
 // ============================================================
@@ -254,9 +237,7 @@ void DebugConfigurationViewer::copySelectedItems()
     if (selectedItems.isEmpty())
         return;
 
-
     QString copiedText;
-
 
     for (QTreeWidgetItem *item : selectedItems)
     {
@@ -271,10 +252,8 @@ void DebugConfigurationViewer::copySelectedItems()
         copiedText += "\n";
     }
 
-
     QApplication::clipboard()->setText(copiedText);
 }
-
 
 // ============================================================
 // REFRESH CONFIGURATION
@@ -284,14 +263,12 @@ void DebugConfigurationViewer::refreshConfiguration()
 {
     QTreeWidget *tree = ui->treeConfiguration;
 
-
     // ========================================================
     // DO NOT REFRESH WHILE ITEMS ARE SELECTED
     // ========================================================
 
     if (!tree->selectedItems().isEmpty())
         return;
-
 
     // ========================================================
     // SAVE CURRENT EXPANSION STATES
@@ -301,7 +278,6 @@ void DebugConfigurationViewer::refreshConfiguration()
 
     bool previousTreeExists =
         tree->topLevelItemCount() > 0;
-
 
     if (previousTreeExists)
     {
@@ -317,12 +293,10 @@ void DebugConfigurationViewer::refreshConfiguration()
                     ? item->text(0)
                     : parentPath + "/" + item->text(0);
 
-
             expandedStates.insert(
                 currentPath,
                 item->isExpanded()
                 );
-
 
             for (int i = 0; i < item->childCount(); i++)
             {
@@ -333,7 +307,6 @@ void DebugConfigurationViewer::refreshConfiguration()
             }
         };
 
-
         for (int i = 0; i < tree->topLevelItemCount(); i++)
         {
             saveStates(
@@ -343,7 +316,6 @@ void DebugConfigurationViewer::refreshConfiguration()
         }
     }
 
-
     // ========================================================
     // REBUILD TREE
     // ========================================================
@@ -352,13 +324,11 @@ void DebugConfigurationViewer::refreshConfiguration()
 
     tree->clear();
 
-
     // ========================================================
     // GENERAL
     // ========================================================
 
     displayGeneralConfiguration();
-
 
     // ========================================================
     // BANKS
@@ -366,13 +336,11 @@ void DebugConfigurationViewer::refreshConfiguration()
 
     displayBanks();
 
-
     // ========================================================
     // GENERAL BUTTONS
     // ========================================================
 
     displayButtons();
-
 
     // ========================================================
     // RESTORE EXPANSION STATES
@@ -392,14 +360,12 @@ void DebugConfigurationViewer::refreshConfiguration()
                     ? item->text(0)
                     : parentPath + "/" + item->text(0);
 
-
             if (expandedStates.contains(currentPath))
             {
                 item->setExpanded(
                     expandedStates.value(currentPath)
                     );
             }
-
 
             for (int i = 0; i < item->childCount(); i++)
             {
@@ -409,7 +375,6 @@ void DebugConfigurationViewer::refreshConfiguration()
                     );
             }
         };
-
 
         for (int i = 0; i < tree->topLevelItemCount(); i++)
         {
@@ -426,10 +391,8 @@ void DebugConfigurationViewer::refreshConfiguration()
         tree->expandToDepth(1);
     }
 
-
     tree->setUpdatesEnabled(true);
 }
-
 
 // ============================================================
 // GENERAL CONFIGURATION
@@ -455,7 +418,6 @@ void DebugConfigurationViewer::displayGeneralConfiguration()
         );
 }
 
-
 // ============================================================
 // BANKS
 // ============================================================
@@ -473,7 +435,6 @@ void DebugConfigurationViewer::displayBanks()
         QString::number(config.getBankCount())
         );
 
-
     for (uint8_t bankNumber = 1;
          bankNumber <= config.getBankCount();
          bankNumber++)
@@ -481,7 +442,6 @@ void DebugConfigurationViewer::displayBanks()
         displayBank(bankNumber);
     }
 }
-
 
 // ============================================================
 // BANK
@@ -494,7 +454,6 @@ void DebugConfigurationViewer::displayBank(uint8_t bankNumber)
     if (bank == nullptr)
         return;
 
-
     QTreeWidgetItem *bankItem =
         new QTreeWidgetItem(
             ui->treeConfiguration->topLevelItem(1)
@@ -504,7 +463,6 @@ void DebugConfigurationViewer::displayBank(uint8_t bankNumber)
         0,
         QString("Bank %1").arg(bankNumber)
         );
-
 
     addProperty(
         bankItem,
@@ -524,7 +482,6 @@ void DebugConfigurationViewer::displayBank(uint8_t bankNumber)
         colorToString(bank->ledColor)
         );
 
-
     // ========================================================
     // ACTIVE ENCODERS
     // ========================================================
@@ -543,7 +500,6 @@ void DebugConfigurationViewer::displayBank(uint8_t bankNumber)
         QString("%1 / 8").arg(activeEncoderCount)
         );
 
-
     // ========================================================
     // ENCODERS
     // ========================================================
@@ -553,13 +509,11 @@ void DebugConfigurationViewer::displayBank(uint8_t bankNumber)
 
     encodersItem->setText(0, "Encoders");
 
-
     for (uint8_t position = 1; position <= 8; position++)
     {
         displayEncoder(bankNumber, position);
     }
 }
-
 
 // ============================================================
 // ENCODER
@@ -576,7 +530,6 @@ void DebugConfigurationViewer::displayEncoder(
     if (encoder == nullptr)
         return;
 
-
     QTreeWidgetItem *bankItem =
         ui->treeConfiguration->topLevelItem(1)
             ->child(bankNumber);
@@ -592,7 +545,6 @@ void DebugConfigurationViewer::displayEncoder(
     if (encodersItem == nullptr)
         return;
 
-
     QTreeWidgetItem *encoderItem =
         new QTreeWidgetItem(encodersItem);
 
@@ -600,7 +552,6 @@ void DebugConfigurationViewer::displayEncoder(
         0,
         QString("Encoder %1").arg(position)
         );
-
 
     addProperty(
         encoderItem,
@@ -650,14 +601,12 @@ void DebugConfigurationViewer::displayEncoder(
         colorToString(encoder->ledColor)
         );
 
-
     // ========================================================
     // ENCODER BUTTON
     // ========================================================
 
     displayEncoderButton(bankNumber, position);
 }
-
 
 // ============================================================
 // ENCODER BUTTON
@@ -673,7 +622,6 @@ void DebugConfigurationViewer::displayEncoderButton(
 
     if (button == nullptr)
         return;
-
 
     QTreeWidgetItem *bankItem =
         ui->treeConfiguration->topLevelItem(1)
@@ -696,12 +644,10 @@ void DebugConfigurationViewer::displayEncoderButton(
     if (encoderItem == nullptr)
         return;
 
-
     QTreeWidgetItem *buttonItem =
         new QTreeWidgetItem(encoderItem);
 
     buttonItem->setText(0, "Encoder Button");
-
 
     addProperty(
         buttonItem,
@@ -734,7 +680,6 @@ void DebugConfigurationViewer::displayEncoderButton(
         );
 }
 
-
 // ============================================================
 // GENERAL BUTTONS
 // ============================================================
@@ -746,7 +691,6 @@ void DebugConfigurationViewer::displayButtons()
 
     buttonsItem->setText(0, "General Buttons");
 
-
     for (uint8_t buttonNumber = 65;
          buttonNumber <= 73;
          buttonNumber++)
@@ -754,7 +698,6 @@ void DebugConfigurationViewer::displayButtons()
         displayButton(buttonNumber);
     }
 }
-
 
 // ============================================================
 // BUTTON
@@ -768,13 +711,11 @@ void DebugConfigurationViewer::displayButton(uint8_t buttonNumber)
     if (button == nullptr)
         return;
 
-
     QTreeWidgetItem *buttonsItem =
         ui->treeConfiguration->topLevelItem(2);
 
     if (buttonsItem == nullptr)
         return;
-
 
     QTreeWidgetItem *buttonItem =
         new QTreeWidgetItem(buttonsItem);
@@ -783,7 +724,6 @@ void DebugConfigurationViewer::displayButton(uint8_t buttonNumber)
         0,
         QString("Button %1").arg(buttonNumber)
         );
-
 
     addProperty(
         buttonItem,
@@ -827,7 +767,6 @@ void DebugConfigurationViewer::displayButton(uint8_t buttonNumber)
         buttonModeToString(button->mode)
         );
 
-
     // ========================================================
     // TARGET BANK
     // ========================================================
@@ -837,7 +776,6 @@ void DebugConfigurationViewer::displayButton(uint8_t buttonNumber)
         "Target Bank",
         optionalValue(button->targetBank)
         );
-
 
     // ========================================================
     // MULTIFUNCTIONAL BUTTON
@@ -857,12 +795,10 @@ void DebugConfigurationViewer::displayButton(uint8_t buttonNumber)
             boolToString(button->resetAllBanks)
             );
 
-
         QTreeWidgetItem *resetBanksItem =
             new QTreeWidgetItem(buttonItem);
 
         resetBanksItem->setText(0, "Reset Selected Banks");
-
 
         for (uint8_t i = 0; i < button->resetBanks.size(); i++)
         {
@@ -874,7 +810,6 @@ void DebugConfigurationViewer::displayButton(uint8_t buttonNumber)
         }
     }
 }
-
 
 // ============================================================
 // PRESET MANAGER DEBUG SETUP
@@ -899,7 +834,6 @@ void DebugConfigurationViewer::setupPresetTree()
 
     tree->setColumnWidth(0, 180);
 
-
     // ========================================================
     // PRESET SAVED
     // ========================================================
@@ -907,7 +841,6 @@ void DebugConfigurationViewer::setupPresetTree()
     statusPresetSaved = new QTreeWidgetItem(tree);
 
     statusPresetSaved->setText(0, "Preset Saved");
-
 
     // ========================================================
     // JSON CREATED
@@ -917,7 +850,6 @@ void DebugConfigurationViewer::setupPresetTree()
 
     statusJsonCreated->setText(0, "JSON Created");
 
-
     // ========================================================
     // PRESET RENAMED
     // ========================================================
@@ -925,7 +857,6 @@ void DebugConfigurationViewer::setupPresetTree()
     statusPresetRenamed = new QTreeWidgetItem(tree);
 
     statusPresetRenamed->setText(0, "Preset Renamed");
-
 
     // ========================================================
     // PRESET DELETED
@@ -935,7 +866,6 @@ void DebugConfigurationViewer::setupPresetTree()
 
     statusPresetDeleted->setText(0, "Preset Deleted");
 
-
     // ========================================================
     // PRESET RECEIVED
     // ========================================================
@@ -943,7 +873,6 @@ void DebugConfigurationViewer::setupPresetTree()
     statusPresetReceived = new QTreeWidgetItem(tree);
 
     statusPresetReceived->setText(0, "Preset Received");
-
 
     // ========================================================
     // INITIAL STATUS
@@ -959,7 +888,6 @@ void DebugConfigurationViewer::setupPresetTree()
 
     setPresetReceivedStatus(false);
 }
-
 
 // ============================================================
 // UPDATE PRESET STATUS
@@ -979,7 +907,6 @@ void DebugConfigurationViewer::updatePresetStatus(
         );
 }
 
-
 // ============================================================
 // PRESET SAVED STATUS
 // ============================================================
@@ -991,7 +918,6 @@ void DebugConfigurationViewer::setPresetSavedStatus(bool success)
         success
         );
 }
-
 
 // ============================================================
 // JSON CREATED STATUS
@@ -1005,7 +931,6 @@ void DebugConfigurationViewer::setJsonCreatedStatus(bool success)
         );
 }
 
-
 // ============================================================
 // PRESET RENAMED STATUS
 // ============================================================
@@ -1018,7 +943,6 @@ void DebugConfigurationViewer::setPresetRenamedStatus(bool success)
         );
 }
 
-
 // ============================================================
 // PRESET DELETED STATUS
 // ============================================================
@@ -1030,7 +954,6 @@ void DebugConfigurationViewer::setPresetDeletedStatus(bool success)
         success
         );
 }
-
 
 // ============================================================
 // PRESET RECEIVED STATUS

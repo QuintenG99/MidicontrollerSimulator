@@ -46,7 +46,6 @@ public:
 
     ~MainWindow();
 
-
 private:
 
     // ========================================================
@@ -55,7 +54,6 @@ private:
 
     Configuration::IDManager idManager;
 
-
     // ========================================================
     // DIGITAL CLONE
     // ========================================================
@@ -63,7 +61,6 @@ private:
     Simulation::Sim_Controller simController;
 
     Simulation::Sim_ControllerWidget *simControllerWidget = nullptr;
-
 
     // ========================================================
     // PRESET MANAGEMENT
@@ -75,13 +72,11 @@ private:
 
     PresetManagerWidget *presetManagerWidget = nullptr;
 
-
     // ========================================================
     // GUI
     // ========================================================
 
     Ui::MainWindow *ui;
-
 
     // ========================================================
     // CONFIGURATION EDITOR
@@ -89,13 +84,11 @@ private:
 
     ConfigurationEditor *configurationEditor = nullptr;
 
-
     // ========================================================
     // DEBUG CONFIGURATION VIEWER
     // ========================================================
 
     DebugConfigurationViewer *debugConfigurationViewer = nullptr;
-
 
     // ========================================================
     // MIDI MONITOR
@@ -106,7 +99,6 @@ private:
     // Sends the MIDI messages from its own thread
     Midi::MidiSender midiSender;
 
-
     // ========================================================
     // PRIVATE FUNCTIONS
     // ========================================================
@@ -114,7 +106,6 @@ private:
     void savePreset();
 
     void saveLog(const Midi::LogOutput& log);
-
 
 signals:
 

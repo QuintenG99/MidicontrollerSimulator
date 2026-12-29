@@ -12,7 +12,6 @@ enum class MidiMessageType : uint8_t
     NoteOff
 };
 
-
 class MidiMessage
 {
 private:

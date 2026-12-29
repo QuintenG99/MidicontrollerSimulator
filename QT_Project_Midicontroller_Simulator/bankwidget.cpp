@@ -16,7 +16,6 @@ BankWidget::BankWidget(QWidget *parent)
 {
     ui->setupUi(this);
 
-
     // ========================================================
     // BANK NAME
     // ========================================================
@@ -25,7 +24,6 @@ BankWidget::BankWidget(QWidget *parent)
             &QLineEdit::textChanged,
             this,
             &BankWidget::bankNameChanged);
-
 
     // ========================================================
     // ACTIVE ENCODERS
@@ -53,7 +51,6 @@ BankWidget::BankWidget(QWidget *parent)
                 });
     }
 
-
     // ========================================================
     // BANK LED COLOR ENABLE / DISABLE
     // ========================================================
@@ -72,7 +69,6 @@ BankWidget::BankWidget(QWidget *parent)
                 emit bankLedColorEnabledChanged(enabled);
             });
 
-
     // ========================================================
     // BANK LED COLOR SELECTION
     // ========================================================
@@ -83,12 +79,10 @@ BankWidget::BankWidget(QWidget *parent)
             &BankWidget::chooseLedColor);
 }
 
-
 BankWidget::~BankWidget()
 {
     delete ui;
 }
-
 
 // ============================================================
 // BANK NAME
@@ -99,12 +93,10 @@ void BankWidget::setBankName(const QString &name)
     ui->lineEditBankName->setText(name);
 }
 
-
 QString BankWidget::bankName() const
 {
     return ui->lineEditBankName->text();
 }
-
 
 // ============================================================
 // ACTIVE ENCODERS
@@ -133,7 +125,6 @@ void BankWidget::setActiveEncoders(const QList<int> &encoders)
     }
 }
 
-
 QList<int> BankWidget::activeEncoders() const
 {
     QList<int> encoders;
@@ -150,12 +141,10 @@ QList<int> BankWidget::activeEncoders() const
     return encoders;
 }
 
-
 void BankWidget::updateActiveEncoders()
 {
     emit activeEncodersChanged(activeEncoders());
 }
-
 
 // ============================================================
 // BANK LED COLOR ENABLE / DISABLE
@@ -172,12 +161,10 @@ void BankWidget::setBankLedColorEnabled(bool enabled)
     ui->buttonChooseColor->setEnabled(enabled);
 }
 
-
 bool BankWidget::bankLedColorEnabled() const
 {
     return ui->checkLedColor->isChecked();
 }
-
 
 // ============================================================
 // BANK LED COLOR
@@ -196,12 +183,10 @@ void BankWidget::setBankLedColor(const QColor &color)
         );
 }
 
-
 QColor BankWidget::bankLedColor() const
 {
     return currentColor;
 }
-
 
 // ============================================================
 // CHOOSE BANK LED COLOR

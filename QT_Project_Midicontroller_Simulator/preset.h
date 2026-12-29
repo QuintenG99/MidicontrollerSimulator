@@ -29,7 +29,6 @@ private:
 
     uint16_t lcdID;
 
-
 public:
 
     // ========================================================
@@ -38,7 +37,6 @@ public:
 
     Preset(const Configuration::Config& config,
            const Configuration::IDManager& idManager);
-
 
     // ========================================================
     // CONFIGURATION ACCESS
@@ -49,13 +47,11 @@ public:
     // en de bewaarde preset kan niet van buitenaf gewijzigd worden.
     const Configuration::Config& getConfiguration() const;
 
-
     // ========================================================
     // LCD ACCESS
     // ========================================================
 
     uint16_t getLcdID() const;
-
 
     // ========================================================
     // JSON SERIALIZATION
@@ -63,7 +59,6 @@ public:
 
     QJsonObject toJson(uint16_t presetID,
                        const std::string& presetName) const;
-
 
     // ========================================================
     // JSON DESERIALIZATION
@@ -76,7 +71,6 @@ public:
         uint16_t* presetID = nullptr,
         std::string* presetName = nullptr
         );
-
 
     // ========================================================
     // FILE MANAGEMENT

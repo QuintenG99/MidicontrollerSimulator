@@ -18,7 +18,6 @@ private:
 
     QString presetName;
 
-
 public:
 
     // Constructor
@@ -26,7 +25,6 @@ public:
         PresetManager& presetManager,
         const QString& presetName
         );
-
 
     // Execute command
     bool execute() override;

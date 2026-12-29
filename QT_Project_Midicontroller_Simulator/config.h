@@ -27,7 +27,6 @@ private:
     std::array<BankConfig, 8> banks{};
     std::array<ButtonConfig, 9> buttons{};
 
-
     // ========================================================
     // INTERNAL ACCESS
     // ========================================================
@@ -42,7 +41,6 @@ private:
 
     ButtonConfig* getMutableButton(uint8_t buttonNumber);
 
-
 public:
 
     // ========================================================
@@ -51,14 +49,12 @@ public:
 
     explicit Config(const IDManager& idManager);
 
-
     // ========================================================
     // BANK COUNT
     // ========================================================
 
     bool setBankCount(uint8_t count);
     uint8_t getBankCount() const;
-
 
     // ========================================================
     // BANK ACCESS
@@ -71,7 +67,6 @@ public:
 
     bool setBankLedColor(uint8_t bankNumber,
                          std::optional<Color> color);
-
 
     // ========================================================
     // ENCODER ACCESS
@@ -108,7 +103,6 @@ public:
                             uint8_t position,
                             std::optional<Color> color);
 
-
     // ========================================================
     // ENCODER BUTTON ACCESS
     // ========================================================
@@ -139,7 +133,6 @@ public:
                               uint8_t position,
                               ButtonMode mode);
 
-
     // ========================================================
     // GENERAL BUTTON ACCESS
     // ========================================================
@@ -166,7 +159,6 @@ public:
 
     bool setButtonTargetBank(uint8_t buttonNumber,
                              std::optional<uint8_t> bankNumber);
-
 
     // ========================================================
     // MULTIFUNCTIONAL BUTTON RESET CONFIGURATION
