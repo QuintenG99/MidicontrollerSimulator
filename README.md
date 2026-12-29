@@ -6,7 +6,7 @@ De controller bestaat uit maximaal 8 banken, met elk 8 encoders en bijbehorende 
 
 Het project is opgebouwd rond een modulaire objectgeoriënteerde architectuur. De configuratie, hardware-simulatie, grafische interface en het presetbeheer zijn ondergebracht in afzonderlijke klassen met elk hun eigen verantwoordelijkheid.
 
-Configuraties kunnen worden opgeslagen als JSON-presets en opnieuw worden ingeladen. Via het presetbeheer kunnen presets bovendien worden hernoemd, verwijderd en geüpload naar een externe toepassing.
+Configuraties kunnen worden opgeslagen als JSON-presets en opnieuw worden ingeladen. Via het presetbeheer kunnen presets bovendien worden hernoemd, verwijderd en geüpload naar de simulator.
 
 Het doel van dit project is een flexibele en uitbreidbare omgeving te ontwikkelen waarin de werking en configuratie van een MIDI-controller volledig gesimuleerd en beheerd kunnen worden.
 
@@ -27,7 +27,7 @@ Op dit moment kan een gebruiker:
 - **Hardware simuleren:** De virtuele MIDI-controller interactief bedienen. Encoders kunnen gedraaid worden en knoppen kunnen ingedrukt worden.
 - **Configuratie beheren:** De configuratie wordt centraal bijgehouden en kan via de debugweergave opgevolgd worden.
 - **Presets opslaan en beheren:** Configuraties opslaan als JSON-bestanden en bestaande presets hernoemen of verwijderen.
-- **Presets uploaden:** Een opgeslagen preset via de voorziene uploadfunctionaliteit doorsturen naar een externe toepassing.
+- **Presets uploaden:** Een opgeslagen preset naar de simulator in hetzelfde programma sturen. De simulator neemt dan de instellingen van die preset over.
 
 # BUG TICKETS
 
