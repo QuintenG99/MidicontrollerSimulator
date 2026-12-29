@@ -32,6 +32,12 @@ Bij een encoder heette een veld "MIDI Note Number", maar een encoder stuurt Cont
 - Branch: [issue-1-cc-nummer](https://github.com/QuintenG99/MidicontrollerSimulator/tree/issue-1-cc-nummer)
 - Oplossing: [pull request #2](https://github.com/QuintenG99/MidicontrollerSimulator/pull/2), met `Fixes #1` in de commit zodat het ticket automatisch gesloten werd
 
+Het project compileerde niet op Linux, omdat twee headers met andere hoofdletters geïnclude werden dan de echte bestandsnaam. Windows maakt daar geen verschil tussen, Linux wel. Dit ticket werd gemeld door een medestudent. In 7 bestanden klopt de include nu met de bestandsnaam.
+
+- Bug ticket: [issue #3](https://github.com/QuintenG99/MidicontrollerSimulator/issues/3)
+- Branch: [issue-3-include-hoofdletters](https://github.com/QuintenG99/MidicontrollerSimulator/tree/issue-3-include-hoofdletters)
+- Oplossing: [pull request #4](https://github.com/QuintenG99/MidicontrollerSimulator/pull/4), met `Fixes #3` in de commit
+
 # WORKING BUILD MANUAL
 
 ## Requirements
