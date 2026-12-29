@@ -2,7 +2,7 @@
 #include "presetexception.h"
 #include "ui_presetmanagerwidget.h"
 
-#include "command.h"
+#include "Command.h"
 #include "renamepresetcommand.h"
 #include "deletepresetcommand.h"
 #include "uploadpresetcommand.h"

@@ -2,7 +2,7 @@
 #include "logoutput.h"
 #include "monitoroutput.h"
 #include "ui_mainwindow.h"
-#include "command.h"
+#include "Command.h"
 
 #include "configurationeditor.h"
 #include "debugconfigurationviewer.h"

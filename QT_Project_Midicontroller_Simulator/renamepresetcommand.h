@@ -4,7 +4,7 @@
 #include <cstdint>
 #include <QString>
 
-#include "command.h"
+#include "Command.h"
 #include "presetmanager.h"
 
 namespace Presets
