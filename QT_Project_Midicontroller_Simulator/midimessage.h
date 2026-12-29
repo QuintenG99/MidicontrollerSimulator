@@ -24,11 +24,11 @@ private:
     uint8_t value;
 
 public:
-    //constructors
+    // Constructors
     MidiMessage();
     MidiMessage(MidiMessageType type, uint8_t channel, uint8_t number, uint8_t value);
 
-    //Getters
+    // Getters
     MidiMessageType getType() const;
     uint8_t getChannel() const;
     uint8_t getNumber() const;

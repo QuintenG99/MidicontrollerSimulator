@@ -27,7 +27,7 @@ class PresetManagerWidget : public QWidget
 private:
 
     // ========================================================
-    // ATTRIBUTES
+    // ATTRIBUTEN
     // ========================================================
 
     Ui::PresetManagerWidget *ui;
@@ -37,7 +37,7 @@ private:
     std::function<void(const QJsonObject&)> uploadHandler;
 
     // ========================================================
-    // PRIVATE FUNCTIONS
+    // PRIVATE FUNCTIES
     // ========================================================
 
     std::optional<uint16_t> getSelectedPresetID() const;
@@ -45,7 +45,7 @@ private:
     void updateButtonStates();
 
     // ========================================================
-    // BUTTON FUNCTIONS
+    // KNOPFUNCTIES
     // ========================================================
 
     void renameSelectedPreset();
@@ -69,16 +69,16 @@ public:
     ~PresetManagerWidget();
 
     // ========================================================
-    // PRESET LIST
+    // PRESETLIJST
     // ========================================================
 
     void refreshPresets();
 
     // ========================================================
-    // COMMANDS
+    // COMMANDO'S
     // ========================================================
 
-    // Executes the command and shows a message when it fails
+    // Voert het commando uit en toont een melding als het mislukt
     bool runCommand(
         Presets::Command& command,
         const QString& errorTitle,
@@ -88,7 +88,7 @@ public:
 signals:
 
     // ========================================================
-    // PRESET DEBUG SIGNALS
+    // DEBUGSIGNALEN VAN DE PRESETS
     // ========================================================
 
     void presetRenamed(bool success);

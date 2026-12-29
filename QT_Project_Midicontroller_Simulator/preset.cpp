@@ -20,7 +20,7 @@ namespace
 {
 
 // ============================================================
-// JSON HELPER FUNCTIONS
+// HULPFUNCTIES VOOR JSON
 // ============================================================
 
 QJsonValue optionalToJson(const std::optional<uint8_t>& value)
@@ -55,7 +55,7 @@ bool jsonToOptionalUint8(const QJsonValue& value,
 }
 
 // ============================================================
-// COLOR SERIALIZATION
+// KLEUR OMZETTEN VAN EN NAAR JSON
 // ============================================================
 
 QJsonValue colorToJson(const std::optional<Color>& color)
@@ -110,7 +110,7 @@ bool jsonToColor(const QJsonValue& value,
 }
 
 // ============================================================
-// JSON VALUE VALIDATION
+// JSON-WAARDEN CONTROLEREN
 // ============================================================
 
 // Vereiste 43: 2 useful (modern) call-by-references
@@ -160,10 +160,10 @@ bool jsonToBool(const QJsonValue& value, bool& result)
 }
 
 // ============================================================
-// MIDI VALIDATION
+// MIDI CONTROLEREN
 // ============================================================
 
-// The owner is the part of the preset that is being read, for example "Button 3"
+// De owner is het deel van de preset dat gelezen wordt, bijvoorbeeld "Button 3"
 void checkMidiNumber(const std::optional<uint8_t>& number, const std::string& owner)
 {
     if (number.has_value() && !isValidMidiValue(*number))
@@ -201,7 +201,7 @@ std::string buttonText(uint8_t buttonNumber)
 }
 
 // ============================================================
-// ENUM SERIALIZATION
+// ENUMS OMZETTEN VAN EN NAAR JSON
 // ============================================================
 
 bool jsonToButtonFunction(const QJsonValue& value,
@@ -237,7 +237,7 @@ bool jsonToButtonMode(const QJsonValue& value,
 }
 
 // ============================================================
-// ID VALIDATION
+// ID CONTROLEREN
 // ============================================================
 
 bool validateID(const QJsonValue& value,
@@ -252,7 +252,7 @@ bool validateID(const QJsonValue& value,
 }
 
 // ============================================================
-// ENCODER BUTTON SERIALIZATION
+// ENCODERKNOP OMZETTEN VAN EN NAAR JSON
 // ============================================================
 
 QJsonObject encoderButtonToJson(const EncoderButtonConfig& button)
@@ -339,7 +339,7 @@ bool jsonToEncoderButton(const QJsonObject& object,
 }
 
 // ============================================================
-// ENCODER SERIALIZATION
+// ENCODER OMZETTEN VAN EN NAAR JSON
 // ============================================================
 
 QJsonObject encoderToJson(const EncoderConfig& encoder)
@@ -442,7 +442,7 @@ bool jsonToEncoder(const QJsonObject& object,
 }
 
 // ============================================================
-// BANK SERIALIZATION
+// BANK OMZETTEN VAN EN NAAR JSON
 // ============================================================
 
 QJsonObject bankToJson(const BankConfig& bank)
@@ -551,7 +551,7 @@ bool jsonToBank(const QJsonObject& object,
 }
 
 // ============================================================
-// GENERAL BUTTON SERIALIZATION
+// ALGEMENE KNOP OMZETTEN VAN EN NAAR JSON
 // ============================================================
 
 QJsonObject buttonToJson(const ButtonConfig& button)
@@ -664,7 +664,7 @@ bool jsonToButton(const QJsonObject& object,
     if (!config.setButtonName(buttonNumber, name))
         return false;
 
-    // Older presets have no channel for buttons. They keep channel 1.
+    // Oudere presets hebben geen kanaal voor de knoppen. Die houden kanaal 1.
     if (object.contains("midiChannel"))
     {
         uint8_t midiChannel;
@@ -736,7 +736,7 @@ Preset::Preset(const Config& config, const IDManager& idManager)
 }
 
 // ============================================================
-// CONFIGURATION ACCESS
+// TOEGANG TOT DE CONFIGURATIE
 // ============================================================
 
 const Config& Preset::getConfiguration() const
@@ -745,7 +745,7 @@ const Config& Preset::getConfiguration() const
 }
 
 // ============================================================
-// LCD ACCESS
+// TOEGANG TOT DE LCD
 // ============================================================
 
 uint16_t Preset::getLcdID() const
@@ -754,7 +754,7 @@ uint16_t Preset::getLcdID() const
 }
 
 // ============================================================
-// JSON SERIALIZATION
+// OMZETTEN NAAR JSON
 // ============================================================
 
 QJsonObject Preset::toJson(uint16_t presetID,
@@ -771,7 +771,7 @@ QJsonObject Preset::toJson(uint16_t presetID,
 
     root["metadata"] = metadata;
 
-    // Configuration
+    // Configuratie
     QJsonObject configObject;
 
     // LCD
@@ -781,12 +781,12 @@ QJsonObject Preset::toJson(uint16_t presetID,
 
     configObject["lcd"] = lcdObject;
 
-    // Bank count
+    // Aantal banken
     uint8_t bankCount = configuration.getBankCount();
 
     configObject["bankCount"] = static_cast<int>(bankCount);
 
-    // Banks
+    // Banken
     QJsonArray banks;
 
     for (uint8_t bankNumber = 1;
@@ -803,7 +803,7 @@ QJsonObject Preset::toJson(uint16_t presetID,
 
     configObject["banks"] = banks;
 
-    // General buttons
+    // Algemene knoppen
     QJsonArray buttons;
 
     for (uint8_t buttonNumber = 65; buttonNumber <= 73; buttonNumber++)
@@ -822,7 +822,7 @@ QJsonObject Preset::toJson(uint16_t presetID,
 }
 
 // ============================================================
-// JSON DESERIALIZATION
+// LEZEN UIT JSON
 // ============================================================
 
 Preset Preset::fromJson(
@@ -856,7 +856,7 @@ Preset Preset::fromJson(
         json["configuration"].toObject();
 
     // ========================================================
-    // LCD VALIDATION
+    // LCD CONTROLEREN
     // ========================================================
 
     if (!configObject["lcd"].isObject())
@@ -876,12 +876,12 @@ Preset Preset::fromJson(
         throw PresetException("The LCD has a wrong ID.");
 
     // ========================================================
-    // CREATE CONFIGURATION
+    // CONFIGURATIE MAKEN
     // ========================================================
 
     Config config(idManager);
 
-    // Bank count
+    // Aantal banken
     uint8_t bankCount;
 
     if (!jsonToUint8(configObject["bankCount"], bankCount))
@@ -894,7 +894,7 @@ Preset Preset::fromJson(
         throw PresetException("The number of banks is not valid.");
 
     // ========================================================
-    // BANKS
+    // BANKEN
     // ========================================================
 
     if (!configObject["banks"].isArray())
@@ -920,7 +920,7 @@ Preset Preset::fromJson(
     }
 
     // ========================================================
-    // GENERAL BUTTONS
+    // ALGEMENE KNOPPEN
     // ========================================================
 
     if (!configObject["buttons"].isArray())
@@ -944,7 +944,7 @@ Preset Preset::fromJson(
     }
 
     // ========================================================
-    // RETURN METADATA
+    // METADATA TERUGGEVEN
     // ========================================================
 
     if (presetID != nullptr)
@@ -957,7 +957,7 @@ Preset Preset::fromJson(
 }
 
 // ============================================================
-// SAVE TO FILE
+// OPSLAAN IN EEN BESTAND
 // ============================================================
 
 // Vereiste 47: useful usage of (modern) file-I/O
@@ -988,7 +988,7 @@ bool Preset::saveToFile(const QString& filePath,
 }
 
 // ============================================================
-// LOAD FROM FILE
+// LADEN UIT EEN BESTAND
 // ============================================================
 
 // Vereiste 48: useful exception handling

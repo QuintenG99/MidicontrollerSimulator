@@ -18,7 +18,7 @@ RenamePresetCommand::RenamePresetCommand(
 }
 
 // ============================================================
-// EXECUTE
+// UITVOEREN
 // ============================================================
 
 bool RenamePresetCommand::execute()

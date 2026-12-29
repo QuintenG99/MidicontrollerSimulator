@@ -17,7 +17,7 @@ namespace Gui
 using namespace Configuration;
 
 // ============================================================
-// HELPER FUNCTIONS
+// HULPFUNCTIES
 // ============================================================
 
 namespace
@@ -120,7 +120,7 @@ DebugConfigurationViewer::DebugConfigurationViewer(
     setupPresetTree();
 
     // ========================================================
-    // AUTOMATIC CONFIGURATION REFRESH
+    // CONFIGURATIE AUTOMATISCH VERVERSEN
     // ========================================================
 
     refreshTimer = new QTimer(this);
@@ -132,7 +132,7 @@ DebugConfigurationViewer::DebugConfigurationViewer(
 
     refreshTimer->start(500);
 
-    // Initial configuration display.
+    // Eerste weergave van de configuratie.
 
     refreshConfiguration();
 }
@@ -147,7 +147,7 @@ DebugConfigurationViewer::~DebugConfigurationViewer()
 }
 
 // ============================================================
-// TREE SETUP
+// BOOM OPBOUWEN
 // ============================================================
 
 void DebugConfigurationViewer::setupTree()
@@ -167,7 +167,7 @@ void DebugConfigurationViewer::setupTree()
     ui->treeConfiguration->setColumnWidth(0, 180);
 
     // ========================================================
-    // SELECTION
+    // KEUZE
     // ========================================================
 
     ui->treeConfiguration->setSelectionMode(
@@ -179,7 +179,7 @@ void DebugConfigurationViewer::setupTree()
         );
 
     // ========================================================
-    // KEYBOARD EVENTS
+    // TOETSENBORD
     // ========================================================
 
     ui->treeConfiguration->installEventFilter(this);
@@ -202,7 +202,7 @@ bool DebugConfigurationViewer::eventFilter(
         QKeyEvent *keyEvent = static_cast<QKeyEvent*>(event);
 
         // ====================================================
-        // CTRL + C : COPY SELECTED ITEMS
+        // CTRL + C : GESELECTEERDE ITEMS KOPIËREN
         // ====================================================
 
         if (keyEvent->matches(QKeySequence::Copy))
@@ -212,7 +212,7 @@ bool DebugConfigurationViewer::eventFilter(
         }
 
         // ====================================================
-        // ESC : CLEAR SELECTION
+        // ESC : SELECTIE WISSEN
         // ====================================================
 
         if (keyEvent->key() == Qt::Key_Escape)
@@ -226,7 +226,7 @@ bool DebugConfigurationViewer::eventFilter(
 }
 
 // ============================================================
-// COPY SELECTED ITEMS
+// GESELECTEERDE ITEMS KOPIËREN
 // ============================================================
 
 void DebugConfigurationViewer::copySelectedItems()
@@ -256,7 +256,7 @@ void DebugConfigurationViewer::copySelectedItems()
 }
 
 // ============================================================
-// REFRESH CONFIGURATION
+// CONFIGURATIE VERVERSEN
 // ============================================================
 
 void DebugConfigurationViewer::refreshConfiguration()
@@ -264,14 +264,14 @@ void DebugConfigurationViewer::refreshConfiguration()
     QTreeWidget *tree = ui->treeConfiguration;
 
     // ========================================================
-    // DO NOT REFRESH WHILE ITEMS ARE SELECTED
+    // NIET VERVERSEN ZOLANG ER ITEMS GESELECTEERD ZIJN
     // ========================================================
 
     if (!tree->selectedItems().isEmpty())
         return;
 
     // ========================================================
-    // SAVE CURRENT EXPANSION STATES
+    // ONTHOUDEN WELKE ONDERDELEN OPENGEKLAPT ZIJN
     // ========================================================
 
     QHash<QString, bool> expandedStates;
@@ -317,7 +317,7 @@ void DebugConfigurationViewer::refreshConfiguration()
     }
 
     // ========================================================
-    // REBUILD TREE
+    // BOOM OPNIEUW OPBOUWEN
     // ========================================================
 
     tree->setUpdatesEnabled(false);
@@ -325,25 +325,25 @@ void DebugConfigurationViewer::refreshConfiguration()
     tree->clear();
 
     // ========================================================
-    // GENERAL
+    // ALGEMEEN
     // ========================================================
 
     displayGeneralConfiguration();
 
     // ========================================================
-    // BANKS
+    // BANKEN
     // ========================================================
 
     displayBanks();
 
     // ========================================================
-    // GENERAL BUTTONS
+    // ALGEMENE KNOPPEN
     // ========================================================
 
     displayButtons();
 
     // ========================================================
-    // RESTORE EXPANSION STATES
+    // OPENGEKLAPTE ONDERDELEN HERSTELLEN
     // ========================================================
 
     if (previousTreeExists)
@@ -386,7 +386,7 @@ void DebugConfigurationViewer::refreshConfiguration()
     }
     else
     {
-        // Initial display only.
+        // Alleen voor de eerste weergave.
 
         tree->expandToDepth(1);
     }
@@ -395,7 +395,7 @@ void DebugConfigurationViewer::refreshConfiguration()
 }
 
 // ============================================================
-// GENERAL CONFIGURATION
+// ALGEMENE CONFIGURATIE
 // ============================================================
 
 void DebugConfigurationViewer::displayGeneralConfiguration()
@@ -419,7 +419,7 @@ void DebugConfigurationViewer::displayGeneralConfiguration()
 }
 
 // ============================================================
-// BANKS
+// BANKEN
 // ============================================================
 
 void DebugConfigurationViewer::displayBanks()
@@ -483,7 +483,7 @@ void DebugConfigurationViewer::displayBank(uint8_t bankNumber)
         );
 
     // ========================================================
-    // ACTIVE ENCODERS
+    // ACTIEVE ENCODERS
     // ========================================================
 
     uint8_t activeEncoderCount = 0;
@@ -602,14 +602,14 @@ void DebugConfigurationViewer::displayEncoder(
         );
 
     // ========================================================
-    // ENCODER BUTTON
+    // ENCODERKNOP
     // ========================================================
 
     displayEncoderButton(bankNumber, position);
 }
 
 // ============================================================
-// ENCODER BUTTON
+// ENCODERKNOP
 // ============================================================
 
 void DebugConfigurationViewer::displayEncoderButton(
@@ -681,7 +681,7 @@ void DebugConfigurationViewer::displayEncoderButton(
 }
 
 // ============================================================
-// GENERAL BUTTONS
+// ALGEMENE KNOPPEN
 // ============================================================
 
 void DebugConfigurationViewer::displayButtons()
@@ -700,7 +700,7 @@ void DebugConfigurationViewer::displayButtons()
 }
 
 // ============================================================
-// BUTTON
+// KNOP
 // ============================================================
 
 void DebugConfigurationViewer::displayButton(uint8_t buttonNumber)
@@ -768,7 +768,7 @@ void DebugConfigurationViewer::displayButton(uint8_t buttonNumber)
         );
 
     // ========================================================
-    // TARGET BANK
+    // DOELBANK
     // ========================================================
 
     addProperty(
@@ -778,7 +778,7 @@ void DebugConfigurationViewer::displayButton(uint8_t buttonNumber)
         );
 
     // ========================================================
-    // MULTIFUNCTIONAL BUTTON
+    // MULTIFUNCTIONELE KNOP
     // ========================================================
 
     if (buttonNumber == 73)
@@ -812,7 +812,7 @@ void DebugConfigurationViewer::displayButton(uint8_t buttonNumber)
 }
 
 // ============================================================
-// PRESET MANAGER DEBUG SETUP
+// DEBUG VAN HET PRESETBEHEER OPBOUWEN
 // ============================================================
 
 void DebugConfigurationViewer::setupPresetTree()
@@ -835,7 +835,7 @@ void DebugConfigurationViewer::setupPresetTree()
     tree->setColumnWidth(0, 180);
 
     // ========================================================
-    // PRESET SAVED
+    // PRESET OPGESLAGEN
     // ========================================================
 
     statusPresetSaved = new QTreeWidgetItem(tree);
@@ -843,7 +843,7 @@ void DebugConfigurationViewer::setupPresetTree()
     statusPresetSaved->setText(0, "Preset Saved");
 
     // ========================================================
-    // JSON CREATED
+    // JSON GEMAAKT
     // ========================================================
 
     statusJsonCreated = new QTreeWidgetItem(tree);
@@ -851,7 +851,7 @@ void DebugConfigurationViewer::setupPresetTree()
     statusJsonCreated->setText(0, "JSON Created");
 
     // ========================================================
-    // PRESET RENAMED
+    // PRESET HERNOEMD
     // ========================================================
 
     statusPresetRenamed = new QTreeWidgetItem(tree);
@@ -859,7 +859,7 @@ void DebugConfigurationViewer::setupPresetTree()
     statusPresetRenamed->setText(0, "Preset Renamed");
 
     // ========================================================
-    // PRESET DELETED
+    // PRESET VERWIJDERD
     // ========================================================
 
     statusPresetDeleted = new QTreeWidgetItem(tree);
@@ -867,7 +867,7 @@ void DebugConfigurationViewer::setupPresetTree()
     statusPresetDeleted->setText(0, "Preset Deleted");
 
     // ========================================================
-    // PRESET RECEIVED
+    // PRESET ONTVANGEN
     // ========================================================
 
     statusPresetReceived = new QTreeWidgetItem(tree);
@@ -875,7 +875,7 @@ void DebugConfigurationViewer::setupPresetTree()
     statusPresetReceived->setText(0, "Preset Received");
 
     // ========================================================
-    // INITIAL STATUS
+    // BEGINSTATUS
     // ========================================================
 
     setPresetSavedStatus(false);
@@ -890,7 +890,7 @@ void DebugConfigurationViewer::setupPresetTree()
 }
 
 // ============================================================
-// UPDATE PRESET STATUS
+// PRESETSTATUS BIJWERKEN
 // ============================================================
 
 void DebugConfigurationViewer::updatePresetStatus(
@@ -908,7 +908,7 @@ void DebugConfigurationViewer::updatePresetStatus(
 }
 
 // ============================================================
-// PRESET SAVED STATUS
+// STATUS: PRESET OPGESLAGEN
 // ============================================================
 
 void DebugConfigurationViewer::setPresetSavedStatus(bool success)
@@ -920,7 +920,7 @@ void DebugConfigurationViewer::setPresetSavedStatus(bool success)
 }
 
 // ============================================================
-// JSON CREATED STATUS
+// STATUS: JSON GEMAAKT
 // ============================================================
 
 void DebugConfigurationViewer::setJsonCreatedStatus(bool success)
@@ -932,7 +932,7 @@ void DebugConfigurationViewer::setJsonCreatedStatus(bool success)
 }
 
 // ============================================================
-// PRESET RENAMED STATUS
+// STATUS: PRESET HERNOEMD
 // ============================================================
 
 void DebugConfigurationViewer::setPresetRenamedStatus(bool success)
@@ -944,7 +944,7 @@ void DebugConfigurationViewer::setPresetRenamedStatus(bool success)
 }
 
 // ============================================================
-// PRESET DELETED STATUS
+// STATUS: PRESET VERWIJDERD
 // ============================================================
 
 void DebugConfigurationViewer::setPresetDeletedStatus(bool success)
@@ -956,7 +956,7 @@ void DebugConfigurationViewer::setPresetDeletedStatus(bool success)
 }
 
 // ============================================================
-// PRESET RECEIVED STATUS
+// STATUS: PRESET ONTVANGEN
 // ============================================================
 
 void DebugConfigurationViewer::setPresetReceivedStatus(bool success)

@@ -26,7 +26,7 @@ private slots:
         QCOMPARE(message.getValue(), 127);
     }
 
-    // Every row below runs checksLimits() once
+    // Elke rij hieronder voert checksLimits() één keer uit
     void checksLimits_data()
     {
         QTest::addColumn<int>("channel");

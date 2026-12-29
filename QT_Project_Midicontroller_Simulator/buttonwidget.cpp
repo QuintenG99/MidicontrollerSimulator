@@ -23,7 +23,7 @@ namespace Gui
 using namespace Configuration;
 
 // ============================================================
-// OPTIONAL MIDI NOTE CONVERSION
+// OPTIONELE MIDI-NOOT OMZETTEN
 // ============================================================
 
 static std::optional<uint8_t> midiNoteFromSpinBox(
@@ -59,11 +59,11 @@ ButtonWidget::ButtonWidget(QWidget *parent)
     ui->setupUi(this);
 
     // ========================================================
-    // OPTIONAL MIDI NOTE CONFIGURATION
+    // CONFIGURATIE VAN DE OPTIONELE MIDI-NOOT
     // ========================================================
 
-    // -1 represents no MIDI Note.
-    // 0 through 127 are valid MIDI Notes.
+    // -1 betekent geen MIDI-noot.
+    // 0 tot en met 127 zijn geldige MIDI-noten.
 
     for (int i = 1; i <= 8; i++) {
 
@@ -84,7 +84,7 @@ ButtonWidget::ButtonWidget(QWidget *parent)
     ui->spinMidiNoteMulti->setValue(-1);
 
     // ========================================================
-    // INITIALIZATION
+    // INITIALISATIE
     // ========================================================
 
     setupMidiChannels();
@@ -116,7 +116,7 @@ ButtonWidget::~ButtonWidget()
 }
 
 // ============================================================
-// MIDI CHANNELS
+// MIDI-KANALEN
 // ============================================================
 
 void ButtonWidget::setupMidiChannels()
@@ -140,7 +140,7 @@ void ButtonWidget::setupMidiChannels()
 
         channelSpin->setRange(1, 16);
 
-        // Place the channel between the name and the MIDI note.
+        // Zet het kanaal tussen de naam en de MIDI-noot.
 
         form->insertRow(1, "MIDI Channel", channelSpin);
 
@@ -161,7 +161,7 @@ void ButtonWidget::setupMidiChannels()
 }
 
 // ============================================================
-// BUTTON SELECTION
+// KEUZE VAN DE KNOPPEN
 // ============================================================
 
 void ButtonWidget::setupButtonSelection()
@@ -202,7 +202,7 @@ void ButtonWidget::setupButtonSelection()
 }
 
 // ============================================================
-// UPDATE BUTTON TABS
+// KNOPTABBLADEN BIJWERKEN
 // ============================================================
 
 void ButtonWidget::updateButtonTabs()
@@ -289,7 +289,7 @@ void ButtonWidget::updateButtonTabs()
 }
 
 // ============================================================
-// UPDATE REGULAR BUTTON ACTIVATION
+// ACTIVERING VAN EEN GEWONE KNOP BIJWERKEN
 // ============================================================
 
 void ButtonWidget::updateButtonActiveState(
@@ -304,7 +304,7 @@ void ButtonWidget::updateButtonActiveState(
 }
 
 // ============================================================
-// UPDATE MULTIFUNCTIONAL BUTTON ACTIVATION
+// ACTIVERING VAN DE MULTIFUNCTIONELE KNOP BIJWERKEN
 // ============================================================
 
 void ButtonWidget::updateMultifunctionalActiveState(bool active)
@@ -317,7 +317,7 @@ void ButtonWidget::updateMultifunctionalActiveState(bool active)
 }
 
 // ============================================================
-// BUTTON NAME MANAGEMENT
+// BEHEER VAN DE KNOPNAMEN
 // ============================================================
 
 void ButtonWidget::setupButtonNames()
@@ -360,7 +360,7 @@ void ButtonWidget::setupButtonNames()
 }
 
 // ============================================================
-// UPDATE REGULAR BUTTON TAB NAME
+// NAAM VAN HET TABBLAD VAN EEN GEWONE KNOP BIJWERKEN
 // ============================================================
 
 void ButtonWidget::updateButtonTabName(int buttonNumber)
@@ -394,7 +394,7 @@ void ButtonWidget::updateButtonTabName(int buttonNumber)
 }
 
 // ============================================================
-// UPDATE MULTIFUNCTIONAL TAB NAME
+// NAAM VAN HET MULTIFUNCTIONELE TABBLAD BIJWERKEN
 // ============================================================
 
 void ButtonWidget::updateMultifunctionalTabName()
@@ -417,7 +417,7 @@ void ButtonWidget::updateMultifunctionalTabName()
 }
 
 // ============================================================
-// BUTTON CONNECTIONS
+// VERBINDINGEN VAN DE KNOPPEN
 // ============================================================
 
 void ButtonWidget::setupButtonConnections()
@@ -486,7 +486,7 @@ void ButtonWidget::setupButtonConnections()
 }
 
 // ============================================================
-// MULTIFUNCTIONAL BUTTON CONNECTIONS
+// VERBINDINGEN VAN DE MULTIFUNCTIONELE KNOP
 // ============================================================
 
 void ButtonWidget::setupMultifunctionalButtonConnections()
@@ -519,7 +519,7 @@ void ButtonWidget::setupMultifunctionalButtonConnections()
 }
 
 // ============================================================
-// BUTTON STATE MANAGEMENT
+// BEHEER VAN DE KNOPTOESTAND
 // ============================================================
 
 void ButtonWidget::updateButtonState(int buttonNumber)
@@ -576,7 +576,7 @@ void ButtonWidget::updateButtonState(int buttonNumber)
 }
 
 // ============================================================
-// MULTIFUNCTIONAL BUTTON STATE
+// TOESTAND VAN DE MULTIFUNCTIONELE KNOP
 // ============================================================
 
 void ButtonWidget::updateMultifunctionalButtonState()
@@ -599,7 +599,7 @@ void ButtonWidget::updateMultifunctionalButtonState()
 }
 
 // ============================================================
-// BANK RESET CONFIGURATION
+// CONFIGURATIE VAN BANK RESET
 // ============================================================
 
 void ButtonWidget::setupBankResetConfiguration()
@@ -699,7 +699,7 @@ void ButtonWidget::setupBankResetConfiguration()
 }
 
 // ============================================================
-// UPDATE BANK RESET VISIBILITY
+// ZICHTBAARHEID VAN BANK RESET BIJWERKEN
 // ============================================================
 
 void ButtonWidget::updateBankResetVisibility()
@@ -718,7 +718,7 @@ void ButtonWidget::updateBankResetVisibility()
 }
 
 // ============================================================
-// UPDATE BANK RESET SELECTION
+// KEUZE VAN BANK RESET BIJWERKEN
 // ============================================================
 
 void ButtonWidget::updateBankResetSelection()
@@ -729,8 +729,8 @@ void ButtonWidget::updateBankResetSelection()
 
     for (QCheckBox *checkbox : bankResetCheckboxes) {
 
-        // "Current Bank" and "All Banks" replace the individual selection.
-        // A disabled checkbox that stays checked would still be saved.
+        // "Current Bank" en "All Banks" vervangen de keuze per bank.
+        // Een uitgeschakeld vakje dat aangevinkt blijft, zou toch bewaard worden.
 
         if (specialSelection) {
 
@@ -744,7 +744,7 @@ void ButtonWidget::updateBankResetSelection()
 }
 
 // ============================================================
-// UPDATE INDIVIDUAL BANK CHECKBOXES
+// VAKJES PER BANK BIJWERKEN
 // ============================================================
 
 void ButtonWidget::updateBankResetBanks()
@@ -831,7 +831,7 @@ void ButtonWidget::updateBankResetBanks()
 }
 
 // ============================================================
-// SET REGULAR BUTTON CONFIGURATION
+// CONFIGURATIE VAN EEN GEWONE KNOP INSTELLEN
 // ============================================================
 
 void ButtonWidget::setButtonConfiguration(
@@ -842,7 +842,7 @@ void ButtonWidget::setButtonConfiguration(
         return;
     }
 
-    // Prevent configuration loading from emitting signals.
+    // Voorkom dat het laden van de configuratie signalen verstuurt.
 
     QSignalBlocker blocker(this);
 
@@ -881,21 +881,21 @@ void ButtonWidget::setButtonConfiguration(
         return;
     }
 
-    // NAME
+    // NAAM
 
     nameEdit->setText(config.name);
 
-    // MIDI CHANNEL
+    // MIDI-KANAAL
 
     midiChannelSpins[buttonNumber - 1]->setValue(config.midiChannel);
 
-    // MIDI NOTE
+    // MIDI-NOOT
 
     midiNoteSpin->setValue(
         midiNoteToSpinBox(config.midiNote)
         );
 
-    // FUNCTION
+    // FUNCTIE
 
     if (config.function == ButtonFunction::BANK_CHANGE) {
         functionCombo->setCurrentIndex(1);
@@ -903,7 +903,7 @@ void ButtonWidget::setButtonConfiguration(
         functionCombo->setCurrentIndex(0);
     }
 
-    // MODE
+    // MODUS
 
     if (config.mode == ButtonMode::ON_OFF) {
         modeCombo->setCurrentIndex(1);
@@ -911,7 +911,7 @@ void ButtonWidget::setButtonConfiguration(
         modeCombo->setCurrentIndex(0);
     }
 
-    // TARGET BANK
+    // DOELBANK
 
     int bankIndex = bankCombo->findData(config.targetBank);
 
@@ -919,11 +919,11 @@ void ButtonWidget::setButtonConfiguration(
         bankCombo->setCurrentIndex(bankIndex);
     }
 
-    // ACTIVE
+    // ACTIEF
 
     activeCheckbox->setChecked(config.active);
 
-    // UPDATE VISUAL STATE
+    // WEERGAVE BIJWERKEN
 
     updateButtonState(buttonNumber);
 
@@ -933,7 +933,7 @@ void ButtonWidget::setButtonConfiguration(
 }
 
 // ============================================================
-// SET MULTIFUNCTIONAL BUTTON CONFIGURATION
+// CONFIGURATIE VAN DE MULTIFUNCTIONELE KNOP INSTELLEN
 // ============================================================
 
 void ButtonWidget::setMultifunctionalButtonConfiguration(
@@ -941,21 +941,21 @@ void ButtonWidget::setMultifunctionalButtonConfiguration(
 {
     QSignalBlocker blocker(this);
 
-    // NAME
+    // NAAM
 
     ui->lineEditButtonNameMulti->setText(config.name);
 
-    // MIDI CHANNEL
+    // MIDI-KANAAL
 
     midiChannelSpins[8]->setValue(config.midiChannel);
 
-    // MIDI NOTE
+    // MIDI-NOOT
 
     ui->spinMidiNoteMulti->setValue(
         midiNoteToSpinBox(config.midiNote)
         );
 
-    // FUNCTION
+    // FUNCTIE
 
     if (config.function == ButtonFunction::BANK_RESET) {
         ui->comboFunctionMulti->setCurrentIndex(1);
@@ -963,7 +963,7 @@ void ButtonWidget::setMultifunctionalButtonConfiguration(
         ui->comboFunctionMulti->setCurrentIndex(0);
     }
 
-    // MODE
+    // MODUS
 
     if (config.mode == ButtonMode::ON_OFF) {
         ui->comboModeMulti->setCurrentIndex(1);
@@ -971,23 +971,23 @@ void ButtonWidget::setMultifunctionalButtonConfiguration(
         ui->comboModeMulti->setCurrentIndex(0);
     }
 
-    // ACTIVE
+    // ACTIEF
 
     ui->checkMultifunctional->setChecked(config.active);
 
-    // RESET CURRENT BANK
+    // HUIDIGE BANK RESETTEN
 
     checkResetCurrentBank->setChecked(
         config.resetCurrentBank
         );
 
-    // RESET ALL BANKS
+    // ALLE BANKEN RESETTEN
 
     checkResetAllBanks->setChecked(
         config.resetAllBanks
         );
 
-    // RESET INDIVIDUAL BANKS
+    // AFZONDERLIJKE BANKEN RESETTEN
 
     for (QCheckBox *checkbox : bankResetCheckboxes) {
 
@@ -999,7 +999,7 @@ void ButtonWidget::setMultifunctionalButtonConfiguration(
             );
     }
 
-    // UPDATE VISUAL STATE
+    // WEERGAVE BIJWERKEN
 
     updateBankResetSelection();
 
@@ -1011,7 +1011,7 @@ void ButtonWidget::setMultifunctionalButtonConfiguration(
 }
 
 // ============================================================
-// CONFIGURATION RETRIEVAL
+// CONFIGURATIE OPVRAGEN
 // ============================================================
 
 ButtonWidget::ButtonConfiguration
@@ -1083,7 +1083,7 @@ ButtonWidget::getButtonConfiguration(int buttonNumber) const
 }
 
 // ============================================================
-// MULTIFUNCTIONAL CONFIGURATION
+// CONFIGURATIE VAN DE MULTIFUNCTIONELE KNOP
 // ============================================================
 
 ButtonWidget::ButtonConfiguration
@@ -1135,7 +1135,7 @@ ButtonWidget::getMultifunctionalConfiguration() const
 }
 
 // ============================================================
-// PUBLIC CONFIGURATION GETTERS
+// PUBLIEKE GETTERS VAN DE CONFIGURATIE
 // ============================================================
 
 ButtonWidget::ButtonConfiguration
@@ -1155,7 +1155,7 @@ ButtonWidget::multifunctionalButtonConfiguration() const
 }
 
 // ============================================================
-// ACTIVE BUTTON GETTERS
+// GETTERS VOOR ACTIEVE KNOPPEN
 // ============================================================
 
 bool ButtonWidget::isButtonActive(int buttonNumber) const
@@ -1192,14 +1192,14 @@ QList<int> ButtonWidget::activeButtons() const
 }
 
 // ============================================================
-// AVAILABLE BANKS
+// BESCHIKBARE BANKEN
 // ============================================================
 
 void ButtonWidget::setAvailableBanks(const QStringList &bankNames)
 {
     availableBankNames = bankNames;
 
-    // UPDATE REGULAR BUTTON BANK COMBOBOXES
+    // BANKKEUZELIJSTEN VAN DE GEWONE KNOPPEN BIJWERKEN
 
     for (int i = 1; i <= 8; i++) {
 
@@ -1242,11 +1242,11 @@ void ButtonWidget::setAvailableBanks(const QStringList &bankNames)
         bankCombo->setCurrentIndex(newIndex);
     }
 
-    // UPDATE BANK RESET CHECKBOXES
+    // VAKJES VAN BANK RESET BIJWERKEN
 
     updateBankResetBanks();
 
-    // NOTIFY CONFIGURATION CHANGES
+    // WIJZIGINGEN IN DE CONFIGURATIE MELDEN
 
     for (int i = 1; i <= 8; i++) {
         emit buttonConfigurationChanged(i);

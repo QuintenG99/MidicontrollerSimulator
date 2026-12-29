@@ -24,7 +24,7 @@ private:
     // Vereiste 46: useful usage of nullptr
     // Voor de eerste upload bestaat er nog geen bank, maar de 8 encoders moeten wel al getekend worden.
     // nullptr betekent hier "geen bank": de widget controleert dat en laat dan alle leds uit.
-    // nullptr when no bank is uploaded
+    // nullptr als er geen bank geüpload is
     Sim_Bank* bank;
     const Configuration::IDManager& idManager;
 
@@ -49,16 +49,16 @@ public:
 
     Sim_EncoderWidget* getEncoderWidget(uint8_t position);
 
-    // Show another bank on the same eight knobs
+    // Toont een andere bank op dezelfde acht draaiknoppen
     void showBank(Sim_Bank* newBank);
 
-    // Light the LEDs according to the encoder values
+    // Laat de leds branden volgens de waarden van de encoders
     void refreshLeds();
 
-    // The name of the encoder, or "Encoder 1" when it has no name
+    // De naam van de encoder, of "Encoder 1" als hij geen naam heeft
     static QString getEncoderName(const Sim_Encoder& encoder, uint8_t position);
 
-    // The name of the button, or the name of its encoder followed by "button"
+    // De naam van de knop, of de naam van zijn encoder gevolgd door "button"
     static QString getButtonName(Sim_Encoder& encoder, uint8_t position);
 
 signals:

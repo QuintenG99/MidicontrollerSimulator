@@ -22,21 +22,21 @@ public:
     ~BankWidget();
 
     // ========================================================
-    // BANK NAME
+    // BANKNAAM
     // ========================================================
 
     void setBankName(const QString &name);
     QString bankName() const;
 
     // ========================================================
-    // ACTIVE ENCODERS
+    // ACTIEVE ENCODERS
     // ========================================================
 
     void setActiveEncoders(const QList<int> &encoders);
     QList<int> activeEncoders() const;
 
     // ========================================================
-    // BANK LED COLOR
+    // LEDKLEUR VAN DE BANK
     // ========================================================
 
     void setBankLedColorEnabled(bool enabled);
@@ -48,19 +48,19 @@ public:
 signals:
 
     // ========================================================
-    // BANK NAME
+    // BANKNAAM
     // ========================================================
 
     void bankNameChanged(const QString &name);
 
     // ========================================================
-    // ACTIVE ENCODERS
+    // ACTIEVE ENCODERS
     // ========================================================
 
     void activeEncodersChanged(const QList<int> &encoders);
 
     // ========================================================
-    // BANK LED COLOR
+    // LEDKLEUR VAN DE BANK
     // ========================================================
 
     void bankLedColorEnabledChanged(bool enabled);

@@ -49,13 +49,13 @@ public:
 private:
 
     // ========================================================
-    // ID MANAGEMENT
+    // ID-BEHEER
     // ========================================================
 
     Configuration::IDManager idManager;
 
     // ========================================================
-    // DIGITAL CLONE
+    // DIGITALE KLOON
     // ========================================================
 
     Simulation::Sim_Controller simController;
@@ -63,7 +63,7 @@ private:
     Simulation::Sim_ControllerWidget *simControllerWidget = nullptr;
 
     // ========================================================
-    // PRESET MANAGEMENT
+    // PRESETBEHEER
     // ========================================================
 
     Presets::PresetManager presetManager;
@@ -79,28 +79,28 @@ private:
     Ui::MainWindow *ui;
 
     // ========================================================
-    // CONFIGURATION EDITOR
+    // CONFIGURATIE-EDITOR
     // ========================================================
 
     ConfigurationEditor *configurationEditor = nullptr;
 
     // ========================================================
-    // DEBUG CONFIGURATION VIEWER
+    // DEBUGWEERGAVE VAN DE CONFIGURATIE
     // ========================================================
 
     DebugConfigurationViewer *debugConfigurationViewer = nullptr;
 
     // ========================================================
-    // MIDI MONITOR
+    // MIDI-MONITOR
     // ========================================================
 
     MidiMonitorWidget *midiMonitorWidget = nullptr;
 
-    // Sends the MIDI messages from its own thread
+    // Verstuurt de MIDI-berichten vanuit een eigen thread
     Midi::MidiSender midiSender;
 
     // ========================================================
-    // PRIVATE FUNCTIONS
+    // PRIVATE FUNCTIES
     // ========================================================
 
     void savePreset();
@@ -110,7 +110,7 @@ private:
 signals:
 
     // ========================================================
-    // PRESET DEBUG SIGNALS
+    // DEBUGSIGNALEN VAN DE PRESETS
     // ========================================================
 
     void presetSavedStatusChanged(bool success);

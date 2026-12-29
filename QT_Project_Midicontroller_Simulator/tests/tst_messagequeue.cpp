@@ -32,7 +32,7 @@ private slots:
         QCOMPARE(message, 2);
     }
 
-    // Messages that are waiting may not get lost when the program closes
+    // Wachtende berichten mogen niet verloren gaan als het programma sluit
     void canBeReadAfterClose()
     {
         MessageQueue<int> queue;
@@ -48,7 +48,7 @@ private slots:
         QVERIFY(!queue.waitAndPop(message));
     }
 
-    // Without this the program would hang when it closes
+    // Zonder dit zou het programma blijven hangen bij het afsluiten
     void closeWakesAWaitingThread()
     {
         MessageQueue<int> queue;

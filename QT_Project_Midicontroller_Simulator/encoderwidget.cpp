@@ -24,7 +24,7 @@ EncoderWidget::EncoderWidget(QWidget *parent)
     ui->setupUi(this);
 
     // ========================================================
-    // WIDGET SIZE POLICY
+    // GROOTTE VAN DE WIDGET
     // ========================================================
 
     setSizePolicy(
@@ -33,11 +33,11 @@ EncoderWidget::EncoderWidget(QWidget *parent)
         );
 
     // ========================================================
-    // OPTIONAL MIDI NOTE CONFIGURATION
+    // CONFIGURATIE VAN DE OPTIONELE MIDI-NOOT
     // ========================================================
 
-    // -1 represents no MIDI Note.
-    // 0 through 127 are valid MIDI Notes.
+    // -1 betekent geen MIDI-noot.
+    // 0 tot en met 127 zijn geldige MIDI-noten.
 
     ui->spinMidiNote->setRange(-1, 127);
     ui->spinMidiNote->setSpecialValueText("None");
@@ -45,11 +45,11 @@ EncoderWidget::EncoderWidget(QWidget *parent)
     ui->spinButtonMidiNote->setRange(-1, 127);
     ui->spinButtonMidiNote->setSpecialValueText("None");
 
-    // Encoder push button MIDI Note defaults to None.
+    // De MIDI-noot van de encoderknop staat standaard op None.
     ui->spinButtonMidiNote->setValue(-1);
 
     // ========================================================
-    // ENCODER NAME
+    // NAAM VAN DE ENCODER
     // ========================================================
 
     connect(ui->lineEditEncoderName,
@@ -58,7 +58,7 @@ EncoderWidget::EncoderWidget(QWidget *parent)
             &EncoderWidget::encoderNameChanged);
 
     // ========================================================
-    // MIDI CONFIGURATION
+    // MIDI-CONFIGURATIE
     // ========================================================
 
     connect(ui->spinMidiChannel,
@@ -77,8 +77,8 @@ EncoderWidget::EncoderWidget(QWidget *parent)
                 emit encoderMidiConfigurationChanged();
             });
 
-    // The minimum can never be higher than the maximum.
-    // Each spin box therefore limits the range of the other one.
+    // Het minimum kan nooit hoger zijn dan het maximum.
+    // Daarom begrenst elk invoerveld het bereik van het andere.
 
     connect(ui->spinMinimum,
             qOverload<int>(&QSpinBox::valueChanged),
@@ -101,7 +101,7 @@ EncoderWidget::EncoderWidget(QWidget *parent)
             });
 
     // ========================================================
-    // INDIVIDUAL LED COLOR ENABLE / DISABLE
+    // EIGEN LEDKLEUR AAN / UIT
     // ========================================================
 
     connect(ui->checkLedColor,
@@ -116,7 +116,7 @@ EncoderWidget::EncoderWidget(QWidget *parent)
             });
 
     // ========================================================
-    // LED COLOR SELECTION
+    // LEDKLEUR KIEZEN
     // ========================================================
 
     connect(ui->buttonChooseColor,
@@ -125,7 +125,7 @@ EncoderWidget::EncoderWidget(QWidget *parent)
             &EncoderWidget::chooseLedColor);
 
     // ========================================================
-    // ENCODER BUTTON ACTIVATION
+    // ENCODERKNOP ACTIVEREN
     // ========================================================
 
     connect(ui->checkEncoderButtonActive,
@@ -139,7 +139,7 @@ EncoderWidget::EncoderWidget(QWidget *parent)
             });
 
     // ========================================================
-    // ENCODER BUTTON CONFIGURATION
+    // CONFIGURATIE VAN DE ENCODERKNOP
     // ========================================================
 
     connect(ui->lineEditButtonName,
@@ -177,7 +177,7 @@ EncoderWidget::EncoderWidget(QWidget *parent)
             });
 
     // ========================================================
-    // INITIAL STATES
+    // BEGINTOESTAND
     // ========================================================
 
     updateLedColorState();
@@ -193,7 +193,7 @@ EncoderWidget::~EncoderWidget()
 }
 
 // ============================================================
-// ENCODER NAME
+// NAAM VAN DE ENCODER
 // ============================================================
 
 void EncoderWidget::setEncoderName(const QString &name)
@@ -209,7 +209,7 @@ QString EncoderWidget::encoderName() const
 }
 
 // ============================================================
-// MIDI CONFIGURATION
+// MIDI-CONFIGURATIE
 // ============================================================
 
 void EncoderWidget::setMidiChannel(int channel)
@@ -233,7 +233,7 @@ void EncoderWidget::setMidiCCRange(int minValue, int maxValue)
     QSignalBlocker blockerMinimum(ui->spinMinimum);
     QSignalBlocker blockerMaximum(ui->spinMaximum);
 
-    // Remove the old limits first, so every valid range can be loaded.
+    // Haal eerst de oude grenzen weg, zodat elk geldig bereik geladen kan worden.
 
     ui->spinMinimum->setRange(0, 127);
     ui->spinMaximum->setRange(0, 127);
@@ -241,7 +241,7 @@ void EncoderWidget::setMidiCCRange(int minValue, int maxValue)
     ui->spinMinimum->setValue(minValue);
     ui->spinMaximum->setValue(maxValue);
 
-    // Apply the limits that belong to the new range.
+    // Stel de grenzen in die bij het nieuwe bereik horen.
 
     ui->spinMinimum->setMaximum(maxValue);
     ui->spinMaximum->setMinimum(minValue);
@@ -273,7 +273,7 @@ int EncoderWidget::maxMidiCCValue() const
 }
 
 // ============================================================
-// BANK LED COLOR ENABLE / DISABLE
+// LEDKLEUR VAN DE BANK AAN / UIT
 // ============================================================
 
 void EncoderWidget::setBankLedColorEnabled(bool enabled)
@@ -286,7 +286,7 @@ void EncoderWidget::setBankLedColorEnabled(bool enabled)
 }
 
 // ============================================================
-// BANK LED COLOR
+// LEDKLEUR VAN DE BANK
 // ============================================================
 
 void EncoderWidget::setBankLedColor(const QColor &color)
@@ -300,7 +300,7 @@ void EncoderWidget::setBankLedColor(const QColor &color)
 }
 
 // ============================================================
-// INDIVIDUAL LED COLOR ENABLE / DISABLE
+// EIGEN LEDKLEUR AAN / UIT
 // ============================================================
 
 void EncoderWidget::setIndividualLedColorEnabled(bool enabled)
@@ -322,7 +322,7 @@ bool EncoderWidget::individualLedColorEnabled() const
 }
 
 // ============================================================
-// INDIVIDUAL LED COLOR
+// EIGEN LEDKLEUR
 // ============================================================
 
 void EncoderWidget::setLedColor(const QColor &color)
@@ -341,16 +341,16 @@ QColor EncoderWidget::ledColor() const
 }
 
 // ============================================================
-// UPDATE LED COLOR STATE
+// TOESTAND VAN DE LEDKLEUR BIJWERKEN
 // ============================================================
 
 void EncoderWidget::updateLedColorState()
 {
-    // Disable individual LED color when bank color is active.
+    // Schakel de eigen ledkleur uit als de kleur van de bank actief is.
 
     ui->checkLedColor->setEnabled(!bankLedColorActive);
 
-    // Individual color selection is only available when enabled.
+    // Een eigen kleur kiezen kan alleen als dat ingeschakeld is.
 
     ui->buttonChooseColor->setEnabled(
         !bankLedColorActive &&
@@ -359,14 +359,14 @@ void EncoderWidget::updateLedColorState()
 }
 
 // ============================================================
-// UPDATE COLOR PREVIEW
+// KLEURVOORBEELD BIJWERKEN
 // ============================================================
 
 void EncoderWidget::updateColorPreview()
 {
     QColor previewColor;
 
-    // Bank color takes priority over individual color.
+    // De kleur van de bank gaat voor op de eigen kleur.
 
     if (bankLedColorActive) {
 
@@ -388,7 +388,7 @@ void EncoderWidget::updateColorPreview()
 }
 
 // ============================================================
-// CHOOSE INDIVIDUAL LED COLOR
+// EIGEN LEDKLEUR KIEZEN
 // ============================================================
 
 void EncoderWidget::chooseLedColor()
@@ -410,7 +410,7 @@ void EncoderWidget::chooseLedColor()
 }
 
 // ============================================================
-// ENCODER BUTTON STATE
+// TOESTAND VAN DE ENCODERKNOP
 // ============================================================
 
 void EncoderWidget::updateButtonState()
@@ -421,7 +421,7 @@ void EncoderWidget::updateButtonState()
     bool encoderReset =
         ui->comboButtonFunction->currentIndex() == 0;
 
-    // FORCE MOMENTARY WHEN ENCODER RESET IS SELECTED
+    // MOMENTARY VERPLICHT ALS ENCODER RESET GEKOZEN IS
 
     if (encoderReset) {
 
@@ -430,7 +430,7 @@ void EncoderWidget::updateButtonState()
         ui->comboButtonMode->setCurrentIndex(0);
     }
 
-    // ENABLE / DISABLE BUTTON CONFIGURATION
+    // KNOPCONFIGURATIE IN- / UITSCHAKELEN
 
     ui->lineEditButtonName->setEnabled(buttonActive);
     ui->labelButtonName->setEnabled(buttonActive);
@@ -441,8 +441,8 @@ void EncoderWidget::updateButtonState()
     ui->comboButtonFunction->setEnabled(buttonActive);
     ui->labelButtonFunction->setEnabled(buttonActive);
 
-    // Mode is only available when the button is active
-    // and the selected function is not Encoder Reset.
+    // De modus is alleen beschikbaar als de knop actief is
+    // en de gekozen functie niet Encoder Reset is.
 
     ui->comboButtonMode->setEnabled(
         buttonActive && !encoderReset
@@ -454,7 +454,7 @@ void EncoderWidget::updateButtonState()
 }
 
 // ============================================================
-// SET ENCODER BUTTON CONFIGURATION
+// CONFIGURATIE VAN DE ENCODERKNOP INSTELLEN
 // ============================================================
 
 void EncoderWidget::setButtonConfiguration(
@@ -466,15 +466,15 @@ void EncoderWidget::setButtonConfiguration(
     QSignalBlocker blockerFunction(ui->comboButtonFunction);
     QSignalBlocker blockerMode(ui->comboButtonMode);
 
-    // BUTTON ACTIVATION
+    // KNOP ACTIVEREN
 
     ui->checkEncoderButtonActive->setChecked(config.active);
 
-    // BUTTON NAME
+    // NAAM VAN DE KNOP
 
     ui->lineEditButtonName->setText(config.name);
 
-    // MIDI NOTE
+    // MIDI-NOOT
 
     ui->spinButtonMidiNote->setValue(
         config.midiNote.has_value()
@@ -482,7 +482,7 @@ void EncoderWidget::setButtonConfiguration(
             : -1
         );
 
-    // FUNCTION
+    // FUNCTIE
 
     if (config.function == ButtonFunction::ENCODER_RESET) {
 
@@ -493,7 +493,7 @@ void EncoderWidget::setButtonConfiguration(
         ui->comboButtonFunction->setCurrentIndex(1);
     }
 
-    // MODE
+    // MODUS
 
     if (config.mode == ButtonMode::ON_OFF) {
 
@@ -508,7 +508,7 @@ void EncoderWidget::setButtonConfiguration(
 }
 
 // ============================================================
-// GET ENCODER BUTTON CONFIGURATION
+// CONFIGURATIE VAN DE ENCODERKNOP OPVRAGEN
 // ============================================================
 
 EncoderWidget::ButtonConfiguration
@@ -516,17 +516,17 @@ EncoderWidget::buttonConfiguration() const
 {
     ButtonConfiguration config;
 
-    // BUTTON ACTIVATION
+    // KNOP ACTIVEREN
 
     config.active =
         ui->checkEncoderButtonActive->isChecked();
 
-    // BUTTON NAME
+    // NAAM VAN DE KNOP
 
     config.name =
         ui->lineEditButtonName->text().trimmed();
 
-    // MIDI NOTE
+    // MIDI-NOOT
 
     int note = ui->spinButtonMidiNote->value();
 
@@ -535,7 +535,7 @@ EncoderWidget::buttonConfiguration() const
     else
         config.midiNote = static_cast<uint8_t>(note);
 
-    // FUNCTION
+    // FUNCTIE
 
     if (ui->comboButtonFunction->currentIndex() == 0) {
 
@@ -546,7 +546,7 @@ EncoderWidget::buttonConfiguration() const
         config.function = ButtonFunction::NOTE;
     }
 
-    // MODE
+    // MODUS
 
     if (ui->comboButtonMode->currentIndex() == 1) {
 

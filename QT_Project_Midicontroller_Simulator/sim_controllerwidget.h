@@ -27,7 +27,7 @@ class Sim_ControllerWidget : public QWidget
     Q_OBJECT
 
 private:
-    // Central simulation model
+    // Centraal simulatiemodel
     Sim_Controller& controller;
 
     const Configuration::IDManager& idManager;
@@ -35,29 +35,29 @@ private:
     // UI
     Ui::Sim_ControllerWidget* ui = nullptr;
 
-    // Visual widgets
+    // Zichtbare widgets
     Sim_LcdWidget* lcdWidget = nullptr;
     Sim_BankWidget* bankWidget = nullptr;
 
     std::array<Sim_ButtonWidget*, 9> buttonWidgets{};
 
-    // Component management
+    // Beheer van de onderdelen
     void setupComponents();
     void connectButton(Sim_ButtonWidget* buttonWidget, const Sim_Button& button, const QString& defaultName);
     void showButtonStatus(const Sim_Button& button, const QString& name);
 
-    // Bank functions of the buttons
+    // Bankfuncties van de knoppen
     void runBankFunction(const Sim_Button& button);
     void resetBanks(const Sim_Button& button);
 
-    // The previous values can only be restored directly after the reset
+    // De vorige waarden kunnen alleen meteen na de reset hersteld worden
     void endUndo();
 
-    // The value of each encoder: first the bank, then the position
+    // De waarde van elke encoder: eerst de bank, dan de positie
     using EncoderValues = std::array<std::array<uint8_t, 8>, 8>;
 
     EncoderValues getEncoderValues() const;
-    // Send the value of every encoder that has changed
+    // Stuurt de waarde van elke encoder die veranderd is
     bool sendChangedValues(const EncoderValues& oldValues);
 
     void sendNoteOff(Sim_Button& button, const QString& name);
@@ -75,11 +75,11 @@ public:
 
     ~Sim_ControllerWidget();
 
-    // Visualisation management
+    // Beheer van de weergave
     void clearVisualisation();
     void refreshFromController();
 
-    // Send a Note Off for every button that is still on
+    // Stuurt een Note Off voor elke knop die nog aan staat
     void stopNotes();
 
     // Getters
@@ -87,7 +87,7 @@ public:
     uint16_t getBankID() const;
 
 protected:
-    // Keep the proportions of the real controller
+    // Behoud de verhoudingen van de echte controller
     void resizeEvent(QResizeEvent* event) override;
 
 signals:

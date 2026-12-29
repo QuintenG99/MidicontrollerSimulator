@@ -32,7 +32,7 @@ PresetManagerWidget::PresetManagerWidget(
     ui->setupUi(this);
 
     // ========================================================
-    // CONNECT BUTTONS
+    // KNOPPEN VERBINDEN
     // ========================================================
 
     connect(
@@ -57,7 +57,7 @@ PresetManagerWidget::PresetManagerWidget(
         );
 
     // ========================================================
-    // UPDATE BUTTONS WHEN SELECTION CHANGES
+    // KNOPPEN BIJWERKEN ALS DE KEUZE VERANDERT
     // ========================================================
 
     connect(
@@ -82,7 +82,7 @@ PresetManagerWidget::~PresetManagerWidget()
 }
 
 // ============================================================
-// SELECTED PRESET
+// GEKOZEN PRESET
 // ============================================================
 
 std::optional<uint16_t>
@@ -102,7 +102,7 @@ PresetManagerWidget::getSelectedPresetID() const
 }
 
 // ============================================================
-// BUTTON STATES
+// TOESTAND VAN DE KNOPPEN
 // ============================================================
 
 void PresetManagerWidget::updateButtonStates()
@@ -119,7 +119,7 @@ void PresetManagerWidget::updateButtonStates()
 }
 
 // ============================================================
-// REFRESH PRESET LIST
+// PRESETLIJST VERVERSEN
 // ============================================================
 
 void PresetManagerWidget::refreshPresets()
@@ -136,10 +136,10 @@ void PresetManagerWidget::refreshPresets()
         QListWidgetItem *item =
             new QListWidgetItem(preset.name);
 
-        // Store the preset ID separately from its displayed name.
+        // Bewaar het preset-ID apart van de getoonde naam.
         item->setData(Qt::UserRole, preset.id);
 
-        // Show the ID as additional information.
+        // Toon het ID als extra informatie.
         item->setToolTip(
             QString("Preset ID: %1").arg(preset.id)
             );
@@ -151,7 +151,7 @@ void PresetManagerWidget::refreshPresets()
 }
 
 // ============================================================
-// RUN COMMAND
+// COMMANDO UITVOEREN
 // ============================================================
 
 // Vereiste 5: useful and correct polymorphism (explain why)
@@ -186,7 +186,7 @@ bool PresetManagerWidget::runCommand(
 }
 
 // ============================================================
-// RENAME PRESET
+// PRESET HERNOEMEN
 // ============================================================
 
 void PresetManagerWidget::renameSelectedPreset()
@@ -227,7 +227,7 @@ void PresetManagerWidget::renameSelectedPreset()
     }
 
     // ========================================================
-    // EXECUTE RENAME COMMAND
+    // COMMANDO HERNOEMEN UITVOEREN
     // ========================================================
 
     RenamePresetCommand command(
@@ -243,7 +243,7 @@ void PresetManagerWidget::renameSelectedPreset()
         );
 
     // ========================================================
-    // EMIT DEBUG SIGNAL
+    // DEBUGSIGNAAL VERSTUREN
     // ========================================================
 
     emit presetRenamed(success);
@@ -255,7 +255,7 @@ void PresetManagerWidget::renameSelectedPreset()
 }
 
 // ============================================================
-// DELETE PRESET
+// PRESET VERWIJDEREN
 // ============================================================
 
 void PresetManagerWidget::deleteSelectedPreset()
@@ -284,7 +284,7 @@ void PresetManagerWidget::deleteSelectedPreset()
         return;
 
     // ========================================================
-    // EXECUTE DELETE COMMAND
+    // COMMANDO VERWIJDEREN UITVOEREN
     // ========================================================
 
     DeletePresetCommand command(
@@ -299,7 +299,7 @@ void PresetManagerWidget::deleteSelectedPreset()
         );
 
     // ========================================================
-    // EMIT DEBUG SIGNAL
+    // DEBUGSIGNAAL VERSTUREN
     // ========================================================
 
     emit presetDeleted(success);
@@ -311,7 +311,7 @@ void PresetManagerWidget::deleteSelectedPreset()
 }
 
 // ============================================================
-// UPLOAD PRESET
+// PRESET UPLOADEN
 // ============================================================
 
 void PresetManagerWidget::uploadSelectedPreset()
@@ -325,7 +325,7 @@ void PresetManagerWidget::uploadSelectedPreset()
         return;
 
     // ========================================================
-    // EXECUTE UPLOAD COMMAND
+    // COMMANDO UPLOADEN UITVOEREN
     // ========================================================
 
     UploadPresetCommand command(
@@ -341,7 +341,7 @@ void PresetManagerWidget::uploadSelectedPreset()
         );
 
     // ========================================================
-    // EMIT DEBUG SIGNAL
+    // DEBUGSIGNAAL VERSTUREN
     // ========================================================
 
     emit presetReceived(success);

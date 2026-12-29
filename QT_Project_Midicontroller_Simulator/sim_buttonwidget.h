@@ -50,7 +50,7 @@ private:
     Sim_Button& button;
     VisualStyle visualStyle;
 
-    // The square around the round button
+    // Het vierkant rond de ronde knop
     QRectF buttonArea() const;
 };
 } // namespace Simulation

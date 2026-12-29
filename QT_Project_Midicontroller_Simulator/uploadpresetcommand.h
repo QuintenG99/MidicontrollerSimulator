@@ -32,7 +32,7 @@ public:
         std::function<void(const QJsonObject&)> uploadHandler
         );
 
-    // Execute command
+    // Commando uitvoeren
     bool execute() override;
 };
 } // namespace Presets

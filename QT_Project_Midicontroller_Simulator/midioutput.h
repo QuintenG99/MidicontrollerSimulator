@@ -16,7 +16,7 @@ class MidiOutput
 public:
     virtual ~MidiOutput() = default;
 
-    // Called from the worker thread of MidiSender
+    // Wordt opgeroepen vanuit de werkthread van MidiSender
     virtual void send(const QString& sourceName, const MidiMessage& message) = 0;
 };
 } // namespace Midi

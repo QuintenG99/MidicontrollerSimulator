@@ -15,7 +15,7 @@ Sim_Led::Sim_Led()
 {
 }
 
-// Constructor with ID
+// Constructor met ID
 Sim_Led::Sim_Led(uint16_t id)
     : id(id),
     active(false),
@@ -50,7 +50,7 @@ void Sim_Led::setColor(const Color& color)
     this->color = color;
 }
 
-// LED control
+// Bediening van de leds
 void Sim_Led::turnOn()
 {
     active = true;

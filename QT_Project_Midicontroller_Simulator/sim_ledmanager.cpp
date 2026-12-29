@@ -15,7 +15,7 @@ Sim_LedManager::Sim_LedManager(uint8_t ledRingNumber)
         throw std::out_of_range("Invalid LED ring number");
     }
 
-    // Assign global IDs to the 12 LEDs
+    // Geef de 12 leds een globaal ID
     uint16_t firstLedID = (ledRingNumber - 1) * LED_COUNT + 1;
 
     for (uint8_t i = 0; i < LED_COUNT; i++)
@@ -55,7 +55,7 @@ const Sim_Led* Sim_LedManager::getLed(uint8_t ledNumber) const
     return &leds[ledNumber - 1];
 }
 
-// LED control
+// Bediening van de leds
 void Sim_LedManager::turnOnAll()
 {
     for (Sim_Led& led : leds)

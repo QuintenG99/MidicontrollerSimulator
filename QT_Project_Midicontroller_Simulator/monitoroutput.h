@@ -7,7 +7,7 @@
 
 namespace Midi
 {
-// Passes the messages to the screen with a signal
+// Geeft de berichten met een signaal door aan het scherm
 class MonitorOutput : public QObject, public MidiOutput
 {
     Q_OBJECT

@@ -27,30 +27,30 @@ namespace Simulation
 class Sim_Controller
 {
 private:
-    // Configuration
+    // Configuratie
     Configuration::Config configuration;
 
     // LCD
     std::optional<Sim_Lcd> lcd;
 
-    // Bank management
+    // Bankbeheer
     // Vereiste 40: 2 useful and correct smart pointers
     // Bij elke upload worden de oude banken gewist met banks.clear(). unique_ptr geeft dan automatisch hun geheugen vrij.
     // De Sim_Bank zelf verhuist niet als de vector groeit, dus pointers van het scherm naar een bank blijven tot die upload geldig.
     std::vector<std::unique_ptr<Sim_Bank>> banks;
     uint8_t currentBankNumber = 1;
 
-    // Copy of the banks from before the last Bank Reset, empty when there is nothing to undo
+    // Kopie van de banken van voor de laatste Bank Reset, leeg als er niets ongedaan te maken is
     std::vector<std::unique_ptr<Sim_Bank>> savedBanks;
 
-    // Button management
+    // Knoppenbeheer
     std::array<std::unique_ptr<Sim_Button>, 9> buttons;
 
 public:
     // Constructor
     explicit Sim_Controller(const Configuration::IDManager& idManager);
 
-    // Configuration
+    // Configuratie
     void loadConfiguration(
         const Configuration::Config& newConfiguration,
         uint16_t lcdID
@@ -59,16 +59,16 @@ public:
     Configuration::Config& getConfiguration();
     const Configuration::Config& getConfiguration() const;
 
-    // Bank management
+    // Bankbeheer
     void rebuildBanks();
 
     uint8_t getBankCount() const;
     uint8_t getCurrentBankNumber() const;
 
-    // Returns false when the bank does not exist
+    // Geeft false als de bank niet bestaat
     bool changeBank(uint8_t bankNumber);
 
-    // Undo of a Bank Reset
+    // Een Bank Reset ongedaan maken
     void saveBanks();
     void forgetSavedBanks();
     bool restoreBanks();
@@ -76,11 +76,11 @@ public:
     Sim_Bank* getBank(uint8_t bankNumber);
     const Sim_Bank* getBank(uint8_t bankNumber) const;
 
-    // LCD management
+    // LCD-beheer
     Sim_Lcd* getLcd();
     const Sim_Lcd* getLcd() const;
 
-    // Button management
+    // Knoppenbeheer
     void rebuildButtons();
 
     Sim_Button* getButton(uint8_t buttonNumber);

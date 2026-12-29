@@ -15,7 +15,7 @@ Sim_Bank::Sim_Bank(
     name(configuration.name),
     ledColor(configuration.ledColor)
 {
-    // Create active encoders
+    // Maak de actieve encoders
     for (uint8_t position = 0; position < encoders.size(); ++position)
     {
         if (configuration.activeEncoders[position])
@@ -95,7 +95,7 @@ const Sim_Encoder* Sim_Bank::getEncoder(uint8_t position) const
     return encoders[position].get();
 }
 
-// Encoder management
+// Encoderbeheer
 bool Sim_Bank::hasEncoder(uint8_t position) const
 {
     if (position >= encoders.size())
@@ -106,7 +106,7 @@ bool Sim_Bank::hasEncoder(uint8_t position) const
     return encoders[position] != nullptr;
 }
 
-// Encoder control
+// Bediening van de encoder
 bool Sim_Bank::resetEncoder(uint8_t position)
 {
     Sim_Encoder* encoder = getEncoder(position);

@@ -26,7 +26,7 @@ public:
         uint16_t presetID
         );
 
-    // Execute command
+    // Commando uitvoeren
     bool execute() override;
 };
 } // namespace Presets

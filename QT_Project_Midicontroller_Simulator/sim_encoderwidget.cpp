@@ -51,7 +51,7 @@ qreal Sim_EncoderWidget::knobRadius() const
     return qMin(width(), height()) * 0.21;
 }
 
-// Mouse interaction
+// Bediening met de muis
 void Sim_EncoderWidget::mousePressEvent(QMouseEvent* event)
 {
     if (event->button() == Qt::LeftButton)
@@ -61,7 +61,7 @@ void Sim_EncoderWidget::mousePressEvent(QMouseEvent* event)
 
         accumulatedMovement = 0;
 
-        // Only the knob itself can be pressed, not the LEDs around it
+        // Alleen op de draaiknop zelf kan gedrukt worden, niet op de leds errond
         const QPointF center(width() / 2.0, height() / 2.0);
 
         clickPossible =
@@ -100,7 +100,7 @@ void Sim_EncoderWidget::mouseMoveEvent(QMouseEvent* event)
 
         clickPossible = false;
 
-        // Update the simulated encoder
+        // Werk de gesimuleerde encoder bij
         if (encoder != nullptr && encoder->rotate(steps))
         {
             std::optional<MidiMessage> message = encoder->createMessage();
@@ -111,7 +111,7 @@ void Sim_EncoderWidget::mouseMoveEvent(QMouseEvent* event)
             }
         }
 
-        // Update visual rotation
+        // Werk de getekende draaiing bij
         rotationAngle += steps * 12.0;
 
         while (rotationAngle >= 360.0)
@@ -124,7 +124,7 @@ void Sim_EncoderWidget::mouseMoveEvent(QMouseEvent* event)
             rotationAngle += 360.0;
         }
 
-        // Notify Controller
+        // Breng de controller op de hoogte
         if (encoder != nullptr)
         {
             emit encoderRotated(
@@ -159,7 +159,7 @@ void Sim_EncoderWidget::mouseReleaseEvent(QMouseEvent* event)
     QWidget::mouseReleaseEvent(event);
 }
 
-// Visual representation
+// Visuele weergave
 void Sim_EncoderWidget::paintEvent(QPaintEvent* event)
 {
     Q_UNUSED(event);
@@ -175,7 +175,7 @@ void Sim_EncoderWidget::paintEvent(QPaintEvent* event)
 
     const qreal radius = knobRadius();
 
-    // Draw the wide bottom of the knob
+    // Teken de brede onderkant van de draaiknop
     painter.setPen(QPen(QColor(8, 8, 8), 1));
     painter.setBrush(QColor(38, 39, 43));
     painter.drawEllipse(center, radius, radius);
@@ -185,7 +185,7 @@ void Sim_EncoderWidget::paintEvent(QPaintEvent* event)
     painter.translate(center);
     painter.rotate(rotationAngle);
 
-    // Draw the grip lines
+    // Teken de griplijnen
     painter.setPen(QPen(QColor(20, 20, 22), radius * 0.07));
 
     for (int i = 0; i < 18; ++i)
@@ -198,12 +198,12 @@ void Sim_EncoderWidget::paintEvent(QPaintEvent* event)
         painter.rotate(20);
     }
 
-    // Draw the top of the knob
+    // Teken de bovenkant van de draaiknop
     painter.setPen(Qt::NoPen);
     painter.setBrush(QColor(56, 58, 64));
     painter.drawEllipse(QPointF(0, 0), radius * 0.76, radius * 0.76);
 
-    // Draw the white indicator
+    // Teken de witte streep
     painter.setPen(
         QPen(QColor(235, 230, 215), radius * 0.16, Qt::SolidLine, Qt::RoundCap)
         );

@@ -27,35 +27,35 @@ public:
     // Getter
     uint16_t getID() const;
 
-    // Connect the knob to an encoder of another bank
+    // Verbindt de draaiknop met een encoder van een andere bank
     void setEncoder(Sim_Encoder* newEncoder);
 
 signals:
-    // Encoder rotation notification
+    // Melding dat er aan een encoder gedraaid is
     void encoderRotated(uint16_t id, int steps);
     void midiMessageCreated(const Midi::MidiMessage& message);
 
-    // The knob was pressed without turning it
+    // Er is op de draaiknop gedrukt zonder te draaien
     void knobClicked();
 
 protected:
-    // Mouse interaction
+    // Bediening met de muis
     void mousePressEvent(QMouseEvent* event) override;
     void mouseMoveEvent(QMouseEvent* event) override;
     void mouseReleaseEvent(QMouseEvent* event) override;
 
-    // Visual representation
+    // Visuele weergave
     void paintEvent(QPaintEvent* event) override;
 
 private:
-    // nullptr when this encoder is not active in the bank
+    // nullptr als deze encoder niet actief is in de bank
     Sim_Encoder* encoder;
 
     bool dragging;
     int lastMouseY;
     int accumulatedMovement;
 
-    // True while a press can still become a click
+    // True zolang een druk nog een klik kan worden
     bool clickPossible;
 
     qreal knobRadius() const;

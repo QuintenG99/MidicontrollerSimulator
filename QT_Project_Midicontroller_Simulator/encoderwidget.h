@@ -26,11 +26,11 @@ public:
     explicit EncoderWidget(QWidget *parent = nullptr);
     ~EncoderWidget();
 
-    // ENCODER NAME
+    // NAAM VAN DE ENCODER
     void setEncoderName(const QString &name);
     QString encoderName() const;
 
-    // MIDI CONFIGURATION
+    // MIDI-CONFIGURATIE
     void setMidiChannel(int channel);
     void setMidiNote(std::optional<uint8_t> note);
     void setMidiCCRange(int minValue, int maxValue);
@@ -41,18 +41,18 @@ public:
     int minMidiCCValue() const;
     int maxMidiCCValue() const;
 
-    // BANK LED COLOR
+    // LEDKLEUR VAN DE BANK
     void setBankLedColorEnabled(bool enabled);
     void setBankLedColor(const QColor &color);
 
-    // INDIVIDUAL LED COLOR
+    // EIGEN LEDKLEUR
     void setIndividualLedColorEnabled(bool enabled);
     void setLedColor(const QColor &color);
 
     bool individualLedColorEnabled() const;
     QColor ledColor() const;
 
-    // ENCODER BUTTON CONFIGURATION
+    // CONFIGURATIE VAN DE ENCODERKNOP
     struct ButtonConfiguration
     {
         bool active = false;

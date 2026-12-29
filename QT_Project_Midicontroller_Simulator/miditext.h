@@ -7,7 +7,7 @@
 
 namespace Midi
 {
-// One readable line, used by the monitor and the log file
+// Eén leesbare regel, gebruikt door de monitor en het logbestand
 QString midiToText(const QString& sourceName, const MidiMessage& message);
 } // namespace Midi
 

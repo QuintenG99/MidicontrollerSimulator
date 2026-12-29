@@ -18,13 +18,13 @@ namespace Simulation
 class Sim_Bank
 {
 private:
-    // Bank identification
+    // Identificatie van de bank
     uint16_t id;
     uint8_t bankNumber;
     std::string name;
     std::optional<Configuration::Color> ledColor;
 
-    // Encoder management
+    // Encoderbeheer
     // Vereiste 40: 2 useful and correct smart pointers
     // Alleen actieve encoders worden aangemaakt, de andere plaatsen blijven nullptr.
     // De bank is de enige eigenaar: verdwijnt de bank bij een nieuwe upload, dan worden haar encoders vanzelf verwijderd.
@@ -38,7 +38,7 @@ public:
         const Configuration::BankConfig& configuration
         );
 
-    // Copy constructor, also copies the encoders
+    // Copy constructor, kopieert ook de encoders
     Sim_Bank(const Sim_Bank& other);
 
     // Getters
@@ -46,16 +46,16 @@ public:
     uint8_t getBankNumber() const;
     const std::string& getName() const;
 
-    // The color of the encoder, or else of the bank, or else white
+    // De kleur van de encoder, anders die van de bank, anders wit
     Configuration::Color getEncoderColor(uint8_t position) const;
 
     Sim_Encoder* getEncoder(uint8_t position);
     const Sim_Encoder* getEncoder(uint8_t position) const;
 
-    // Encoder management
+    // Encoderbeheer
     bool hasEncoder(uint8_t position) const;
 
-    // Set the encoder to its lowest value, returns true when the value has changed
+    // Zet de encoder op zijn laagste waarde, geeft true als de waarde veranderd is
     bool resetEncoder(uint8_t position);
 };
 } // namespace Simulation

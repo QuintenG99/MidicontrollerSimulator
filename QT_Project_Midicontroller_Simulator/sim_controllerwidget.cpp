@@ -50,7 +50,7 @@ Sim_ControllerWidget::~Sim_ControllerWidget()
 }
 
 // ============================================================
-// CLEAR VISUALISATION
+// WEERGAVE LEEGMAKEN
 // ============================================================
 
 void Sim_ControllerWidget::clearVisualisation()
@@ -59,15 +59,15 @@ void Sim_ControllerWidget::clearVisualisation()
     // Voor elke upload worden de oude widgets verwijderd, anders komen de nieuwe erbij te staan en lekt er geheugen.
     // Bij delete bankWidget verwijdert Qt ook al zijn children: de 8 encoders en ledringen.
     // De pointers worden daarna nullptr, zodat een tweede delete geen kwaad kan.
-    // Remove LCD widget
+    // Verwijder de LCD-widget
     delete lcdWidget;
     lcdWidget = nullptr;
 
-    // Remove bank widget
+    // Verwijder de bankwidget
     delete bankWidget;
     bankWidget = nullptr;
 
-    // Remove button widgets
+    // Verwijder de knopwidgets
     for (Sim_ButtonWidget*& buttonWidget : buttonWidgets)
     {
         delete buttonWidget;
@@ -76,20 +76,20 @@ void Sim_ControllerWidget::clearVisualisation()
 }
 
 // ============================================================
-// REFRESH VISUALISATION
+// WEERGAVE VERVERSEN
 // ============================================================
 
 void Sim_ControllerWidget::refreshFromController()
 {
-    // Remove existing visual widgets
+    // Verwijder de bestaande widgets
     clearVisualisation();
 
-    // Rebuild visual widgets from the central controller
+    // Bouw de widgets opnieuw op vanuit de centrale controller
     setupComponents();
 }
 
 // ============================================================
-// SETUP COMPONENTS
+// ONDERDELEN OPBOUWEN
 // ============================================================
 
 void Sim_ControllerWidget::setupComponents()
@@ -114,12 +114,12 @@ void Sim_ControllerWidget::setupComponents()
     }
 
     // ========================================================
-    // BUTTONS
+    // KNOPPEN
     // ========================================================
 
-    // Multifunction button
-    // Buttons 1 to 8 are the regular buttons (65 to 72 in Config).
-    // Button 9 is the multifunction button (73 in Config).
+    // Multifunctionele knop
+    // Knoppen 1 tot 8 zijn de gewone knoppen (65 tot 72 in Config).
+    // Knop 9 is de multifunctionele knop (73 in Config).
 
     constexpr uint8_t multifunctionButtonNumber = 9;
 
@@ -145,7 +145,7 @@ void Sim_ControllerWidget::setupComponents()
         connectButton(buttonWidgets[0], *multifunctionButton, "Multifunctional");
     }
 
-    // Eight metallic buttons
+    // Acht metalen knoppen
 
     for (uint8_t i = 1; i < buttonWidgets.size(); ++i)
     {
@@ -180,7 +180,7 @@ void Sim_ControllerWidget::setupComponents()
     // ENCODERS
     // ========================================================
 
-    // The controller always has eight encoders, also without an uploaded bank.
+    // De controller heeft altijd acht encoders, ook zonder geüploade bank.
 
     bankWidget = new Sim_BankWidget(
         controller.getBank(controller.getCurrentBankNumber()),
@@ -218,14 +218,14 @@ void Sim_ControllerWidget::setupComponents()
 }
 
 // ============================================================
-// RESIZE
+// GROOTTE AANPASSEN
 // ============================================================
 
 void Sim_ControllerWidget::resizeEvent(QResizeEvent* event)
 {
     QWidget::resizeEvent(event);
 
-    // The front panel of the real controller is 2.5 times wider than high.
+    // Het frontpaneel van de echte controller is 2,5 keer breder dan hoog.
     QSize panelSize = QSize(250, 100).scaled(size(), Qt::KeepAspectRatio);
 
     QRect panel(QPoint(0, 0), panelSize);
@@ -236,7 +236,7 @@ void Sim_ControllerWidget::resizeEvent(QResizeEvent* event)
 }
 
 // ============================================================
-// BUTTON MESSAGES
+// BERICHTEN VAN DE KNOPPEN
 // ============================================================
 
 void Sim_ControllerWidget::connectButton(
@@ -300,7 +300,7 @@ void Sim_ControllerWidget::sendNoteOff(Sim_Button& button, const QString& name)
 
 void Sim_ControllerWidget::stopNotes()
 {
-    // General buttons
+    // Algemene knoppen
     for (uint8_t number = 1; number <= buttonWidgets.size(); ++number)
     {
         Sim_Button* button = controller.getButton(number);
@@ -315,7 +315,7 @@ void Sim_ControllerWidget::stopNotes()
         }
     }
 
-    // Buttons inside the encoders
+    // Knoppen in de encoders
     for (uint8_t number = 1; number <= controller.getBankCount(); ++number)
     {
         for (uint8_t position = 0; position < 8; ++position)
@@ -334,7 +334,7 @@ void Sim_ControllerWidget::stopNotes()
 }
 
 // ============================================================
-// BANK FUNCTIONS
+// BANKFUNCTIES
 // ============================================================
 
 void Sim_ControllerWidget::runBankFunction(const Sim_Button& button)
@@ -365,14 +365,14 @@ void Sim_ControllerWidget::runBankFunction(const Sim_Button& button)
     }
 }
 
-// Set the encoders to their lowest value. A second press directly after it restores them.
+// Zet de encoders op hun laagste waarde. Een tweede druk meteen erna herstelt ze.
 void Sim_ControllerWidget::resetBanks(const Sim_Button& button)
 {
     const EncoderValues oldValues = getEncoderValues();
 
     if (controller.restoreBanks())
     {
-        // The restored banks are new objects
+        // De herstelde banken zijn nieuwe objecten
         bankWidget->showBank(
             controller.getBank(controller.getCurrentBankNumber())
             );
@@ -405,7 +405,7 @@ void Sim_ControllerWidget::resetBanks(const Sim_Button& button)
     }
     else
     {
-        // Nothing has changed, so there is nothing to undo
+        // Er is niets veranderd, dus er is niets ongedaan te maken
         endUndo();
     }
 }
@@ -472,7 +472,7 @@ bool Sim_ControllerWidget::sendChangedValues(const EncoderValues& oldValues)
     return changed;
 }
 
-// The third LCD line tells what the last Bank Reset did
+// De derde LCD-regel vertelt wat de laatste Bank Reset gedaan heeft
 void Sim_ControllerWidget::showResetText(const std::string& text)
 {
     Sim_Lcd* lcd = controller.getLcd();
@@ -487,7 +487,7 @@ void Sim_ControllerWidget::showResetText(const std::string& text)
     lcdWidget->refresh();
 }
 
-// Show the current bank on the first LCD line
+// Toont de huidige bank op de eerste LCD-regel
 void Sim_ControllerWidget::showBankName()
 {
     Sim_Lcd* lcd = controller.getLcd();
@@ -512,7 +512,7 @@ void Sim_ControllerWidget::showBankName()
     lcdWidget->refresh();
 }
 
-// Show on the last LCD line whether an On/Off button is on
+// Toont op de laatste LCD-regel of een On/Off-knop aan staat
 void Sim_ControllerWidget::showButtonStatus(
     const Sim_Button& button,
     const QString& name

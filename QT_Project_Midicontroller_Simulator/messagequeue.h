@@ -23,7 +23,7 @@ public:
     // Vereiste 39: at least 4 useful const references for functions
     // push() krijgt het bericht via const&. Zo is er maar één kopie nodig, die in de wachtrij zelf,
     // en blijft het bericht van de afzender ongewijzigd.
-    // Add a message at the back of the queue
+    // Voegt achteraan in de wachtrij een bericht toe
     void push(const T& message)
     {
         {
@@ -37,8 +37,8 @@ public:
     // Vereiste 43: 2 useful (modern) call-by-references
     // De functie vult de variabele van de aanroeper in via T&. De return-waarde blijft zo vrij om te zeggen of er nog een bericht was.
     // Zonder & zou alleen een kopie ingevuld worden en zou MidiSender altijd een leeg bericht versturen.
-    // Wait for a message and store it in the given variable.
-    // Returns false when the queue is closed and empty.
+    // Wacht op een bericht en bewaart het in de gegeven variabele.
+    // Geeft false als de wachtrij gesloten en leeg is.
     bool waitAndPop(T& message)
     {
         std::unique_lock<std::mutex> lock(mutex);
@@ -55,7 +55,7 @@ public:
         return true;
     }
 
-    // Stop waiting. Messages that are still in the queue can be read.
+    // Stopt met wachten. Berichten die nog in de wachtrij zitten, kunnen gelezen worden.
     void close()
     {
         {

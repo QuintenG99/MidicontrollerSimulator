@@ -44,13 +44,13 @@ Sim_LedManager* Sim_Ledring::getLedManager() const
     return ledManager;
 }
 
-// Visual update
+// Weergave bijwerken
 void Sim_Ledring::refresh()
 {
     update();
 }
 
-// Paint event
+// Tekenen
 void Sim_Ledring::paintEvent(QPaintEvent* event)
 {
     Q_UNUSED(event);
@@ -75,7 +75,7 @@ void Sim_Ledring::paintEvent(QPaintEvent* event)
     const qreal radius = size * 0.41;
     const qreal ledSize = size * 0.085;
 
-    // Draw the four screws of the LED ring
+    // Teken de vier schroeven van de ledring
     painter.setPen(QPen(QColor(70, 70, 70), 1));
     painter.setBrush(QColor(165, 165, 165));
 
@@ -102,7 +102,7 @@ void Sim_Ledring::paintEvent(QPaintEvent* event)
             continue;
         }
 
-        // Calculate LED position
+        // Bereken de plaats van de led
         const qreal degrees = -90.0 + (360.0 / ledCount) * i;
         const qreal angle = qDegreesToRadians(degrees);
 
@@ -111,7 +111,7 @@ void Sim_Ledring::paintEvent(QPaintEvent* event)
             center.y() + radius * qSin(angle)
             );
 
-        // Determine LED color
+        // Bepaal de kleur van de led
         QColor ledColor;
 
         if (led->isActive())
@@ -129,7 +129,7 @@ void Sim_Ledring::paintEvent(QPaintEvent* event)
             ledColor = QColor(120, 112, 100);
         }
 
-        // Draw LED: a white square housing with the light inside
+        // Teken de led: een witte vierkante behuizing met het licht erin
         painter.save();
 
         painter.translate(position);

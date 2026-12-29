@@ -9,7 +9,7 @@ using namespace Midi;
 
 namespace
 {
-// The button of an encoder works like a general button on the channel of the encoder
+// De knop van een encoder werkt als een algemene knop op het kanaal van de encoder
 ButtonConfig toButtonConfig(const EncoderConfig& encoder)
 {
     ButtonConfig button;
@@ -100,11 +100,11 @@ uint8_t Sim_Encoder::getLitLedCount(uint8_t ledCount) const
         return 0;
     }
 
-    // Adding half the range rounds to the nearest LED.
+    // Door de helft van het bereik op te tellen wordt afgerond naar de dichtstbijzijnde led.
     return static_cast<uint8_t>(((value - minValue) * ledCount + range / 2) / range);
 }
 
-// Encoder control
+// Bediening van de encoder
 // Vereiste 29: useful member function
 // rotate() past de waarde aan en houdt ze tussen het ingestelde minimum en maximum.
 // Het resultaat vertelt of de waarde veranderd is, zodat er op het maximum geen dubbele MIDI-berichten vertrekken.

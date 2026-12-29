@@ -30,7 +30,7 @@ public:
         const QString& newName
         );
 
-    // Execute command
+    // Commando uitvoeren
     bool execute() override;
 };
 } // namespace Presets

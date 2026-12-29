@@ -30,7 +30,7 @@ public:
     ~DebugConfigurationViewer();
 
     // ========================================================
-    // PRESET MANAGER DEBUG STATUS
+    // DEBUGSTATUS VAN HET PRESETBEHEER
     // ========================================================
 
     void setPresetSavedStatus(bool success);
@@ -54,7 +54,7 @@ private slots:
 private:
 
     // ========================================================
-    // CONFIGURATION
+    // CONFIGURATIE
     // ========================================================
 
     Configuration::Config& config;
@@ -64,7 +64,7 @@ private:
     QTimer *refreshTimer = nullptr;
 
     // ========================================================
-    // CONFIGURATION DEBUG
+    // DEBUGWEERGAVE VAN DE CONFIGURATIE
     // ========================================================
 
     void setupTree();
@@ -92,7 +92,7 @@ private:
     void copySelectedItems();
 
     // ========================================================
-    // PRESET MANAGER DEBUG
+    // DEBUG VAN HET PRESETBEHEER
     // ========================================================
 
     void setupPresetTree();

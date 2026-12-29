@@ -13,7 +13,7 @@ inline bool isValidMidiChannel(uint8_t channel)
     return channel >= 1 && channel <= 16;
 }
 
-// For notes, CC numbers and values
+// Voor noten, CC-nummers en waarden
 inline bool isValidMidiValue(uint8_t value)
 {
     return value <= 127;

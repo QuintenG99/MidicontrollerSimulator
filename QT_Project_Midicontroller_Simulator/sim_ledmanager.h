@@ -26,7 +26,7 @@ public:
     Sim_Led* getLed(uint8_t ledNumber);
     const Sim_Led* getLed(uint8_t ledNumber) const;
 
-    // LED control
+    // Bediening van de leds
     void turnOnAll();
     void turnOffAll();
     void setAllColor(const Configuration::Color& color);

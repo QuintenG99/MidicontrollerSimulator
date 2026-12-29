@@ -12,55 +12,55 @@ qt_standard_project_setup()
 qt_add_executable(MidicontrollerSimulator
     WIN32 MACOSX_BUNDLE
 
-    # Main
+    # Hoofdprogramma
     main.cpp
     mainwindow.cpp
     mainwindow.h
     mainwindow.ui
 
-    # ID Management
+    # ID-beheer
     idmanager.h
     idmanager.cpp
     elementtype.h
 
-    # Configuration
+    # Configuratie
     config.h
     config.cpp
     configuration.h
 
-    # Shared definitions
+    # Gedeelde definities
     color.h
     buttonfunction.h
     buttonmode.h
 
-    # Bank Widget
+    # Bankwidget
     bankwidget.h
     bankwidget.cpp
     bankwidget.ui
 
-    # Encoder Widget
+    # Encoderwidget
     encoderwidget.h
     encoderwidget.cpp
     encoderwidget.ui
 
-    # Button Widget
+    # Knopwidget
     buttonwidget.h
     buttonwidget.cpp
     buttonwidget.ui
 
-    # Configuration Editor
+    # Configuratie-editor
     configurationeditor.h
     configurationeditor.cpp
 
-    # Debug Configuration Viewer
+    # Debugweergave van de configuratie
     debugconfigurationviewer.h
     debugconfigurationviewer.cpp
     debugconfigurationviewer.ui
 
-    # Simulator Definitions
+    # Definities van de simulator
     Sim_ButtonState.h
 
-    # Simulator LED
+    # Simulator: leds
     sim_led.h
     sim_led.cpp
     sim_ledmanager.h
@@ -68,31 +68,31 @@ qt_add_executable(MidicontrollerSimulator
     sim_ledring.h
     sim_ledring.cpp
 
-    # Simulator Encoder
+    # Simulator: encoder
     sim_encoder.h
     sim_encoder.cpp
     sim_encoderwidget.h
     sim_encoderwidget.cpp
 
-    # Simulator Button
+    # Simulator: knop
     sim_button.h
     sim_button.cpp
     sim_buttonwidget.h
     sim_buttonwidget.cpp
 
-    # Simulator LCD
+    # Simulator: LCD
     sim_lcd.h
     sim_lcd.cpp
     sim_lcdwidget.h
     sim_lcdwidget.cpp
 
-    # Simulator Bank
+    # Simulator: bank
     sim_bank.h
     sim_bank.cpp
     sim_bankwidget.h
     sim_bankwidget.cpp
 
-    # Simulator Controller
+    # Simulator: controller
     sim_controller.h
     sim_controller.cpp
     sim_controllerwidget.h
@@ -105,7 +105,7 @@ qt_add_executable(MidicontrollerSimulator
     presetmanager.h
     presetmanager.cpp
 
-    # Preset Commands
+    # Presetcommando's
     Command.h
     savepresetcommand.h
     savepresetcommand.cpp
@@ -116,11 +116,11 @@ qt_add_executable(MidicontrollerSimulator
     uploadpresetcommand.h
     uploadpresetcommand.cpp
 
-    # Preset Receiver
+    # Ontvanger van presets
     sim_presetreceiver.h
     sim_presetreceiver.cpp
 
-    # Preset Manager Widget
+    # Widget van het presetbeheer
     presetmanagerwidget.h
     presetmanagerwidget.cpp
     presetmanagerwidget.ui
@@ -153,7 +153,7 @@ target_link_libraries(MidicontrollerSimulator
         Qt::Widgets
 )
 
-# Unit tests, start them in Qt Creator with Tools > Tests > Run All Tests
+# Unit tests, start ze in Qt Creator met Tools > Tests > Run All Tests
 enable_testing()
 
 function(add_unit_test name)

@@ -44,7 +44,7 @@ MainWindow::MainWindow(QWidget *parent)
     ui->setupUi(this);
 
     // ========================================================
-    // MAIN LAYOUT - RESIZABLE PANELS
+    // HOOFDLAYOUT - PANELEN MET AANPASBARE GROOTTE
     // ========================================================
 
     QSplitter *mainSplitter =
@@ -53,34 +53,34 @@ MainWindow::MainWindow(QWidget *parent)
     mainSplitter->setChildrenCollapsible(false);
     mainSplitter->setHandleWidth(6);
 
-    // Remove existing panels from the original layout.
+    // Haal de bestaande panelen uit de oorspronkelijke layout.
 
     ui->mainLayout->removeWidget(ui->configwindow);
     ui->mainLayout->removeWidget(ui->frameSimulation);
     ui->mainLayout->removeWidget(ui->rightPanel);
 
-    // Add existing panels to the splitter.
+    // Voeg de bestaande panelen toe aan de splitter.
 
     mainSplitter->addWidget(ui->configwindow);
     mainSplitter->addWidget(ui->frameSimulation);
     mainSplitter->addWidget(ui->rightPanel);
 
-    // Set relative stretch factors.
+    // Stel de onderlinge verhoudingen in.
 
     mainSplitter->setStretchFactor(0, 1);
     mainSplitter->setStretchFactor(1, 5);
     mainSplitter->setStretchFactor(2, 1);
 
-    // Set initial panel sizes.
+    // Stel de begingrootte van de panelen in.
 
     mainSplitter->setSizes({260, 760, 300});
 
-    // Add splitter to the main layout.
+    // Voeg de splitter toe aan de hoofdlayout.
 
     ui->mainLayout->addWidget(mainSplitter);
 
     // ========================================================
-    // DIGITAL CLONE GUI
+    // GUI VAN DE DIGITALE KLOON
     // ========================================================
 
     simControllerWidget = new Sim_ControllerWidget(
@@ -89,9 +89,9 @@ MainWindow::MainWindow(QWidget *parent)
         ui->frameSimulation
         );
 
-    // Add simulator below the Hardware Simulation label.
+    // Zet de simulator onder het label Hardware Simulation.
 
-    // The simulator takes all remaining height.
+    // De simulator neemt alle overblijvende hoogte in.
 
     ui->simulationLayout->addWidget(
         simControllerWidget,
@@ -99,7 +99,7 @@ MainWindow::MainWindow(QWidget *parent)
         );
 
     // ========================================================
-    // CONFIGURATION EDITOR
+    // CONFIGURATIE-EDITOR
     // ========================================================
 
     configurationEditor = new ConfigurationEditor(
@@ -114,7 +114,7 @@ MainWindow::MainWindow(QWidget *parent)
         );
 
     // ========================================================
-    // DEBUG CONFIGURATION VIEWER
+    // DEBUGWEERGAVE VAN DE CONFIGURATIE
     // ========================================================
 
     debugConfigurationViewer = new DebugConfigurationViewer(
@@ -123,7 +123,7 @@ MainWindow::MainWindow(QWidget *parent)
         );
 
     // ========================================================
-    // MIDI MONITOR AND DEBUG TABS
+    // TABBLADEN MIDI-MONITOR EN DEBUG
     // ========================================================
 
     midiMonitorWidget = new MidiMonitorWidget(ui->midimonitor);
@@ -138,7 +138,7 @@ MainWindow::MainWindow(QWidget *parent)
     // Vereiste 52: useful usage of signals/slots
     // De simulator, de MidiSender en de monitor kennen elkaar niet, enkel MainWindow verbindt ze.
     // Het signaal messageSent komt uit een andere thread. Qt merkt dat en voert addMessage() veilig uit in de thread van het scherm.
-    // Simulator -> queue and worker thread -> monitor
+    // Simulator -> wachtrij en werkthread -> monitor
 
     connect(
         simControllerWidget,
@@ -157,7 +157,7 @@ MainWindow::MainWindow(QWidget *parent)
         &MidiMonitorWidget::addMessage
         );
 
-    // Button to save all messages in a file
+    // Knop om alle berichten in een bestand te bewaren
 
     QPushButton *saveLogButton = new QPushButton("Save Log", monitorTabs);
 
@@ -175,13 +175,13 @@ MainWindow::MainWindow(QWidget *parent)
         }
         );
 
-    // The sender owns the outputs from here on.
+    // Vanaf hier is de sender de eigenaar van de uitgangen.
 
     midiSender.addOutput(std::move(monitorOutput));
     midiSender.addOutput(std::move(logOutput));
 
     // ========================================================
-    // CONNECT MAINWINDOW DEBUG SIGNALS
+    // DEBUGSIGNALEN VAN MAINWINDOW VERBINDEN
     // ========================================================
 
     connect(
@@ -199,25 +199,25 @@ MainWindow::MainWindow(QWidget *parent)
         );
 
     // ========================================================
-    // PRESET MANAGER WIDGET
+    // WIDGET VAN HET PRESETBEHEER
     // ========================================================
 
     presetManagerWidget = new PresetManagerWidget(
         presetManager,
 
-        // Upload handler.
+        // Uploadfunctie.
         [this](const QJsonObject& json)
         {
-            // Notes that are still playing must stop before the buttons are replaced.
+            // Noten die nog spelen, moeten stoppen voordat de knoppen vervangen worden.
             simControllerWidget->stopNotes();
 
-            // Load preset into the central controller.
+            // Laad de preset in de centrale controller.
             simPresetReceiver.receivePreset(json);
 
-            // Refresh configuration editor.
+            // Ververs de configuratie-editor.
             configurationEditor->refreshFromConfiguration();
 
-            // Refresh hardware simulation.
+            // Ververs de hardwaresimulatie.
             simControllerWidget->refreshFromController();
         },
 
@@ -229,7 +229,7 @@ MainWindow::MainWindow(QWidget *parent)
         );
 
     // ========================================================
-    // CONNECT PRESET MANAGER DEBUG SIGNALS
+    // DEBUGSIGNALEN VAN HET PRESETBEHEER VERBINDEN
     // ========================================================
 
     connect(
@@ -254,7 +254,7 @@ MainWindow::MainWindow(QWidget *parent)
         );
 
     // ========================================================
-    // SAVE PRESET BUTTON
+    // KNOP OM EEN PRESET OP TE SLAAN
     // ========================================================
 
     QPushButton *savePresetButton =
@@ -264,7 +264,7 @@ MainWindow::MainWindow(QWidget *parent)
 
     ui->configLayout->addWidget(savePresetButton);
 
-    // Keep the configuration toolbox expandable.
+    // Laat de configuratie meegroeien met het venster.
 
     ui->configLayout->setStretch(1, 1);
 
@@ -276,10 +276,10 @@ MainWindow::MainWindow(QWidget *parent)
         );
 
     // ========================================================
-    // DAMAGED PRESETS
+    // BESCHADIGDE PRESETS
     // ========================================================
 
-    // Shown after the window has opened.
+    // Wordt getoond nadat het venster geopend is.
 
     if (!presetManager.getLoadErrors().isEmpty())
     {
@@ -296,7 +296,7 @@ MainWindow::MainWindow(QWidget *parent)
 }
 
 // ============================================================
-// SAVE LOG
+// LOGBOEK OPSLAAN
 // ============================================================
 
 void MainWindow::saveLog(const LogOutput& log)
@@ -326,7 +326,7 @@ void MainWindow::saveLog(const LogOutput& log)
 }
 
 // ============================================================
-// SAVE PRESET
+// PRESET OPSLAAN
 // ============================================================
 
 void MainWindow::savePreset()
@@ -357,13 +357,13 @@ void MainWindow::savePreset()
     }
 
     // ========================================================
-    // GENERATE EXPECTED PRESET ID
+    // VERWACHT PRESET-ID BEPALEN
     // ========================================================
 
     uint16_t newPresetID = presetManager.getNextFreeID();
 
     // ========================================================
-    // EXECUTE SAVE PRESET COMMAND
+    // COMMANDO OPSLAAN UITVOEREN
     // ========================================================
 
     SavePresetCommand command(
@@ -386,7 +386,7 @@ void MainWindow::savePreset()
     }
 
     // ========================================================
-    // CHECK JSON FILE CREATION
+    // CONTROLEER OF HET JSON-BESTAND GEMAAKT IS
     // ========================================================
 
     bool jsonCreated = false;
@@ -404,7 +404,7 @@ void MainWindow::savePreset()
     }
 
     // ========================================================
-    // UPDATE DEBUG STATUS
+    // DEBUGSTATUS BIJWERKEN
     // ========================================================
 
     emit presetSavedStatusChanged(true);
@@ -412,13 +412,13 @@ void MainWindow::savePreset()
     emit jsonCreatedStatusChanged(jsonCreated);
 
     // ========================================================
-    // REFRESH PRESET LIST
+    // PRESETLIJST VERVERSEN
     // ========================================================
 
     presetManagerWidget->refreshPresets();
 
     // ========================================================
-    // SUCCESS MESSAGE
+    // MELDING DAT HET GELUKT IS
     // ========================================================
 
     QMessageBox::information(

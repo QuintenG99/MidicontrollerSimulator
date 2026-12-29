@@ -17,7 +17,7 @@
 namespace Configuration
 {
 // ============================================================
-// ENCODER BUTTON CONFIGURATION
+// CONFIGURATIE VAN DE ENCODERKNOP
 // ============================================================
 
 struct EncoderButtonConfig
@@ -35,7 +35,7 @@ struct EncoderButtonConfig
 };
 
 // ============================================================
-// ENCODER CONFIGURATION
+// ENCODERCONFIGURATIE
 // ============================================================
 
 struct EncoderConfig
@@ -56,7 +56,7 @@ struct EncoderConfig
 };
 
 // ============================================================
-// BANK CONFIGURATION
+// BANKCONFIGURATIE
 // ============================================================
 
 struct BankConfig
@@ -73,7 +73,7 @@ struct BankConfig
 };
 
 // ============================================================
-// BUTTON CONFIGURATION
+// KNOPCONFIGURATIE
 // ============================================================
 
 struct ButtonConfig

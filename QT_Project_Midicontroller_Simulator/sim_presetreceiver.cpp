@@ -18,7 +18,7 @@ Sim_PresetReceiver::Sim_PresetReceiver(
 {
 }
 
-// Receive preset
+// Preset ontvangen
 void Sim_PresetReceiver::receivePreset(const QJsonObject& json)
 {
     const Preset preset = Preset::fromJson(json, idManager);

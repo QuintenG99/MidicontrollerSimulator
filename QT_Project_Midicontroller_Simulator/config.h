@@ -19,7 +19,7 @@ class Config
 private:
 
     // ========================================================
-    // CONFIGURATION STORAGE
+    // OPSLAG VAN DE CONFIGURATIE
     // ========================================================
 
     uint8_t bankCount = 0;
@@ -28,7 +28,7 @@ private:
     std::array<ButtonConfig, 9> buttons{};
 
     // ========================================================
-    // INTERNAL ACCESS
+    // INTERNE TOEGANG
     // ========================================================
 
     BankConfig* getMutableBank(uint8_t bankNumber);
@@ -50,14 +50,14 @@ public:
     explicit Config(const IDManager& idManager);
 
     // ========================================================
-    // BANK COUNT
+    // AANTAL BANKEN
     // ========================================================
 
     bool setBankCount(uint8_t count);
     uint8_t getBankCount() const;
 
     // ========================================================
-    // BANK ACCESS
+    // TOEGANG TOT DE BANKEN
     // ========================================================
 
     const BankConfig* getBank(uint8_t bankNumber) const;
@@ -69,7 +69,7 @@ public:
                          std::optional<Color> color);
 
     // ========================================================
-    // ENCODER ACCESS
+    // TOEGANG TOT DE ENCODERS
     // ========================================================
 
     const EncoderConfig* getEncoder(uint8_t bankNumber,
@@ -104,7 +104,7 @@ public:
                             std::optional<Color> color);
 
     // ========================================================
-    // ENCODER BUTTON ACCESS
+    // TOEGANG TOT DE ENCODERKNOP
     // ========================================================
 
     const EncoderButtonConfig* getEncoderButton(uint8_t bankNumber,
@@ -134,7 +134,7 @@ public:
                               ButtonMode mode);
 
     // ========================================================
-    // GENERAL BUTTON ACCESS
+    // TOEGANG TOT DE ALGEMENE KNOPPEN
     // ========================================================
 
     const ButtonConfig* getButton(uint8_t buttonNumber) const;
@@ -161,7 +161,7 @@ public:
                              std::optional<uint8_t> bankNumber);
 
     // ========================================================
-    // MULTIFUNCTIONAL BUTTON RESET CONFIGURATION
+    // RESETCONFIGURATIE VAN DE MULTIFUNCTIONELE KNOP
     // ========================================================
 
     bool setButtonResetCurrentBank(bool enabled);

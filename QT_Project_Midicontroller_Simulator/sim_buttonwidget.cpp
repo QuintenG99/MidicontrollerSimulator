@@ -46,7 +46,7 @@ uint16_t Sim_ButtonWidget::getID() const
     return button.getID();
 }
 
-// The largest square in the middle of the widget
+// Het grootste vierkant in het midden van de widget
 QRectF Sim_ButtonWidget::buttonArea() const
 {
     const qreal size = qMin(width(), height()) - 4;
@@ -59,10 +59,10 @@ QRectF Sim_ButtonWidget::buttonArea() const
         );
 }
 
-// Mouse interaction
+// Bediening met de muis
 void Sim_ButtonWidget::mousePressEvent(QMouseEvent* event)
 {
-    // Only a click inside the circle presses the button
+    // Alleen een klik binnen de cirkel drukt de knop in
     const qreal distance =
         QLineF(buttonArea().center(), event->position()).length();
 
@@ -122,7 +122,7 @@ void Sim_ButtonWidget::mouseReleaseEvent(QMouseEvent* event)
     QWidget::mouseReleaseEvent(event);
 }
 
-// Visual representation
+// Visuele weergave
 void Sim_ButtonWidget::paintEvent(QPaintEvent* event)
 {
     Q_UNUSED(event);
@@ -178,13 +178,13 @@ void Sim_ButtonWidget::paintEvent(QPaintEvent* event)
 
     painter.setBrush(buttonColor);
 
-    // All buttons are circular
+    // Alle knoppen zijn rond
     painter.drawEllipse(buttonRect);
 
-    // Metallic highlight
+    // Metaalglans
     if (visualStyle == VisualStyle::Metallic)
     {
-        // Brushed metal: light and dark parts turn around the center
+        // Geborsteld metaal: lichte en donkere delen draaien rond het midden
         QConicalGradient metal(buttonRect.center(), 30);
 
         const QColor light = buttonColor.lighter(118);
@@ -204,7 +204,7 @@ void Sim_ButtonWidget::paintEvent(QPaintEvent* event)
         painter.drawEllipse(buttonRect.adjusted(edge, edge, -edge, -edge));
     }
 
-    // Multifunction button highlight
+    // Glans van de multifunctionele knop
     if (visualStyle == VisualStyle::Multifunction)
     {
         const qreal edge = buttonRect.width() * 0.15;

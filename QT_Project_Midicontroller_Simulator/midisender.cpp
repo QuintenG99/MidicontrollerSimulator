@@ -18,7 +18,7 @@ MidiSender::MidiSender(QObject* parent)
 // tot de laatste berichten verstuurd zijn. Zo gebruikt de thread nooit een wachtrij die al verwijderd is.
 MidiSender::~MidiSender()
 {
-    // The worker first sends all waiting messages, then it stops.
+    // De werkthread verstuurt eerst alle wachtende berichten en stopt dan.
     queue.close();
     worker.join();
 }
@@ -29,13 +29,13 @@ void MidiSender::addOutput(std::unique_ptr<MidiOutput> output)
     outputs.push_back(std::move(output));
 }
 
-// Add a message to the queue, so the screen never has to wait
+// Zet een bericht in de wachtrij, zodat het scherm nooit moet wachten
 void MidiSender::send(const QString& sourceName, const MidiMessage& message)
 {
     queue.push(MidiEvent{sourceName, message});
 }
 
-// Send the messages one by one, in the order they were created
+// Verstuur de berichten een voor een, in de volgorde waarin ze gemaakt zijn
 void MidiSender::processQueue()
 {
     MidiEvent event;

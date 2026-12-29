@@ -52,7 +52,7 @@ ConfigurationEditor::ConfigurationEditor(
 
     encoderBankTabs->hide();
 
-    // SYNCHRONIZE BANK TABS
+    // BANKTABBLADEN SYNCHRONISEREN
 
     connect(
         bankTabs,
@@ -88,16 +88,16 @@ ConfigurationEditor::ConfigurationEditor(
 }
 
 // ============================================================
-// REFRESH CONFIGURATION EDITOR
+// CONFIGURATIE-EDITOR VERVERSEN
 // ============================================================
 
 void ConfigurationEditor::refreshFromConfiguration()
 {
-    // Get the current bank count from the central configuration.
+    // Haal het huidige aantal banken uit de centrale configuratie.
     int bankCount = config.getBankCount();
 
-    // Update the bank count selection without triggering
-    // the bank count selection callback.
+    // Werk de keuze van het aantal banken bij zonder
+    // dat de functie voor een nieuwe keuze start.
     {
         QSignalBlocker blocker(bankCountCombo);
 
@@ -106,12 +106,12 @@ void ConfigurationEditor::refreshFromConfiguration()
             );
     }
 
-    // Rebuild bank and encoder configuration tabs.
+    // Bouw de tabbladen van de banken en encoders opnieuw op.
     createBanks(bankCount);
 
-    // Refresh button configuration.
-    // createBanks() already does this when banks exist.
-    // When there are no banks, it returns before loading buttons.
+    // Ververs de knopconfiguratie.
+    // createBanks() doet dit al als er banken zijn.
+    // Zonder banken stopt die functie voordat de knoppen geladen worden.
     if (bankCount == 0)
     {
         loadButtonConfiguration();
@@ -119,7 +119,7 @@ void ConfigurationEditor::refreshFromConfiguration()
 }
 
 // ============================================================
-// SETUP BANK CONFIGURATION
+// BANKCONFIGURATIE OPBOUWEN
 // ============================================================
 
 void ConfigurationEditor::setupBankConfiguration()
@@ -137,7 +137,7 @@ void ConfigurationEditor::setupBankConfiguration()
 }
 
 // ============================================================
-// SETUP ENCODER CONFIGURATION
+// ENCODERCONFIGURATIE OPBOUWEN
 // ============================================================
 
 void ConfigurationEditor::setupEncoderConfiguration()
@@ -146,7 +146,7 @@ void ConfigurationEditor::setupEncoderConfiguration()
 }
 
 // ============================================================
-// SETUP BUTTON CONFIGURATION
+// KNOPCONFIGURATIE OPBOUWEN
 // ============================================================
 
 void ConfigurationEditor::setupButtonConfiguration()
@@ -155,7 +155,7 @@ void ConfigurationEditor::setupButtonConfiguration()
 }
 
 // ============================================================
-// SETUP BANK COUNT SELECTION
+// KEUZE VAN HET AANTAL BANKEN OPBOUWEN
 // ============================================================
 
 void ConfigurationEditor::setupBankCountSelection()
@@ -188,18 +188,18 @@ void ConfigurationEditor::setupBankCountSelection()
             int newBankCount =
                 bankCountCombo->itemData(index).toInt();
 
-            // STORE PREVIOUS BANK COUNT
+            // VORIG AANTAL BANKEN BEWAREN
 
             uint8_t previousBankCount =
                 config.getBankCount();
 
-            // UPDATE CONFIG BANK COUNT
+            // AANTAL BANKEN IN CONFIG BIJWERKEN
 
             bool success = config.setBankCount(
                 static_cast<uint8_t>(newBankCount)
                 );
 
-            // RESTORE PREVIOUS SELECTION IF INVALID
+            // VORIGE KEUZE HERSTELLEN ALS DE NIEUWE ONGELDIG IS
 
             if (!success) {
 
@@ -209,7 +209,7 @@ void ConfigurationEditor::setupBankCountSelection()
                     bankCountCombo->findData(previousBankCount)
                     );
 
-                // EXPLAIN WHY THE BANK COUNT DID NOT CHANGE
+                // UITLEGGEN WAAROM HET AANTAL BANKEN NIET VERANDERD IS
 
                 QMessageBox::warning(
                     bankCountCombo,
@@ -222,14 +222,14 @@ void ConfigurationEditor::setupBankCountSelection()
                 return;
             }
 
-            // CREATE BANKS
+            // BANKEN MAKEN
 
             createBanks(newBankCount);
         });
 }
 
 // ============================================================
-// BUTTONS USING REMOVED BANKS
+// KNOPPEN DIE VERWIJDERDE BANKEN GEBRUIKEN
 // ============================================================
 
 QStringList ConfigurationEditor::buttonsUsingRemovedBanks(
@@ -238,7 +238,7 @@ QStringList ConfigurationEditor::buttonsUsingRemovedBanks(
 {
     QStringList buttonNames;
 
-    // REGULAR BUTTONS: BANK CHANGE
+    // GEWONE KNOPPEN: BANK CHANGE
 
     for (int i = 1; i <= 8; i++) {
 
@@ -255,7 +255,7 @@ QStringList ConfigurationEditor::buttonsUsingRemovedBanks(
         }
     }
 
-    // MULTIFUNCTIONAL BUTTON: BANK RESET
+    // MULTIFUNCTIONELE KNOP: BANK RESET
 
     const ButtonConfig *multifunctionalButton =
         config.getButton(73);
@@ -279,18 +279,18 @@ QStringList ConfigurationEditor::buttonsUsingRemovedBanks(
 }
 
 // ============================================================
-// CREATE BANKS
+// BANKEN MAKEN
 // ============================================================
 
 void ConfigurationEditor::createBanks(int bankCount)
 {
-    // While the banks are being rebuilt, Config is the source of truth.
-    // Without this blocker, setAvailableBanks() makes the button widget
-    // write its old on-screen values over a freshly loaded preset.
+    // Terwijl de banken opnieuw opgebouwd worden, is Config de juiste bron.
+    // Zonder deze blocker zou de knopwidget door setAvailableBanks()
+    // zijn oude waarden over een pas geladen preset schrijven.
 
     QSignalBlocker blocker(buttonWidget);
 
-    // REMOVE EXISTING BANK TABS
+    // BESTAANDE BANKTABBLADEN VERWIJDEREN
 
     while (bankTabs->count() > 0) {
 
@@ -301,7 +301,7 @@ void ConfigurationEditor::createBanks(int bankCount)
         delete page;
     }
 
-    // REMOVE EXISTING ENCODER BANK TABS
+    // BESTAANDE ENCODERTABBLADEN VERWIJDEREN
 
     while (encoderBankTabs->count() > 0) {
 
@@ -312,7 +312,7 @@ void ConfigurationEditor::createBanks(int bankCount)
         delete page;
     }
 
-    // NO BANK SELECTION
+    // GEEN BANKEN GEKOZEN
 
     if (bankCount == 0) {
 
@@ -325,7 +325,7 @@ void ConfigurationEditor::createBanks(int bankCount)
         return;
     }
 
-    // CREATE BANKS
+    // BANKEN MAKEN
 
     for (int i = 1; i <= bankCount; i++) {
 
@@ -334,11 +334,11 @@ void ConfigurationEditor::createBanks(int bankCount)
         QString defaultName =
             "Bank " + QString::number(i);
 
-        // LOAD BANK CONFIGURATION
+        // BANKCONFIGURATIE LADEN
 
         loadBankConfiguration(bank, i);
 
-        // GET SAVED BANK NAME
+        // BEWAARDE BANKNAAM OPVRAGEN
 
         QString bankName = bank->bankName();
 
@@ -346,14 +346,14 @@ void ConfigurationEditor::createBanks(int bankCount)
             bankName = defaultName;
         }
 
-        // BANK CONFIGURATION TAB
+        // TABBLAD MET DE BANKCONFIGURATIE
 
         bankTabs->addTab(
             bank,
             bankName
             );
 
-        // ENCODER CONFIGURATION TAB
+        // TABBLAD MET DE ENCODERCONFIGURATIE
 
         QTabWidget *encoderTabs =
             new QTabWidget();
@@ -363,7 +363,7 @@ void ConfigurationEditor::createBanks(int bankCount)
             bankName
             );
 
-        // CREATE ENCODERS
+        // ENCODERS MAKEN
 
         setupBankEncoders(
             bank,
@@ -371,14 +371,14 @@ void ConfigurationEditor::createBanks(int bankCount)
             i
             );
 
-        // CONNECT BANK CONFIGURATION
+        // BANKCONFIGURATIE VERBINDEN
 
         connectBankConfiguration(
             bank,
             i
             );
 
-        // UPDATE BANK TAB NAMES
+        // NAMEN VAN DE BANKTABBLADEN BIJWERKEN
 
         connect(
             bank,
@@ -418,15 +418,15 @@ void ConfigurationEditor::createBanks(int bankCount)
             });
     }
 
-    // UPDATE BUTTON TARGET BANK NAMES
+    // NAMEN VAN DE DOELBANKEN BIJWERKEN
 
     updateAvailableBankNames();
 
-    // LOAD BUTTON CONFIGURATION
+    // KNOPCONFIGURATIE LADEN
 
     loadButtonConfiguration();
 
-    // SHOW CONFIGURATION
+    // CONFIGURATIE TONEN
 
     bankTabs->show();
 
@@ -438,7 +438,7 @@ void ConfigurationEditor::createBanks(int bankCount)
 }
 
 // ============================================================
-// SETUP ENCODERS FOR ONE BANK
+// ENCODERS VAN ÉÉN BANK OPBOUWEN
 // ============================================================
 
 void ConfigurationEditor::setupBankEncoders(
@@ -449,20 +449,20 @@ void ConfigurationEditor::setupBankEncoders(
 {
     QVector<EncoderWidget*> encoders;
 
-    // CREATE 8 ENCODERS
+    // MAAK 8 ENCODERS
 
     for (int i = 1; i <= 8; i++) {
 
         EncoderWidget *encoder =
             new EncoderWidget(encoderTabs);
 
-        // HIDE ENCODERS UNTIL THEY ARE ADDED AS A TAB
+        // VERBERG ENCODERS TOT ZE ALS TABBLAD TOEGEVOEGD ZIJN
 
         encoder->hide();
 
         encoders.append(encoder);
 
-        // LOAD ENCODER CONFIGURATION
+        // ENCODERCONFIGURATIE LADEN
 
         loadEncoderConfiguration(
             encoder,
@@ -470,7 +470,7 @@ void ConfigurationEditor::setupBankEncoders(
             i
             );
 
-        // CONNECT ENCODER CONFIGURATION
+        // ENCODERCONFIGURATIE VERBINDEN
 
         connectEncoderConfiguration(
             encoder,
@@ -478,7 +478,7 @@ void ConfigurationEditor::setupBankEncoders(
             i
             );
 
-        // UPDATE ENCODER TAB NAME
+        // NAAM VAN HET ENCODERTABBLAD BIJWERKEN
 
         QString defaultName =
             "Encoder " + QString::number(i);
@@ -507,7 +507,7 @@ void ConfigurationEditor::setupBankEncoders(
             });
     }
 
-    // UPDATE VISIBLE ENCODERS
+    // ZICHTBARE ENCODERS BIJWERKEN
 
     auto updateEncoderTabs =
         [encoderTabs, encoders](const QList<int> &activeEncoders)
@@ -549,7 +549,7 @@ void ConfigurationEditor::setupBankEncoders(
 
     updateEncoderTabs(bank->activeEncoders());
 
-    // BANK LED COLOR: INITIAL STATE
+    // LEDKLEUR VAN DE BANK: BEGINTOESTAND
 
     bool bankColorEnabled =
         bank->bankLedColorEnabled();
@@ -564,7 +564,7 @@ void ConfigurationEditor::setupBankEncoders(
         encoder->setBankLedColorEnabled(bankColorEnabled);
     }
 
-    // BANK LED COLOR: ENABLE / DISABLE
+    // LEDKLEUR VAN DE BANK: AAN / UIT
 
     connect(
         bank,
@@ -582,7 +582,7 @@ void ConfigurationEditor::setupBankEncoders(
             }
         });
 
-    // BANK LED COLOR: COLOR CHANGED
+    // LEDKLEUR VAN DE BANK: KLEUR GEWIJZIGD
 
     connect(
         bank,
@@ -598,7 +598,7 @@ void ConfigurationEditor::setupBankEncoders(
 }
 
 // ============================================================
-// CONNECT BANK CONFIGURATION
+// BANKCONFIGURATIE VERBINDEN
 // ============================================================
 
 void ConfigurationEditor::connectBankConfiguration(
@@ -687,7 +687,7 @@ void ConfigurationEditor::connectBankConfiguration(
 }
 
 // ============================================================
-// CONNECT ENCODER CONFIGURATION
+// ENCODERCONFIGURATIE VERBINDEN
 // ============================================================
 
 void ConfigurationEditor::connectEncoderConfiguration(
@@ -709,7 +709,7 @@ void ConfigurationEditor::connectEncoderConfiguration(
                 );
         });
 
-    // MIDI CONFIGURATION
+    // MIDI-CONFIGURATIE
 
     connect(
         encoder,
@@ -719,7 +719,7 @@ void ConfigurationEditor::connectEncoderConfiguration(
         {
             int channel = encoder->midiChannel();
 
-            // MIDI NOTE IS OPTIONAL
+            // DE MIDI-NOOT IS OPTIONEEL
 
             std::optional<uint8_t> midiNote =
                 encoder->midiNote();
@@ -752,7 +752,7 @@ void ConfigurationEditor::connectEncoderConfiguration(
                 );
         });
 
-    // LED COLOR ENABLE / DISABLE
+    // LEDKLEUR AAN / UIT
 
     connect(
         encoder,
@@ -784,7 +784,7 @@ void ConfigurationEditor::connectEncoderConfiguration(
                 );
         });
 
-    // LED COLOR CHANGED
+    // LEDKLEUR GEWIJZIGD
 
     connect(
         encoder,
@@ -807,7 +807,7 @@ void ConfigurationEditor::connectEncoderConfiguration(
                 );
         });
 
-    // ENCODER BUTTON CONFIGURATION
+    // CONFIGURATIE VAN DE ENCODERKNOP
 
     connect(
         encoder,
@@ -818,7 +818,7 @@ void ConfigurationEditor::connectEncoderConfiguration(
             EncoderWidget::ButtonConfiguration button =
                 encoder->buttonConfiguration();
 
-            // BUTTON ACTIVATION
+            // KNOP ACTIVEREN
 
             config.setEncoderButtonActive(
                 bankNumber,
@@ -832,7 +832,7 @@ void ConfigurationEditor::connectEncoderConfiguration(
                 button.name.toStdString()
                 );
 
-            // MIDI NOTE IS OPTIONAL
+            // DE MIDI-NOOT IS OPTIONEEL
 
             config.setEncoderButtonMidiNote(
                 bankNumber,
@@ -855,12 +855,12 @@ void ConfigurationEditor::connectEncoderConfiguration(
 }
 
 // ============================================================
-// CONNECT BUTTON CONFIGURATION
+// KNOPCONFIGURATIE VERBINDEN
 // ============================================================
 
 void ConfigurationEditor::connectButtonConfiguration()
 {
-    // REGULAR BUTTONS
+    // GEWONE KNOPPEN
 
     connect(
         buttonWidget,
@@ -883,7 +883,7 @@ void ConfigurationEditor::connectButtonConfiguration()
                 button.name.toStdString()
                 );
 
-            // MIDI NOTE IS OPTIONAL
+            // DE MIDI-NOOT IS OPTIONEEL
 
             config.setButtonMidiChannel(
                 objectNumber,
@@ -921,7 +921,7 @@ void ConfigurationEditor::connectButtonConfiguration()
             }
         });
 
-    // MULTIFUNCTIONAL BUTTON
+    // MULTIFUNCTIONELE KNOP
 
     connect(
         buttonWidget,
@@ -944,7 +944,7 @@ void ConfigurationEditor::connectButtonConfiguration()
                 button.name.toStdString()
                 );
 
-            // MIDI NOTE IS OPTIONAL
+            // DE MIDI-NOOT IS OPTIONEEL
 
             config.setButtonMidiChannel(
                 multifunctionalButtonNumber,
@@ -989,7 +989,7 @@ void ConfigurationEditor::connectButtonConfiguration()
 }
 
 // ============================================================
-// LOAD BANK CONFIGURATION
+// BANKCONFIGURATIE LADEN
 // ============================================================
 
 void ConfigurationEditor::loadBankConfiguration(
@@ -1041,7 +1041,7 @@ void ConfigurationEditor::loadBankConfiguration(
 }
 
 // ============================================================
-// LOAD ENCODER CONFIGURATION
+// ENCODERCONFIGURATIE LADEN
 // ============================================================
 
 void ConfigurationEditor::loadEncoderConfiguration(
@@ -1057,15 +1057,15 @@ void ConfigurationEditor::loadEncoderConfiguration(
         return;
     }
 
-    // NAME
+    // NAAM
 
     encoder->setEncoderName(
         QString::fromStdString(encoderConfig->name)
         );
 
-    // MIDI CHANNEL
-    // Older presets can contain no channel. The screen always shows one,
-    // so channel 1 is stored to keep the screen and Config equal.
+    // MIDI-KANAAL
+    // Oudere presets kunnen geen kanaal bevatten. Het scherm toont er altijd een,
+    // dus wordt kanaal 1 bewaard om het scherm en Config gelijk te houden.
 
     if (!encoderConfig->midiChannel.has_value()) {
 
@@ -1076,20 +1076,20 @@ void ConfigurationEditor::loadEncoderConfiguration(
         encoderConfig->midiChannel.value_or(1)
         );
 
-    // MIDI NOTE
+    // MIDI-NOOT
 
     encoder->setMidiNote(
         encoderConfig->midiNote
         );
 
-    // MIDI CC RANGE
+    // MIDI CC-BEREIK
 
     encoder->setMidiCCRange(
         encoderConfig->minMidiCCValue,
         encoderConfig->maxMidiCCValue
         );
 
-    // INDIVIDUAL LED COLOR
+    // EIGEN LEDKLEUR
 
     if (encoderConfig->ledColor.has_value()) {
 
@@ -1111,7 +1111,7 @@ void ConfigurationEditor::loadEncoderConfiguration(
         encoder->setIndividualLedColorEnabled(false);
     }
 
-    // ENCODER BUTTON
+    // ENCODERKNOP
 
     const EncoderButtonConfig *button =
         config.getEncoderButton(bankNumber, encoderPosition);
@@ -1120,7 +1120,7 @@ void ConfigurationEditor::loadEncoderConfiguration(
 
         EncoderWidget::ButtonConfiguration buttonConfig;
 
-        // BUTTON ACTIVATION
+        // KNOP ACTIVEREN
 
         buttonConfig.active =
             button->active;
@@ -1142,12 +1142,12 @@ void ConfigurationEditor::loadEncoderConfiguration(
 }
 
 // ============================================================
-// LOAD BUTTON CONFIGURATION
+// KNOPCONFIGURATIE LADEN
 // ============================================================
 
 void ConfigurationEditor::loadButtonConfiguration()
 {
-    // REGULAR BUTTONS
+    // GEWONE KNOPPEN
 
     for (int i = 1; i <= 8; i++) {
 
@@ -1160,8 +1160,8 @@ void ConfigurationEditor::loadButtonConfiguration()
             continue;
         }
 
-        // A bank change button without a target is shown as "Bank 1".
-        // Store that choice, so the screen and Config stay equal.
+        // Een Bank Change-knop zonder doelbank wordt getoond als "Bank 1".
+        // Bewaar die keuze, zodat het scherm en Config gelijk blijven.
 
         if (button->function == ButtonFunction::BANK_CHANGE &&
             !button->targetBank.has_value() &&
@@ -1200,7 +1200,7 @@ void ConfigurationEditor::loadButtonConfiguration()
             );
     }
 
-    // MULTIFUNCTIONAL BUTTON
+    // MULTIFUNCTIONELE KNOP
 
     const ButtonConfig *button =
         config.getButton(73);
@@ -1248,7 +1248,7 @@ void ConfigurationEditor::loadButtonConfiguration()
 }
 
 // ============================================================
-// UPDATE AVAILABLE BANK NAMES
+// NAMEN VAN DE BESCHIKBARE BANKEN BIJWERKEN
 // ============================================================
 
 void ConfigurationEditor::updateAvailableBankNames()

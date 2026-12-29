@@ -15,7 +15,7 @@
 
 namespace Midi
 {
-// A MIDI message together with the name of the encoder or button that created it
+// Een MIDI-bericht samen met de naam van de encoder of knop die het gemaakt heeft
 struct MidiEvent
 {
     QString sourceName;
@@ -30,18 +30,18 @@ private:
     MessageQueue<MidiEvent> queue;
     std::thread worker;
 
-    // Every message goes to all outputs
+    // Elk bericht gaat naar alle uitgangen
     std::vector<std::unique_ptr<MidiOutput>> outputs;
     std::mutex outputsMutex;
 
-    // Runs in the worker thread
+    // Draait in de werkthread
     void processQueue();
 
 public:
     explicit MidiSender(QObject* parent = nullptr);
     ~MidiSender() override;
 
-    // The sender becomes the owner of the output
+    // De sender wordt de eigenaar van de uitgang
     void addOutput(std::unique_ptr<MidiOutput> output);
 
 public slots:

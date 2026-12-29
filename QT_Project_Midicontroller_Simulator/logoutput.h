@@ -9,7 +9,7 @@
 
 namespace Midi
 {
-// Remembers the messages, so the user can save them in a file
+// Onthoudt de berichten, zodat de gebruiker ze in een bestand kan bewaren
 class LogOutput : public MidiOutput
 {
 private:
@@ -17,7 +17,7 @@ private:
 
     QStringList lines;
 
-    // send() runs in the worker thread, saveToFile() in the thread of the screen
+    // send() draait in de werkthread, saveToFile() in de thread van het scherm
     mutable std::mutex mutex;
 
 public:

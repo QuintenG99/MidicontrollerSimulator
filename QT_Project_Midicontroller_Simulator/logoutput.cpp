@@ -17,7 +17,7 @@ void LogOutput::send(const QString& sourceName, const MidiMessage& message)
 
     lines.append(line);
 
-    // Forget the oldest message when the log is full
+    // Vergeet het oudste bericht als het logboek vol is
     if (lines.size() > MAX_LINES)
     {
         lines.removeFirst();
@@ -28,7 +28,7 @@ bool LogOutput::saveToFile(const QString& filePath) const
 {
     QStringList copy;
 
-    // Copy first, so sending never has to wait for the disk
+    // Eerst kopiëren, zodat het versturen nooit op de schijf moet wachten
     {
         std::lock_guard<std::mutex> lock(mutex);
         copy = lines;

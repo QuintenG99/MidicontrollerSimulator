@@ -11,7 +11,7 @@ using namespace Midi;
 
 Config::Config(const IDManager& idManager)
 {
-    // Initialize banks and encoders
+    // Initialiseer de banken en encoders
     for (uint8_t bankNumber = 1; bankNumber <= banks.size(); bankNumber++)
     {
         BankConfig& bank = banks[bankNumber - 1];
@@ -30,7 +30,7 @@ Config::Config(const IDManager& idManager)
         }
     }
 
-    // Initialize general buttons
+    // Initialiseer de algemene knoppen
     for (uint8_t i = 0; i < buttons.size(); i++)
     {
         uint8_t buttonNumber = 65 + i;
@@ -40,7 +40,7 @@ Config::Config(const IDManager& idManager)
 }
 
 // ============================================================
-// INTERNAL ACCESS
+// INTERNE TOEGANG
 // ============================================================
 
 BankConfig* Config::getMutableBank(uint8_t bankNumber)
@@ -82,7 +82,7 @@ ButtonConfig* Config::getMutableButton(uint8_t buttonNumber)
 }
 
 // ============================================================
-// BANK COUNT
+// AANTAL BANKEN
 // ============================================================
 
 bool Config::setBankCount(uint8_t count)
@@ -90,7 +90,7 @@ bool Config::setBankCount(uint8_t count)
     if (count > banks.size())
         return false;
 
-    // Do not allow removing banks that are still referenced
+    // Banken die nog gebruikt worden, mogen niet verwijderd worden
     // Vereiste 38: at least 4 useful const references for variables
     // ButtonConfig bevat onder andere een string en een array. Met const& wordt niets gekopieerd,
     // en de controle kan de knoppen niet per ongeluk aanpassen.
@@ -119,7 +119,7 @@ uint8_t Config::getBankCount() const
 }
 
 // ============================================================
-// BANK ACCESS
+// TOEGANG TOT DE BANKEN
 // ============================================================
 
 const BankConfig* Config::getBank(uint8_t bankNumber) const
@@ -131,7 +131,7 @@ const BankConfig* Config::getBank(uint8_t bankNumber) const
 }
 
 // ============================================================
-// BANK NAME
+// BANKNAAM
 // ============================================================
 
 bool Config::setBankName(uint8_t bankNumber,
@@ -148,7 +148,7 @@ bool Config::setBankName(uint8_t bankNumber,
 }
 
 // ============================================================
-// BANK LED COLOR
+// LEDKLEUR VAN DE BANK
 // ============================================================
 
 bool Config::setBankLedColor(uint8_t bankNumber,
@@ -165,7 +165,7 @@ bool Config::setBankLedColor(uint8_t bankNumber,
 }
 
 // ============================================================
-// ENCODER ACCESS
+// TOEGANG TOT DE ENCODERS
 // ============================================================
 
 const EncoderConfig* Config::getEncoder(uint8_t bankNumber,
@@ -180,7 +180,7 @@ const EncoderConfig* Config::getEncoder(uint8_t bankNumber,
 }
 
 // ============================================================
-// ENCODER ACTIVATION
+// ENCODER ACTIVEREN
 // ============================================================
 
 bool Config::setEncoderActive(uint8_t bankNumber,
@@ -209,7 +209,7 @@ bool Config::isEncoderActive(uint8_t bankNumber,
 }
 
 // ============================================================
-// ENCODER NAME
+// NAAM VAN DE ENCODER
 // ============================================================
 
 bool Config::setEncoderName(uint8_t bankNumber,
@@ -227,7 +227,7 @@ bool Config::setEncoderName(uint8_t bankNumber,
 }
 
 // ============================================================
-// ENCODER MIDI CHANNEL
+// MIDI-KANAAL VAN DE ENCODER
 // ============================================================
 
 bool Config::setEncoderMidiChannel(uint8_t bankNumber,
@@ -248,7 +248,7 @@ bool Config::setEncoderMidiChannel(uint8_t bankNumber,
 }
 
 // ============================================================
-// ENCODER MIDI NOTE
+// CC-NUMMER VAN DE ENCODER
 // ============================================================
 
 bool Config::setEncoderMidiNote(uint8_t bankNumber,
@@ -269,7 +269,7 @@ bool Config::setEncoderMidiNote(uint8_t bankNumber,
 }
 
 // ============================================================
-// ENCODER MIDI CC RANGE
+// MIDI CC-BEREIK VAN DE ENCODER
 // ============================================================
 
 bool Config::setEncoderMidiCCRange(uint8_t bankNumber,
@@ -292,7 +292,7 @@ bool Config::setEncoderMidiCCRange(uint8_t bankNumber,
 }
 
 // ============================================================
-// ENCODER LED COLOR
+// LEDKLEUR VAN DE ENCODER
 // ============================================================
 
 bool Config::setEncoderLedColor(uint8_t bankNumber,
@@ -310,7 +310,7 @@ bool Config::setEncoderLedColor(uint8_t bankNumber,
 }
 
 // ============================================================
-// ENCODER BUTTON ACCESS
+// TOEGANG TOT DE ENCODERKNOP
 // ============================================================
 
 const EncoderButtonConfig* Config::getEncoderButton(uint8_t bankNumber,
@@ -325,7 +325,7 @@ const EncoderButtonConfig* Config::getEncoderButton(uint8_t bankNumber,
 }
 
 // ============================================================
-// ENCODER BUTTON ACTIVATION
+// ENCODERKNOP ACTIVEREN
 // ============================================================
 
 bool Config::setEncoderButtonActive(uint8_t bankNumber,
@@ -354,7 +354,7 @@ bool Config::isEncoderButtonActive(uint8_t bankNumber,
 }
 
 // ============================================================
-// ENCODER BUTTON NAME
+// NAAM VAN DE ENCODERKNOP
 // ============================================================
 
 bool Config::setEncoderButtonName(uint8_t bankNumber,
@@ -372,7 +372,7 @@ bool Config::setEncoderButtonName(uint8_t bankNumber,
 }
 
 // ============================================================
-// ENCODER BUTTON MIDI NOTE
+// MIDI-NOOT VAN DE ENCODERKNOP
 // ============================================================
 
 bool Config::setEncoderButtonMidiNote(uint8_t bankNumber,
@@ -393,7 +393,7 @@ bool Config::setEncoderButtonMidiNote(uint8_t bankNumber,
 }
 
 // ============================================================
-// ENCODER BUTTON FUNCTION
+// FUNCTIE VAN DE ENCODERKNOP
 // ============================================================
 
 bool Config::setEncoderButtonFunction(uint8_t bankNumber,
@@ -415,7 +415,7 @@ bool Config::setEncoderButtonFunction(uint8_t bankNumber,
 }
 
 // ============================================================
-// ENCODER BUTTON MODE
+// MODUS VAN DE ENCODERKNOP
 // ============================================================
 
 bool Config::setEncoderButtonMode(uint8_t bankNumber,
@@ -437,7 +437,7 @@ bool Config::setEncoderButtonMode(uint8_t bankNumber,
 }
 
 // ============================================================
-// GENERAL BUTTON ACCESS
+// TOEGANG TOT DE ALGEMENE KNOPPEN
 // ============================================================
 
 const ButtonConfig* Config::getButton(uint8_t buttonNumber) const
@@ -449,7 +449,7 @@ const ButtonConfig* Config::getButton(uint8_t buttonNumber) const
 }
 
 // ============================================================
-// GENERAL BUTTON ACTIVE
+// ALGEMENE KNOP ACTIVEREN
 // ============================================================
 
 bool Config::setButtonActive(uint8_t buttonNumber,
@@ -466,7 +466,7 @@ bool Config::setButtonActive(uint8_t buttonNumber,
 }
 
 // ============================================================
-// GENERAL BUTTON NAME
+// NAAM VAN EEN ALGEMENE KNOP
 // ============================================================
 
 bool Config::setButtonName(uint8_t buttonNumber,
@@ -483,7 +483,7 @@ bool Config::setButtonName(uint8_t buttonNumber,
 }
 
 // ============================================================
-// GENERAL BUTTON MIDI CHANNEL
+// MIDI-KANAAL VAN EEN ALGEMENE KNOP
 // ============================================================
 
 // Vereiste 32: useful getters and setters for member variables
@@ -506,7 +506,7 @@ bool Config::setButtonMidiChannel(uint8_t buttonNumber,
 }
 
 // ============================================================
-// GENERAL BUTTON MIDI NOTE
+// MIDI-NOOT VAN EEN ALGEMENE KNOP
 // ============================================================
 
 bool Config::setButtonMidiNote(uint8_t buttonNumber,
@@ -526,7 +526,7 @@ bool Config::setButtonMidiNote(uint8_t buttonNumber,
 }
 
 // ============================================================
-// GENERAL BUTTON FUNCTION
+// FUNCTIE VAN EEN ALGEMENE KNOP
 // ============================================================
 
 bool Config::setButtonFunction(uint8_t buttonNumber,
@@ -556,7 +556,7 @@ bool Config::setButtonFunction(uint8_t buttonNumber,
 }
 
 // ============================================================
-// GENERAL BUTTON MODE
+// MODUS VAN EEN ALGEMENE KNOP
 // ============================================================
 
 bool Config::setButtonMode(uint8_t buttonNumber,
@@ -577,7 +577,7 @@ bool Config::setButtonMode(uint8_t buttonNumber,
 }
 
 // ============================================================
-// GENERAL BUTTON TARGET BANK
+// DOELBANK VAN EEN ALGEMENE KNOP
 // ============================================================
 
 bool Config::setButtonTargetBank(uint8_t buttonNumber,
@@ -598,7 +598,7 @@ bool Config::setButtonTargetBank(uint8_t buttonNumber,
 }
 
 // ============================================================
-// MULTIFUNCTIONAL BUTTON: RESET CURRENT BANK
+// MULTIFUNCTIONELE KNOP: HUIDIGE BANK RESETTEN
 // ============================================================
 
 bool Config::setButtonResetCurrentBank(bool enabled)
@@ -620,7 +620,7 @@ bool Config::setButtonResetCurrentBank(bool enabled)
 }
 
 // ============================================================
-// MULTIFUNCTIONAL BUTTON: RESET ALL BANKS
+// MULTIFUNCTIONELE KNOP: ALLE BANKEN RESETTEN
 // ============================================================
 
 bool Config::setButtonResetAllBanks(bool enabled)
@@ -642,7 +642,7 @@ bool Config::setButtonResetAllBanks(bool enabled)
 }
 
 // ============================================================
-// MULTIFUNCTIONAL BUTTON: RESET SELECTED BANKS
+// MULTIFUNCTIONELE KNOP: GEKOZEN BANKEN RESETTEN
 // ============================================================
 
 bool Config::setButtonResetBanks(const std::array<bool, 8>& resetBanks)

@@ -32,7 +32,7 @@ public:
 
         layout->setContentsMargins(0, 0, 0, 0);
 
-        // LED ring
+        // Ledring
         ledRingWidget = new Sim_Ledring(
             ledRingID,
             ledManager,
@@ -51,7 +51,7 @@ public:
 
         encoderWidget->setAutoFillBackground(false);
 
-        // Overlay both widgets
+        // Leg beide widgets over elkaar
         layout->addWidget(
             ledRingWidget,
             0,
@@ -84,17 +84,17 @@ Sim_BankWidget::Sim_BankWidget(
 
     for (uint8_t position = 0; position < encoderWidgets.size(); ++position)
     {
-        // An encoder that is not active is drawn too, but sends nothing.
+        // Een niet-actieve encoder wordt ook getekend, maar stuurt niets.
         Sim_Encoder* encoder =
             bank != nullptr ? bank->getEncoder(position) : nullptr;
 
-        // Create LED manager
+        // Maak de ledbeheerder
         ledManagers[position] =
             std::make_unique<Sim_LedManager>(
                 position + 1
                 );
 
-        // Create encoder and LED ring assembly
+        // Maak het geheel van encoder en ledring
         auto* encoderUnit = new Sim_EncoderUnitWidget(
             encoder,
             idManager.getID(
@@ -108,7 +108,7 @@ Sim_BankWidget::Sim_BankWidget(
             this
             );
 
-        // Forward encoder rotation
+        // Geef het draaien van de encoder door
         connect(
             encoderWidgets[position],
             &Sim_EncoderWidget::encoderRotated,
@@ -123,7 +123,7 @@ Sim_BankWidget::Sim_BankWidget(
             &Sim_BankWidget::refreshLeds
             );
 
-        // Forward MIDI messages together with the encoder name
+        // Geef MIDI-berichten door samen met de naam van de encoder
         connect(
             encoderWidgets[position],
             &Sim_EncoderWidget::midiMessageCreated,
@@ -149,7 +149,7 @@ Sim_BankWidget::Sim_BankWidget(
             }
             );
 
-        // 2 × 4 grid
+        // Rooster van 2 × 4
         int row = position / 4;
         int column = position % 4;
 
@@ -163,7 +163,7 @@ Sim_BankWidget::Sim_BankWidget(
     refreshLeds();
 }
 
-// Bank management
+// Bankbeheer
 void Sim_BankWidget::showBank(Sim_Bank* newBank)
 {
     bank = newBank;
@@ -178,7 +178,7 @@ void Sim_BankWidget::showBank(Sim_Bank* newBank)
     refreshLeds();
 }
 
-// Encoder buttons
+// Encoderknoppen
 void Sim_BankWidget::pressEncoderButton(uint8_t position)
 {
     Sim_Encoder* encoder = bank != nullptr ? bank->getEncoder(position) : nullptr;
@@ -191,7 +191,7 @@ void Sim_BankWidget::pressEncoderButton(uint8_t position)
     Sim_Button& button = *encoder->getButton();
     const QString name = getButtonName(*encoder, position);
 
-    // A click presses the button and releases it immediately
+    // Een klik drukt de knop in en laat hem meteen weer los
     const std::optional<MidiMessage> pressMessage = button.press();
     const std::optional<MidiMessage> releaseMessage = button.release();
 
@@ -221,7 +221,7 @@ void Sim_BankWidget::pressEncoderButton(uint8_t position)
     emit encoderButtonPressed(button, name);
 }
 
-// LED control
+// Bediening van de leds
 void Sim_BankWidget::refreshLeds()
 {
     for (uint8_t position = 0; position < ledManagers.size(); ++position)

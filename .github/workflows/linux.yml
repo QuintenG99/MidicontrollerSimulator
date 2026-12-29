@@ -1,5 +1,5 @@
-# Builds the project on Linux and runs the unit tests.
-# Linux sees a difference between upper and lower case in file names, Windows does not.
+# Bouwt het project op Linux en voert de unit tests uit.
+# Linux maakt verschil tussen hoofdletters en kleine letters in bestandsnamen, Windows niet.
 name: Linux build
 
 on:
@@ -19,7 +19,7 @@ jobs:
       - name: Get the code
         uses: actions/checkout@v4
 
-      # Ubuntu 24.04 itself only has Qt 6.4, the project needs 6.5 or higher.
+      # Ubuntu 24.04 heeft zelf alleen Qt 6.4, het project heeft 6.5 of hoger nodig.
       - name: Install Qt 6
         uses: jurplel/install-qt-action@v4
         with:

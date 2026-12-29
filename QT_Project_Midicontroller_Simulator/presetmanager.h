@@ -16,7 +16,7 @@
 namespace Presets
 {
 // ============================================================
-// PRESET INFORMATION
+// PRESETINFORMATIE
 // ============================================================
 
 struct PresetInfo
@@ -27,7 +27,7 @@ struct PresetInfo
 };
 
 // ============================================================
-// PRESET MANAGER
+// PRESETBEHEERDER
 // ============================================================
 
 class PresetManager
@@ -35,7 +35,7 @@ class PresetManager
 private:
 
     // ========================================================
-    // ATTRIBUTES
+    // ATTRIBUTEN
     // ========================================================
 
     Configuration::Config& configuration;
@@ -46,11 +46,11 @@ private:
 
     std::map<uint16_t, PresetInfo> presets;
 
-    // Why some files could not be loaded
+    // Waarom sommige bestanden niet geladen konden worden
     QStringList loadErrors;
 
     // ========================================================
-    // PRIVATE FUNCTIONS
+    // PRIVATE FUNCTIES
     // ========================================================
 
     QString generateFilePath(uint16_t id) const;
@@ -73,13 +73,13 @@ public:
         );
 
     // ========================================================
-    // INITIALIZATION
+    // INITIALISATIE
     // ========================================================
 
     bool initialize();
 
     // ========================================================
-    // PRESET MANAGEMENT
+    // PRESETBEHEER
     // ========================================================
 
     bool savePreset(const QString& name);
@@ -89,14 +89,14 @@ public:
     bool renamePreset(uint16_t id, const QString& newName);
 
     // ========================================================
-    // PRESET LOADING
+    // PRESETS LADEN
     // ========================================================
 
-    // Empty when the ID does not exist, throws a PresetException when the file is damaged
+    // Leeg als het ID niet bestaat, gooit een PresetException als het bestand beschadigd is
     std::optional<Preset> loadPreset(uint16_t id) const;
 
     // ========================================================
-    // PRESET INFORMATION
+    // PRESETINFORMATIE
     // ========================================================
 
     std::vector<PresetInfo> getPresets() const;
@@ -110,7 +110,7 @@ public:
     uint16_t getNextFreeID() const;
 
     // ========================================================
-    // DIRECTORY
+    // MAP
     // ========================================================
 
     QString getPresetDirectory() const;

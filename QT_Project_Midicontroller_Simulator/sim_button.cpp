@@ -86,7 +86,7 @@ bool Sim_Button::isNoteOn() const
     return noteOn;
 }
 
-// State management
+// Beheer van de toestand
 bool Sim_Button::setState(Sim_ButtonState state)
 {
     // Vereiste 28: useful usage of "this" (if the code does not work without it)
@@ -108,7 +108,7 @@ std::optional<MidiMessage> Sim_Button::press()
         return std::nullopt;
     }
 
-    // An On/Off button switches at every press, a momentary button always turns on.
+    // Een On/Off-knop wisselt bij elke druk, een Momentary-knop gaat altijd aan.
     noteOn = (mode == ButtonMode::ON_OFF) ? !noteOn : true;
 
     return createMessage();
@@ -121,7 +121,7 @@ std::optional<MidiMessage> Sim_Button::release()
         return std::nullopt;
     }
 
-    // An On/Off button keeps its note until the next press.
+    // Een On/Off-knop houdt zijn noot aan tot de volgende druk.
     if (mode == ButtonMode::ON_OFF)
     {
         return std::nullopt;
@@ -147,7 +147,7 @@ std::optional<MidiMessage> Sim_Button::stopNote()
 // MIDI
 bool Sim_Button::sendsNotes() const
 {
-    // A Bank Change or Bank Reset button with a note sends that note too.
+    // Een Bank Change- of Bank Reset-knop met een noot stuurt ook die noot.
     return active && note.has_value();
 }
 

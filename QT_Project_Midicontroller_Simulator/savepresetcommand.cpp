@@ -16,7 +16,7 @@ SavePresetCommand::SavePresetCommand(
 }
 
 // ============================================================
-// EXECUTE
+// UITVOEREN
 // ============================================================
 
 bool SavePresetCommand::execute()

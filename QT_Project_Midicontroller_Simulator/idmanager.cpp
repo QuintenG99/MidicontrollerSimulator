@@ -52,14 +52,14 @@ uint8_t IDManager::getLedringForEncoder(uint8_t encoderNumber) const
     return ((encoderNumber - 1) % getMaxCapacity(ElementType::LEDRING)) + 1;
 }
 
-// Geeft de encoder terug die aan een button gekoppeld is.
+// Geeft de encoder terug die aan een knop gekoppeld is.
 uint8_t IDManager::getEncoderForButton(uint8_t buttonNumber) const
 {
-    // Controleert of het buttonnummer geldig is.
+    // Controleert of het knopnummer geldig is.
     if (buttonNumber == 0 || buttonNumber > 64)
         return 0;
 
-    // Buttons 1 tot 64 zijn rechtstreeks gekoppeld aan encoders 1 tot 64.
+    // Knoppen 1 tot 64 zijn rechtstreeks gekoppeld aan encoders 1 tot 64.
     return buttonNumber;
 }
 

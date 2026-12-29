@@ -32,12 +32,12 @@ public:
         QObject *parent = nullptr
         );
 
-    // Configuration synchronization
+    // Synchronisatie van de configuratie
     void refreshFromConfiguration();
 private:
 
     // ========================================================
-    // CONFIGURATION
+    // CONFIGURATIE
     // ========================================================
 
     Configuration::Config &config;
@@ -57,7 +57,7 @@ private:
     QLabel *buttonLabel = nullptr;
 
     // ========================================================
-    // SETUP
+    // OPBOUW
     // ========================================================
 
     void setupBankConfiguration();
@@ -77,7 +77,7 @@ private:
         );
 
     // ========================================================
-    // CONFIGURATION SYNCHRONIZATION
+    // CONFIGURATIE SYNCHRONISEREN
     // ========================================================
 
     void connectBankConfiguration(
@@ -107,7 +107,7 @@ private:
     void loadButtonConfiguration();
 
     // ========================================================
-    // BANK MANAGEMENT
+    // BANKBEHEER
     // ========================================================
 
     void updateAvailableBankNames();

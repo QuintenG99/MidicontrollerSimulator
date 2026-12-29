@@ -18,7 +18,7 @@ class PresetTest : public QObject
 private:
     IDManager idManager;
 
-    // Every test starts with an empty folder
+    // Elke test begint met een lege map
     std::unique_ptr<QTemporaryDir> folder;
     QString filePath;
 
@@ -35,7 +35,7 @@ private:
         QVERIFY(Preset(config, idManager).saveToFile(filePath, 1, "test"));
     }
 
-    // The reason why the file is refused, empty when it is accepted
+    // De reden waarom het bestand geweigerd wordt, leeg als het aanvaard is
     QString loadError() const
     {
         try

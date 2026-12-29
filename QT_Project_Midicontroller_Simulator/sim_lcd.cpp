@@ -30,7 +30,7 @@ const std::string& Sim_Lcd::getLine(uint8_t row) const
     return lines.at(row - 1);
 }
 
-// LCD control
+// Bediening van de LCD
 bool Sim_Lcd::setLine(uint8_t row, const std::string& text)
 {
     if (row < 1 || row > ROW_COUNT)

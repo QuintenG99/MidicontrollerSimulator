@@ -16,7 +16,7 @@ DeletePresetCommand::DeletePresetCommand(
 }
 
 // ============================================================
-// EXECUTE
+// UITVOEREN
 // ============================================================
 
 bool DeletePresetCommand::execute()

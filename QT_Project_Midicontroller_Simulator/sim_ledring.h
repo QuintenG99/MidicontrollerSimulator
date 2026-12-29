@@ -22,7 +22,7 @@ public:
     uint16_t getID() const;
     Sim_LedManager* getLedManager() const;
 
-    // Visual update
+    // Weergave bijwerken
     void refresh();
 
 protected:

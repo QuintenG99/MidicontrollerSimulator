@@ -18,13 +18,13 @@ class Preset
 private:
 
     // ========================================================
-    // CONFIGURATION SNAPSHOT
+    // MOMENTOPNAME VAN DE CONFIGURATIE
     // ========================================================
 
     Configuration::Config configuration;
 
     // ========================================================
-    // LCD IDENTIFICATION
+    // IDENTIFICATIE VAN DE LCD
     // ========================================================
 
     uint16_t lcdID;
@@ -39,7 +39,7 @@ public:
            const Configuration::IDManager& idManager);
 
     // ========================================================
-    // CONFIGURATION ACCESS
+    // TOEGANG TOT DE CONFIGURATIE
     // ========================================================
 
     // Vereiste 39: at least 4 useful const references for functions
@@ -48,23 +48,23 @@ public:
     const Configuration::Config& getConfiguration() const;
 
     // ========================================================
-    // LCD ACCESS
+    // TOEGANG TOT DE LCD
     // ========================================================
 
     uint16_t getLcdID() const;
 
     // ========================================================
-    // JSON SERIALIZATION
+    // OMZETTEN NAAR JSON
     // ========================================================
 
     QJsonObject toJson(uint16_t presetID,
                        const std::string& presetName) const;
 
     // ========================================================
-    // JSON DESERIALIZATION
+    // LEZEN UIT JSON
     // ========================================================
 
-    // Throws a PresetException when the JSON is not a valid preset
+    // Gooit een PresetException als de JSON geen geldige preset is
     static Preset fromJson(
         const QJsonObject& json,
         const Configuration::IDManager& idManager,
@@ -73,14 +73,14 @@ public:
         );
 
     // ========================================================
-    // FILE MANAGEMENT
+    // BESTANDSBEHEER
     // ========================================================
 
     bool saveToFile(const QString& filePath,
                     uint16_t presetID,
                     const std::string& presetName) const;
 
-    // Throws a PresetException when the file cannot be read
+    // Gooit een PresetException als het bestand niet gelezen kan worden
     static Preset loadFromFile(
         const QString& filePath,
         const Configuration::IDManager& idManager,

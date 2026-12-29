@@ -24,20 +24,20 @@ private:
     std::string name;
     Sim_ButtonState state;
 
-    // MIDI settings
+    // MIDI-instellingen
     bool active;
     uint8_t channel;
     std::optional<uint8_t> note;
     Configuration::ButtonFunction function;
     Configuration::ButtonMode mode;
 
-    // Bank settings
+    // Bankinstellingen
     std::optional<uint8_t> targetBank;
     bool resetCurrentBank;
     bool resetAllBanks;
     std::array<bool, 8> resetBanks;
 
-    // True while the note is playing
+    // True zolang de noot speelt
     bool noteOn;
 
     bool sendsNotes() const;
@@ -55,21 +55,21 @@ public:
     std::optional<uint8_t> getTargetBank() const;
     bool isActive() const;
 
-    // True when this Bank Reset button must reset the given bank
+    // True als deze Bank Reset-knop de gegeven bank moet resetten
     bool resetsBank(uint8_t bankNumber, uint8_t currentBankNumber) const;
 
     Sim_ButtonState getState() const;
     bool isPressed() const;
     bool isNoteOn() const;
 
-    // State management
+    // Beheer van de toestand
     bool setState(Sim_ButtonState state);
 
-    // Both return the message to send, or nothing
+    // Beide geven het te versturen bericht terug, of niets
     std::optional<Midi::MidiMessage> press();
     std::optional<Midi::MidiMessage> release();
 
-    // Stop a note that is still playing
+    // Stopt een noot die nog speelt
     std::optional<Midi::MidiMessage> stopNote();
 };
 } // namespace Simulation

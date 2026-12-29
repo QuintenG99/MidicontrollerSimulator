@@ -20,7 +20,7 @@ MidiMonitorWidget::MidiMonitorWidget(QWidget* parent)
         );
 }
 
-// Add one message at the bottom of the monitor
+// Voegt onderaan in de monitor een bericht toe
 void MidiMonitorWidget::addMessage(const QString& sourceName, const MidiMessage& message)
 {
     appendPlainText(midiToText(sourceName, message));

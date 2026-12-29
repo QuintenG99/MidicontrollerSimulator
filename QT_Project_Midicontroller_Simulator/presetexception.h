@@ -5,7 +5,7 @@
 
 namespace Presets
 {
-// Thrown when a preset cannot be read. what() tells the user why.
+// Wordt gegooid als een preset niet gelezen kan worden. what() vertelt de gebruiker waarom.
 class PresetException : public std::runtime_error
 {
 public:

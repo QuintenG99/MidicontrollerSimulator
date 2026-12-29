@@ -27,7 +27,7 @@ PresetManager::PresetManager(
 }
 
 // ============================================================
-// INITIALIZATION
+// INITIALISATIE
 // ============================================================
 
 bool PresetManager::initialize()
@@ -35,7 +35,7 @@ bool PresetManager::initialize()
     presets.clear();
     loadErrors.clear();
 
-    // Create directory if it does not exist.
+    // Maak de map als ze nog niet bestaat.
     QDir directory;
 
     if (!directory.exists(presetDirectory))
@@ -46,7 +46,7 @@ bool PresetManager::initialize()
 
     QDir presetFolder(presetDirectory);
 
-    // Search for JSON files.
+    // Zoek JSON-bestanden.
     QStringList files = presetFolder.entryList(
         QStringList() << "*.json",
         QDir::Files,
@@ -62,7 +62,7 @@ bool PresetManager::initialize()
         // De naam wordt alleen gecontroleerd en mag niet veranderen, vandaar const.
         const QString& fileName = files.at(i);
 
-        // Only accept filenames containing a numeric ID.
+        // Aanvaard alleen bestandsnamen die een nummer als ID hebben.
         if (!filePattern.match(fileName).hasMatch())
             continue;
 
@@ -84,8 +84,8 @@ bool PresetManager::initialize()
         uint16_t loadedID = 0;
         std::string loadedName;
 
-        // Validate and load the preset.
-        // One damaged file may not stop the other presets from loading.
+        // Controleer en laad de preset.
+        // Eén beschadigd bestand mag het laden van de andere presets niet tegenhouden.
         try
         {
             Preset::loadFromFile(
@@ -104,11 +104,11 @@ bool PresetManager::initialize()
             continue;
         }
 
-        // The filename ID must match the JSON metadata ID.
+        // Het ID in de bestandsnaam moet overeenkomen met het ID in de JSON.
         if (loadedID != presetID)
             continue;
 
-        // Prevent duplicate IDs.
+        // Voorkom dubbele ID's.
         if (presets.find(presetID) != presets.end())
             continue;
 
@@ -125,7 +125,7 @@ bool PresetManager::initialize()
 }
 
 // ============================================================
-// FILE PATH GENERATION
+// BESTANDSPAD SAMENSTELLEN
 // ============================================================
 
 QString PresetManager::generateFilePath(uint16_t id) const
@@ -137,7 +137,7 @@ QString PresetManager::generateFilePath(uint16_t id) const
 }
 
 // ============================================================
-// FREE ID GENERATION
+// VRIJ ID ZOEKEN
 // ============================================================
 
 uint16_t PresetManager::generateFreeID() const
@@ -146,7 +146,7 @@ uint16_t PresetManager::generateFreeID() const
     {
         uint16_t candidate = static_cast<uint16_t>(id);
 
-        // A damaged preset is not in the list, but its file may not be overwritten.
+        // Een beschadigde preset staat niet in de lijst, maar zijn bestand mag niet overschreven worden.
         if (presets.find(candidate) == presets.end() &&
             !QFile::exists(generateFilePath(candidate)))
         {
@@ -163,7 +163,7 @@ uint16_t PresetManager::getNextFreeID() const
 }
 
 // ============================================================
-// SAVE PRESET
+// PRESET OPSLAAN
 // ============================================================
 
 bool PresetManager::savePreset(const QString& name)
@@ -171,18 +171,18 @@ bool PresetManager::savePreset(const QString& name)
     if (name.trimmed().isEmpty())
         return false;
 
-    // Generate a new unique ID.
+    // Zoek een nieuw, uniek ID.
     uint16_t id = generateFreeID();
 
     if (id == 0)
         return false;
 
-    // Create a snapshot of the current configuration.
+    // Maak een momentopname van de huidige configuratie.
     Preset preset(configuration, idManager);
 
     QString filePath = generateFilePath(id);
 
-    // Save snapshot to JSON.
+    // Bewaar de momentopname als JSON.
     if (!preset.saveToFile(
             filePath,
             id,
@@ -191,7 +191,7 @@ bool PresetManager::savePreset(const QString& name)
         return false;
     }
 
-    // Register preset in manager.
+    // Registreer de preset in de beheerder.
     PresetInfo info;
 
     info.id = id;
@@ -204,7 +204,7 @@ bool PresetManager::savePreset(const QString& name)
 }
 
 // ============================================================
-// DELETE PRESET
+// PRESET VERWIJDEREN
 // ============================================================
 
 bool PresetManager::deletePreset(uint16_t id)
@@ -214,18 +214,18 @@ bool PresetManager::deletePreset(uint16_t id)
     if (iterator == presets.end())
         return false;
 
-    // Remove JSON file.
+    // Verwijder het JSON-bestand.
     if (!QFile::remove(iterator->second.filePath))
         return false;
 
-    // Remove entry from manager.
+    // Verwijder de preset uit de beheerder.
     presets.erase(iterator);
 
     return true;
 }
 
 // ============================================================
-// RENAME PRESET
+// PRESET HERNOEMEN
 // ============================================================
 
 bool PresetManager::renamePreset(
@@ -241,13 +241,13 @@ bool PresetManager::renamePreset(
     if (newName.trimmed().isEmpty())
         return false;
 
-    // Load existing preset.
+    // Laad de bestaande preset.
     Preset preset = Preset::loadFromFile(
         iterator->second.filePath,
         idManager
         );
 
-    // Save the same configuration with a new name.
+    // Bewaar dezelfde configuratie met een nieuwe naam.
     if (!preset.saveToFile(
             iterator->second.filePath,
             id,
@@ -256,14 +256,14 @@ bool PresetManager::renamePreset(
         return false;
     }
 
-    // Update manager information.
+    // Werk de informatie in de beheerder bij.
     iterator->second.name = newName.trimmed();
 
     return true;
 }
 
 // ============================================================
-// LOAD PRESET
+// PRESET LADEN
 // ============================================================
 
 std::optional<Preset> PresetManager::loadPreset(uint16_t id) const
@@ -280,7 +280,7 @@ std::optional<Preset> PresetManager::loadPreset(uint16_t id) const
 }
 
 // ============================================================
-// PRESET INFORMATION
+// PRESETINFORMATIE
 // ============================================================
 
 std::vector<PresetInfo> PresetManager::getPresets() const
@@ -316,7 +316,7 @@ bool PresetManager::presetExists(uint16_t id) const
 }
 
 // ============================================================
-// DIRECTORY
+// MAP
 // ============================================================
 
 QString PresetManager::getPresetDirectory() const

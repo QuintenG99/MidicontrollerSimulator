@@ -27,7 +27,7 @@ public:
     void setActive(bool active);
     void setColor(const Configuration::Color& color);
 
-    // LED control
+    // Bediening van de leds
     void turnOn();
     void turnOff();
 };

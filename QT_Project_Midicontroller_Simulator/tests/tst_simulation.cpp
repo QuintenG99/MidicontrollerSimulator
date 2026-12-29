@@ -15,7 +15,7 @@ class SimulationTest : public QObject
     Q_OBJECT
 
 private:
-    // An encoder from 10 to 50 on CC number 20
+    // Een encoder van 10 tot 50 op CC-nummer 20
     static EncoderConfig createEncoderConfig()
     {
         EncoderConfig configuration;
@@ -49,7 +49,7 @@ private slots:
         QVERIFY(encoder.rotate(1000));
         QCOMPARE(encoder.getValue(), 50);
 
-        // No change, so no double MIDI message
+        // Geen wijziging, dus geen dubbel MIDI-bericht
         QVERIFY(!encoder.rotate(1));
     }
 
@@ -102,7 +102,7 @@ private slots:
         QCOMPARE(button.press()->getType(), MidiMessageType::NoteOff);
     }
 
-    // The undo of a Bank Reset needs a copy that does not change together with the original
+    // Om een Bank Reset ongedaan te maken is een kopie nodig die niet mee verandert met het origineel
     void copyOfBankIsIndependent()
     {
         BankConfig configuration;

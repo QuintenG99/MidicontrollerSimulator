@@ -21,7 +21,7 @@ public:
         const Configuration::IDManager& idManager
         );
 
-    // Throws a PresetException when the preset is not valid
+    // Gooit een PresetException als de preset niet geldig is
     void receivePreset(const QJsonObject& json);
 };
 } // namespace Simulation

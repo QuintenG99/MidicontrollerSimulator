@@ -18,34 +18,34 @@ UploadPresetCommand::UploadPresetCommand(
 }
 
 // ============================================================
-// EXECUTE
+// UITVOEREN
 // ============================================================
 
 bool UploadPresetCommand::execute()
 {
-    // Check whether an upload handler exists.
+    // Controleer of er een uploadfunctie is.
     if (!uploadHandler)
         return false;
 
-    // Retrieve preset information.
+    // Vraag de presetinformatie op.
     auto presetInfo = presetManager.getPresetInfo(presetID);
 
     if (!presetInfo.has_value())
         return false;
 
-    // Load preset configuration.
+    // Laad de configuratie van de preset.
     auto preset = presetManager.loadPreset(presetID);
 
     if (!preset.has_value())
         return false;
 
-    // Convert preset to JSON.
+    // Zet de preset om naar JSON.
     QJsonObject json = preset->toJson(
         presetInfo->id,
         presetInfo->name.toStdString()
         );
 
-    // Send JSON to the receiver.
+    // Stuur de JSON naar de ontvanger.
     uploadHandler(json);
 
     return true;

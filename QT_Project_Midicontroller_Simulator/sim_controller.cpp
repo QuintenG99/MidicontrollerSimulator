@@ -11,7 +11,7 @@ using namespace Configuration;
 Sim_Controller::Sim_Controller(const IDManager& idManager)
     : configuration(idManager)
 {
-    // Create LCD
+    // Maak de LCD
     lcd.emplace(
         idManager.getID(
             ElementType::LCD,
@@ -19,12 +19,12 @@ Sim_Controller::Sim_Controller(const IDManager& idManager)
             )
         );
 
-    // Create nine general buttons
+    // Maak de negen algemene knoppen
     rebuildButtons();
 }
 
 // ============================================================
-// CONFIGURATION
+// CONFIGURATIE
 // ============================================================
 
 void Sim_Controller::loadConfiguration(
@@ -32,13 +32,13 @@ void Sim_Controller::loadConfiguration(
     uint16_t lcdID
     )
 {
-    // Load configuration
+    // Laad de configuratie
     configuration = newConfiguration;
 
-    // Update LCD
+    // Werk de LCD bij
     lcd.emplace(lcdID);
 
-    // Rebuild simulation model
+    // Bouw het simulatiemodel opnieuw op
     rebuildBanks();
     rebuildButtons();
 }
@@ -54,17 +54,17 @@ const Config& Sim_Controller::getConfiguration() const
 }
 
 // ============================================================
-// BANK MANAGEMENT
+// BANKBEHEER
 // ============================================================
 
 void Sim_Controller::rebuildBanks()
 {
-    // Remove existing banks
+    // Verwijder de bestaande banken
     banks.clear();
     currentBankNumber = 1;
     savedBanks.clear();
 
-    // Create configured banks
+    // Maak de ingestelde banken
     for (uint8_t bankNumber = 1;
          bankNumber <= configuration.getBankCount();
          ++bankNumber)
@@ -80,7 +80,7 @@ void Sim_Controller::rebuildBanks()
         // Vereiste 45: useful container class
         // Het aantal banken (0 tot 8) staat pas vast als er een preset geüpload wordt.
         // Een std::vector groeit mee met push_back() en kent via size() altijd het juiste aantal, wat changeBank() gebruikt om een bank te controleren.
-        // Create bank
+        // Maak de bank
         banks.push_back(
             std::make_unique<Sim_Bank>(
                 bankConfig->id,
@@ -162,7 +162,7 @@ const Sim_Bank* Sim_Controller::getBank(uint8_t bankNumber) const
 }
 
 // ============================================================
-// LCD MANAGEMENT
+// LCD-BEHEER
 // ============================================================
 
 Sim_Lcd* Sim_Controller::getLcd()
@@ -186,7 +186,7 @@ const Sim_Lcd* Sim_Controller::getLcd() const
 }
 
 // ============================================================
-// BUTTON MANAGEMENT
+// KNOPPENBEHEER
 // ============================================================
 
 void Sim_Controller::rebuildButtons()

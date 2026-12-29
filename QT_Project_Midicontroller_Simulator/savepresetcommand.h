@@ -26,7 +26,7 @@ public:
         const QString& presetName
         );
 
-    // Execute command
+    // Commando uitvoeren
     bool execute() override;
 };
 } // namespace Presets

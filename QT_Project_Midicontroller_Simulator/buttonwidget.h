@@ -32,7 +32,7 @@ public:
     ~ButtonWidget();
 
     // ========================================================
-    // BUTTON CONFIGURATION
+    // KNOPCONFIGURATIE
     // ========================================================
 
     struct ButtonConfiguration
@@ -58,7 +58,7 @@ public:
     };
 
     // ========================================================
-    // SET BUTTON CONFIGURATION
+    // KNOPCONFIGURATIE INSTELLEN
     // ========================================================
 
     void setButtonConfiguration(
@@ -71,7 +71,7 @@ public:
         );
 
     // ========================================================
-    // GET BUTTON CONFIGURATION
+    // KNOPCONFIGURATIE OPVRAGEN
     // ========================================================
 
     ButtonConfiguration buttonConfiguration(int buttonNumber) const;
@@ -79,7 +79,7 @@ public:
     ButtonConfiguration multifunctionalButtonConfiguration() const;
 
     // ========================================================
-    // ACTIVE BUTTONS
+    // ACTIEVE KNOPPEN
     // ========================================================
 
     bool isButtonActive(int buttonNumber) const;
@@ -89,7 +89,7 @@ public:
     QList<int> activeButtons() const;
 
     // ========================================================
-    // AVAILABLE BANKS
+    // BESCHIKBARE BANKEN
     // ========================================================
 
     void setAvailableBanks(const QStringList &bankNames);
@@ -97,7 +97,7 @@ public:
 signals:
 
     // ========================================================
-    // BUTTON CONFIGURATION
+    // KNOPCONFIGURATIE
     // ========================================================
 
     void buttonConfigurationChanged(int buttonNumber);
@@ -105,7 +105,7 @@ signals:
     void multifunctionalConfigurationChanged();
 
     // ========================================================
-    // BUTTON ACTIVATION
+    // KNOP ACTIVEREN
     // ========================================================
 
     void buttonActiveChanged(int buttonNumber, bool active);
@@ -117,7 +117,7 @@ private:
     Ui::ButtonWidget *ui;
 
     // ========================================================
-    // BUTTON SELECTION
+    // KEUZE VAN DE KNOPPEN
     // ========================================================
 
     void setupMidiChannels();
@@ -130,7 +130,7 @@ private:
     void updateMultifunctionalActiveState(bool active);
 
     // ========================================================
-    // BUTTON NAME MANAGEMENT
+    // BEHEER VAN DE KNOPNAMEN
     // ========================================================
 
     void setupButtonNames();
@@ -140,7 +140,7 @@ private:
     void updateMultifunctionalTabName();
 
     // ========================================================
-    // BUTTON STATE MANAGEMENT
+    // BEHEER VAN DE KNOPTOESTAND
     // ========================================================
 
     void updateButtonState(int buttonNumber);
@@ -148,7 +148,7 @@ private:
     void updateMultifunctionalButtonState();
 
     // ========================================================
-    // BUTTON CONNECTIONS
+    // VERBINDINGEN VAN DE KNOPPEN
     // ========================================================
 
     void setupButtonConnections();
@@ -156,7 +156,7 @@ private:
     void setupMultifunctionalButtonConnections();
 
     // ========================================================
-    // BANK RESET CONFIGURATION
+    // CONFIGURATIE VAN BANK RESET
     // ========================================================
 
     void setupBankResetConfiguration();
@@ -168,7 +168,7 @@ private:
     void updateBankResetBanks();
 
     // ========================================================
-    // BANK RESET VARIABLES
+    // VARIABELEN VAN BANK RESET
     // ========================================================
 
     QStringList availableBankNames;
@@ -180,14 +180,14 @@ private:
     QList<QCheckBox*> bankResetCheckboxes;
 
     // ========================================================
-    // MIDI CHANNELS
+    // MIDI-KANALEN
     // ========================================================
 
-    // Index 0 to 7: regular buttons, index 8: multifunctional button
+    // Index 0 tot 7: gewone knoppen, index 8: multifunctionele knop
     std::array<QSpinBox*, 9> midiChannelSpins{};
 
     // ========================================================
-    // CONFIGURATION RETRIEVAL
+    // CONFIGURATIE OPVRAGEN
     // ========================================================
 
     ButtonConfiguration getButtonConfiguration(int buttonNumber) const;

@@ -27,14 +27,14 @@ class Command
 {
 public:
 
-    // Virtual destructor
+    // Virtuele destructor
     virtual ~Command() = default;
 
     // Vereiste 9: useful and correct virtual function
     // execute() maakt het mogelijk
     // om via een Command-referentie de juiste afgeleide implementatie uit te voeren.
     // PresetManagerWidget::runCommand() gebruikt dat: zonder virtual zou daar niet de actie van het echte commando starten.
-    // Abstract execution function
+    // Abstracte uitvoerfunctie
     virtual bool execute() = 0;
 };
 } // namespace Presets
