@@ -8,7 +8,7 @@
 
 #include "configuration.h"
 #include "midimessage.h"
-#include "sim_buttonstate.h"
+#include "Sim_ButtonState.h"
 
 namespace Simulation
 {

@@ -3,7 +3,7 @@
 
 #include <cstdint>
 
-#include "command.h"
+#include "Command.h"
 #include "presetmanager.h"
 
 namespace Presets

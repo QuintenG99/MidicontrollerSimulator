@@ -6,7 +6,7 @@
 
 #include <QJsonObject>
 
-#include "command.h"
+#include "Command.h"
 #include "presetmanager.h"
 
 namespace Presets
