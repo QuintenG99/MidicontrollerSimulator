@@ -38,6 +38,12 @@ Het project compileerde niet op Linux, omdat twee headers met andere hoofdletter
 - Branch: [issue-3-include-hoofdletters](https://github.com/QuintenG99/MidicontrollerSimulator/tree/issue-3-include-hoofdletters)
 - Oplossing: [pull request #4](https://github.com/QuintenG99/MidicontrollerSimulator/pull/4), met `Fixes #3` in de commit
 
+**Vereiste 55: report a bug ticket on another project**
+
+In Fitness Quest, het project van een medestudent, werd een beschadigd `users.json` overschreven zodra er een nieuw account gemaakt werd. Alle oude accounts en workouts waren dan weg. In het ticket staan de stappen om de bug na te doen, de oorzaak en een voorstel voor de oplossing: het beschadigde bestand eerst een andere naam geven.
+
+- Bug ticket: [issue #3 van C-fitness-quest](https://github.com/TiesBerghs447/C-fitness-quest/issues/3)
+
 # WORKING BUILD MANUAL
 
 ## Requirements
